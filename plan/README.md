@@ -3,8 +3,9 @@
 ## Documenti correnti
 
 1. [current-plan.md](current-plan.md): prodotto, decisioni, vincoli e priorita'.
-2. [white-label-strategy.md](white-label-strategy.md): strategia canonica per
-   altre scuole e arti marziali, attivata solo da esigenze reali.
+2. [white-label-strategy.md](white-label-strategy.md): strategia canonica e
+   playbook operativo zero-downtime (Step 0 + Fasi 1–3) per altre scuole e arti
+   marziali, attivati solo da esigenze reali.
 3. [../docs/architecture.md](../docs/architecture.md): codice, operativita' e
    questioni tecniche ancora aperte.
 

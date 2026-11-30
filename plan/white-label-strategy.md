@@ -165,39 +165,105 @@ In un mercato in cui il codice CRUD/PWA è replicabile rapidamente con agenti AI
 
 ---
 
-## 4. Roadmap Pragmatica a Trigger (Cosa Fare e QUANDO)
+## 4. Playbook Operativo di Implementazione e Rilascio Zero-Downtime
 
-Non anticipare mai una fase prima che si verifichi il suo trigger concreto.
+Questa sezione è il **manuale eseguibile** per partire senza ambiguità appena scatta un trigger reale, garantendo **zero interruzioni e zero regressioni su FESK in produzione**. Non anticipare mai le Fasi 1–3 prima del relativo trigger.
 
-### Fase 0 — Oggi: FESK (Italia + Belgio/Arlon)
+### 4.1 Contratto di Sicurezza e Rilascio (Obbligatorio per tutte le fasi)
+
+1. **Staging dedicato a costo 0 €:** il 2° progetto gratuito di Supabase funge da **Staging** (schema identico + dati sintetici, zero utenti reali). Su Vercel le variabili `Preview` puntano a Staging, le `Production` a FESK. Nessuna PR viene mai provata sul DB di produzione.
+2. **Migrazioni *Expand → Switch → Contract*:** nessuna migrazione SQL può fare `DROP` o `RENAME` di colonne/RPC usate dal codice live in produzione. Si rilascia sempre in passi separati: **(a) Expand** (solo aggiunte retrocompatibili + backfill), **(b) Switch** (deploy del nuovo codice applicativo), **(c) Contract** (rimozione dei campi legacy solo dopo ≥14 giorni di produzione stabile). Questo garantisce **rollback istantaneo in 1 clic su Vercel** in caso di bug applicativo.
+3. **Pattern *Strangler Fig* con Fallback FESK:** ogni nuovo adattatore (`getTenantConfig()`, `video_provider`, `resolveTenantFromHeaders()`) deve fare fallback 1:1 al comportamento FESK attuale quando la configurazione DB è assente.
+4. **Semaforo di Deploy (5 gate bloccanti prima di ogni merge su `main`):**
+   - **Gate 1 — Static & Unit:** `npm run lint && npm run typecheck && npm test` (cwd `skill-practice/`).
+   - **Gate 2 — Database & RLS su PGlite:** replay completo `0001..latest` + `node tests/database/invite-locale.mjs`, `npm run test:training-plan`, `node tests/database/named-programs.mjs`, `tests/sql/security-hardening.sql` (+ test cross-tenant dalla Fase 2 e equivalenza 1:1 in Fase 3).
+   - **Gate 3 — Build Next.js:** `npm run build` verde in CI (con env fittizie).
+   - **Gate 4 — Preview Smoke su Staging:** verifica su Preview URL Vercel (`/login`, `/today`, `/library`, `/profile`, `/manifest.webmanifest`).
+   - **Gate 5 — Rollback Check:** conferma esplicita che la migrazione SQL è retrocompatibile col deploy Vercel precedente.
+
+---
+
+### 4.2 Step 0 — Hardening Pipeline di Rilascio (Prerequisito DevOps, ~2 ore)
+
+- **Trigger:** eseguibile **anche subito** (unico intervento ammesso prima della Fase 1 perché non tocca 1 riga dell'app FESK, ma blinda i rilasci futuri).
+- **Sequenza atomica:**
+  1. **Vercel Git & Staging:** verificare in *Vercel → Settings → Git* che `Production Branch` sia `main` (senza caratteri spuri); creare il 2° progetto Supabase Free (**Staging**) e collegare le env `Preview` di Vercel a Staging.
+  2. **CI completa (`.github/workflows/ci.yml`):** aggiungere:
+     - job `db-tests` che installa `@electric-sql/pglite` (cartella temporanea fuori `package.json`, come già documentato in `skill-practice/docs/i18n.md`) ed esegue `tests/database/invite-locale.mjs`, `npm run test:training-plan`, `node tests/database/named-programs.mjs` e `tests/sql/security-hardening.sql`;
+     - step `npm run build` con sole variabili placeholder (verifica bundling/SSR/manifest a ogni PR).
+  3. **Passaggio da SQL Editor manuale a Supabase CLI (zero rischi su FESK):**
+     - su entrambi i progetti (Staging e Production), collegare via `supabase link --project-ref <ref>` ed eseguire **`supabase migration repair --status applied 0001 ... 0057`** (registra le 57 migrazioni storiche in `supabase_migrations.schema_migrations` **senza rieseguirle** sui dati FESK);
+     - aggiungere workflow GitHub Actions per `supabase db push` automatico su Staging ad ogni merge/PR e su Production con *GitHub Environment approval gate* manuale.
+- **Definition of Done (DoD):** una PR di prova passa tutti i 5 gate del Semaforo di Deploy, applica una migrazione innocua su Staging e genera una Preview URL funzionante senza toccare FESK Produzione.
+
+---
+
+### 4.3 Fase 0 — Oggi: FESK (Italia + Belgio/Arlon)
+
 - **Trigger:** stato attuale.
 - **Refactoring multi-tenant richiesto:** **nessuno.**
-- **Focus operativo:** completare i gate operativi Arlon (`D15`/`D16` in `plan/current-plan.md`), raccogliere metriche d'uso reali e valutare una micro-guida in-app *"Installa sul telefono in 2 tocchi"* se emerge attrito di installazione PWA sugli utenti.
-- **Igiene di codice:** rispettare rigorosamente il §0 (in particolare: `school_id` su ogni eventuale nuova tabella e niente nuovi `ENUM` rigidi).
+- **Focus operativo:** chiudere i gate Arlon (`D15`/`D16` in `plan/current-plan.md`), raccogliere metriche d'uso reali e valutare una micro-guida in-app *"Installa sul telefono in 2 tocchi"* (iOS Safari vs Android WebAPK quando `!standalone`) se emerge attrito di installazione PWA.
+- **Igiene di codice:** rispettare rigorosamente il §0 (in particolare: `school_id` + RLS su ogni nuova tabella di dominio e niente nuovi `ENUM` Postgres).
 
-### Fase 1 — Prima scuola Kung Fu Chang esterna (Silo governato, ~3–5 giorni)
-- **Trigger:** accordo concreto con una 2ª scuola/federazione Kung Fu Chang (Birillo 2 del Bowling Alley).
-- **Interventi minimi necessari (senza ancora toccare il modello `shaolin`/`taichi`):**
-  1. **Governance DB obbligatoria:** configurare **Supabase CLI + GitHub Actions** per applicare le migrazioni in automatico sui DB (stop copia-incolla manuale nel SQL Editor) e attivare i test **PGlite** in CI.
-  2. **Separare Schema SQL da Seed FESK:** baseline pulita di solo schema; spostare i seed delle scuole terze fuori dal repo pubblico.
-  3. **Configurazione Tenant in DB + Storage:** estendere `schools` con `brand_config` (inclusi preset tema, `calendar`, ideogramma/font opzionali), `feature_flags` (`show_powered_by`) e spostare asset/icone su Supabase Storage; correggere il refuso `"FESK"` in `privacy/page.tsx:20` e parametrizzare `invite.html`.
-  4. **Scelta commerciale:** Co-Branded (*Powered by*) di default oppure White-Label Premium con Setup Fee.
-  5. *(Opzionale se richiesto come P0 dal cliente)* Abilitare **Video Provider pluggabile (Bunny/Cloudflare Stream con signed URL)**.
+---
 
-### Fase 2 — Da 4–5 singole scuole ASD (Host-Based Multi-Tenant, ~4–6 giorni)
-- **Trigger:** ingresso della 4ª–5ª scuola/ASD (dove gestire N progetti Supabase separati diventa antieconomico e lento).
-- **Interventi necessari:**
-  1. **Chiudere il drift `0049`:** aggiungere `school_id` + RLS a `federation_events` e `sync_federation_events`, verificando l'isolamento completo cross-tenant su PGlite.
-  2. **Vercel Platforms / Host Routing:** risolvere il tenant dall'header `Host` in `src/proxy.ts` + `manifest.ts` dinamico per dominio + caching server-side di `schools`, servendo N scuole da **1 solo deploy Vercel + 1 Supabase Pro**.
-  3. **Motore di crescita e rinnovo:** attivare la sandbox `/demo` (collegata a *"Powered by..."*) e il **Report Mensile Aggregato** per scuole paganti.
+### 4.4 Fase 1 — Prima Scuola Kung Fu Chang Esterna (Silo Governato, ~3–5 giorni)
 
-### Fase 3 — Prima scuola di altra arte marziale (es. Karate, Taekwondo, BJJ, ~1.5–2 settimane)
-- **Trigger:** accordo concreto con una scuola che non usa la coppia Shaolin/T'ai Chi o la scala Chi/Chieh (Birillo 3).
-- **Interventi necessari:**
-  1. **Migrazione dominio DB:** introdurre `curriculum_tracks` (con `unlock_ahead_ranks`), `grade_levels` (`rank_order` crescente), `user_track_progress` e `skill_categories` (`tracking_mode` testuale, zero `ENUM`), migrando in modo trasparente FESK e le scuole Chang esistenti.
-  2. **Aggiornamento RLS, RPC e CLI:** riscrivere `is_skill_in_scope`, `list_locked_skill_outline`, `save_custom_selection`, `activate_exam_mode`, promozioni e script CLI su `track_id` + `rank_order`.
-  3. **Terminologia integrata in `next-intl`:** attivare l'override per scuola del namespace `domain.*` (`schools.i18n_domain_overrides`) per *forma/poomsae/kata* in tutte le lingue supportate.
-  4. **AI Curriculum Ingestion CLI:** usare la pipeline LLM + JSON Schema per generare in 24h la bozza del nuovo programma da PDF/playlist e validarla col maestro.
+- **Prerequisito:** Step 0 completato + accordo confermato con una 2ª scuola/federazione Kung Fu Chang (Birillo 2) + scelta commerciale (*Co-Branded* default con *"Powered by"* oppure *White-Label Premium* con Setup Fee).
+- **Sequenza PR atomiche (senza toccare il modello `shaolin`/`taichi`):**
+  - **PR 1A — DB Expand (`0058_school_runtime_config.sql`):**
+    - `ALTER TABLE public.schools ADD COLUMN` (tutte nullable o con default): `slug text UNIQUE`, `custom_domain text UNIQUE`, `brand_config jsonb`, `feature_flags jsonb NOT NULL DEFAULT '{}'::jsonb`, `i18n_domain_overrides jsonb NOT NULL DEFAULT '{}'::jsonb`.
+    - Backfill della riga FESK coi valori correnti di `src/lib/brand.ts`. Zero impatto sul codice live.
+  - **PR 1B — Strangler Fig su Brand, Tema & Asset:**
+    - Introdurre `src/lib/queries/tenant.ts` (`getTenantConfig()` cachato server-side con tag `tenant-config`) che legge da `schools` e fa **fallback 1:1 su `src/lib/brand.ts`**.
+    - Aggiornare in modo incrementale: `src/app/manifest.ts`, `src/app/layout.tsx`, `FeskLandingHero.tsx` (ideogramma opzionale; `Noto_Serif_TC` è già `preload: false`), `src/app/(legal)/privacy/page.tsx` (rimuovere il letterale `"FESK"` alla riga 20), `src/app/globals.css` (3–4 preset cromatici tramite attributo `data-theme="fesk-gold | ..."` su `<html>`, default `fesk-gold` = zero variazioni per FESK).
+    - Asset grafici (logo, icone 192/512/maskable, OG) caricati su Supabase Storage pubblico per tenant; `invite.html` generato/parametrizzato; firma discreta `"Powered by ..."` pilotata da `feature_flags.show_powered_by`.
+  - **PR 1C — Baseline Schema Pulita & Provisioning Silo #2:**
+    - Non riscrivere `0001`–`0057` su FESK: generare `supabase/baseline/schema-only.sql` (dump solo schema da PGlite a `latest`, zero dati FESK) per creare il DB pulito della Scuola #2, eseguire `supabase migration repair --status applied` fino a `latest` (così entrambi i Silo avanzano con le stesse migrazioni CI) e caricare il seed della Scuola #2 da uno script/storage **privato** (mai nel repo pubblico).
+  - **PR 1D *(Opzionale, solo se anti-leak P0 richiesto dal cliente)* — Video Provider Pluggabile:**
+    - Migrazione additiva `0059_skill_video_provider.sql`: `ALTER TABLE public.skills ADD COLUMN video_provider text NOT NULL DEFAULT 'youtube' CHECK (video_provider IN ('youtube','bunny','cloudflare'))` (tutte le 137 skill FESK restano `'youtube'` intoccate).
+    - In `src/lib/queries/skills.ts` + `src/components/skill/VideoPlayer.tsx`, emettere Signed URL Bunny/Cloudflare server-side solo dopo verifica `is_skill_in_scope`.
+- **DoD Fase 1:** tutti i test FESK (`npm test`, `test:i18n`, `test:profile`, PGlite) passano senza regressioni; la Scuola #2 gira dallo stesso branch `main` con proprio brand, preset colore e dati isolati.
+
+---
+
+### 4.5 Fase 2 — Da 4–5 Singole ASD (Host-Based Multi-Tenant, ~4–6 giorni)
+
+- **Trigger:** ingresso della 4ª–5ª singola scuola/ASD (oltre cui N progetti Supabase isolati diventano antieconomici).
+- **Sequenza PR atomiche:**
+  - **PR 2A — Chiusura Drift `0049` (`federation_events`, Expand → Backfill → Tighten):**
+    - Aggiungere `school_id uuid REFERENCES public.schools(id)` nullable a `federation_events`, backfill con UUID FESK, poi impostare `NOT NULL`, aggiornare RLS da `USING (true)` a `school_id = current_user_school_id()` e aggiornare l'advisory lock di `sync_federation_events` includendo `school_id` nella chiave hash.
+  - **PR 2B — Test Isolamento Cross-Tenant su PGlite:**
+    - Aggiungere `skill-practice/tests/database/tenant-isolation.mjs` in CI con 2 scuole sintetiche (A e B) verificando **0 righe visibili cross-school** su `skills`, `exam_programs`, `news_items`, `federation_events`, `access_groups`, `user_invites`, `user_plan_items`, `practice_logs`, `custom_programs`.
+  - **PR 2C — Host Routing & Vercel Platforms:**
+    - In `src/proxy.ts` e in un helper server `resolveTenantFromHeaders()`, mappare l'header `Host` al `school_id` (`fesk-practice.vercel.app` e `localhost` risolvono FESK di default).
+    - `src/app/manifest.ts` e `src/app/layout.tsx` risolvono dinamicamente il tenant dall'`Host`, garantendo PWA installabile nativa per ogni scuola da **1 solo deploy Vercel + 1 Supabase Pro**.
+  - **PR 2D — Leve PLG e Rinnovo B2B:**
+    - Rotta pubblica read-only `/demo` (1 grado + 4 tecniche fittizie, zero auth) collegata al link `"Powered by..."`.
+    - Query + invio mensile aggregato privacy-first al maestro/direttivo (*Report Mensile Scuola*).
+- **DoD Fase 2:** due domini diversi sullo stesso deploy Vercel servono PWA, manifest, temi e dati completamente isolati; `tenant-isolation.mjs` verde in CI; FESK invariata.
+
+---
+
+### 4.6 Fase 3 — Prima Scuola di Altra Arte Marziale (Taekwondo/Karate/BJJ, ~1.5–2 settimane)
+
+- **Trigger:** accordo concreto con una scuola che non usa `shaolin`/`taichi` o la scala `Chi/Chieh` (Birillo 3).
+- **Sequenza PR atomiche (*Expand → Shadow Equivalence → Switch → Contract*):**
+  - **PR 3A — DB Expand + Backfill + Dual-Write (zero impatto su FESK):**
+    - Creare `curriculum_tracks` (con `unlock_ahead_ranks integer NULL`), `grade_levels` (`rank_order integer` crescente `1..N`), `user_track_progress`, `skill_categories` (`tracking_mode text CHECK (tracking_mode IN ('reps','check','rounds','minutes'))`, `est_minutes integer`, zero `ENUM`).
+    - Backfill deterministico dei dati FESK (`Shaolin 8..1,-1..-7` → `rank_order 1..15`; `T'ai Chi 5..1,-1..-7` → `rank_order 1..12`; `unlock_ahead_ranks = 1`).
+    - Trigger temporaneo di sincronizzazione tra vecchie colonne `user_profiles.assigned_level_*` / `preparing_exam_*` e `user_track_progress`, così il codice FESK live continua a funzionare invariato.
+  - **PR 3B — Test di Equivalenza Matematica 1:1 su PGlite (Gate Bloccante):**
+    - Creare `skill-practice/tests/database/domain-v2-equivalence.mjs` che verifica sull'intera matrice FESK (`15 gradi Shaolin × 12 gradi T'ai Chi × 137 skill × is_extra × all_school_content`) che `is_skill_in_scope_v2` (basata su `track_id` + `rank_order`) restituisca **il 100% degli stessi risultati booleani** della vecchia `is_skill_in_scope` (0 differenze ammesse).
+  - **PR 3C — Switch App, RPC, `next-intl` & CLI:**
+    - Spostare `is_skill_in_scope`, `list_locked_skill_outline`, `save_custom_selection`, `activate_exam_mode`, promozioni, `src/lib/grades.ts`, `src/lib/session-progress.ts`, form profilo/onboarding/setup e script CLI su `1..N` percorsi e `tracking_mode`.
+    - Integrare `schools.i18n_domain_overrides` nel caricamento cataloghi di `src/lib/i18n/request.ts` (`next-intl`) per tradurre/personalizzare *forma / poomsae / kata* senza file paralleli.
+    - Supportare `feature_flags.exam_mode = false` per discipline modulari (valorizzando `custom_programs` `0057`).
+  - **PR 3D — AI Curriculum Ingestion CLI (Tool Interno):**
+    - Script CLI offline (LLM + Structured Outputs JSON Schema + revisione umana del maestro) per convertire PDF del programma + playlist video della nuova scuola in file d'import validato in 24h.
+  - **PR 3E — Contract (solo dopo ≥14 giorni di produzione senza errori):**
+    - Migrazione di pulizia dedicata che rimuove i trigger dual-write, le colonne legacy `*_shaolin`/`*_taichi`, `is_valid_grade_value` e `next_grade_value`.
+- **DoD Fase 3:** `domain-v2-equivalence.mjs` verde al 100% su FESK; una scuola non-Chang (es. Taekwondo 1 percorso Kup/Dan, nessun selettore disciplina visibile) gira sullo stesso codebase e passa tutti i 5 gate del Semaforo di Deploy.
 
 ---
 
