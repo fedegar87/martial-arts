@@ -1,6 +1,6 @@
 # Architettura e briefing operativo per LLM
 
-Data aggiornamento: 2026-11-11. Repo: `martial-arts/`, app principale:
+Data aggiornamento: 2026-11-30. Repo: `martial-arts/`, app principale:
 `skill-practice/`.
 
 Questo documento e' la mappa tecnica canonica dell'app. Serve a dare contesto
@@ -533,22 +533,25 @@ Sequenza presente nel repo:
 | 0053 | Dominio delle date e guardia streak; esecuzione e controlli confermati dall'utente |
 | 0054 | Promozione vincolata all'esame atteso; esecuzione e controlli confermati dall'utente |
 | 0055 | Validazione dei CHECK dopo controllo delle date storiche; esecuzione riuscita confermata dall'utente |
+| 0056 | Ripristino esercizi manuali nascosti esplicitamente riselezionati |
+| 0057 | Programmi personali multipli con nome (`custom_programs`) |
 
 Stato applicazione DB:
 
-- Le migrazioni `0001`–`0049` rappresentano lo schema e il seed FESK correnti.
-- La migration `0050_i18n_content_and_notifications.sql` aggiunge traduzioni dei contenuti e lingua dei promemoria; applicazione in Supabase confermata dall'utente il 2026-11-07, senza verifica diretta autenticata.
+- Le migrazioni `0001`–`0057` rappresentano lo schema e il seed FESK correnti (tutte confermate applicate su Supabase dall'utente).
 - Ogni nuova modifica schema deve avere una migration numerata; niente cambio
   manuale da dashboard senza file corrispondente.
+- **Debito noto multi-tenant (`0049`):** `federation_events` non ha `school_id`
+  (`USING (true)`); da rendere school-scoped prima di condividere un DB tra piu scuole.
 
 ## 11. RLS, visibilita per grado e strategia multi-scuola
 
 Stato reale del dominio:
 
 - L'app e' in produzione per FESK in modalita invite-only (`handle_new_user`
-  richiede un invito `pending` in `user_invites` e copia livelli/scope).
+  richiede un invito `pending` in `user_invites` e copia livelli, scope e lingua).
 - Il modello contiene `school_id` su contenuti statici e profili con isolamento
-  RLS (`0028`).
+  RLS (`0028`), con l'unica eccezione nota di `federation_events` (`0049`).
 - La visibilita del catalogo e del piano e' governata lato DB da
   `public.is_skill_in_scope(skill_id)` (`0046`): gli studenti
   (`up_to_assigned_level`, `profile_locked = true`) vedono fino al livello
@@ -560,14 +563,19 @@ Stato reale del dominio:
   Chi/Chieh/Mezza Luna `8..-7`) finche non si attiva una seconda organizzazione
   reale.
 
-Strategia white-label e altre arti marziali:
+Strategia white-label e altre arti marziali (v2, 2026-11-30):
 
-- Architettura decisa: **1 codebase unico + deploy isolati Vercel/Supabase**
-  fino a ~15-20 scuole (zero fork Git, zero SaaS multi-tenant prematuro).
-- Roadmap attivata da trigger reali (Fase 1 per altre scuole Chang; Fase 2 con
-  `curriculum_tracks` `1..N`, `grade_levels` con `rank_order` crescente e
-  `skill_categories` con `tracking_mode` per discipline come Taekwondo/Karate):
-  leggi [../plan/white-label-strategy.md](../plan/white-label-strategy.md).
+- Architettura decisa: **1 codebase unico** (zero fork Git); **Silo isolato**
+  solo per 1–4 grandi federazioni (con Supabase CLI CI dal cliente #2),
+  convergenza su **1 deploy Vercel Host-based + 1 Supabase Pro** gia da 4–5 ASD.
+- Config tenant futura in DB (`schools`) + Storage, terminologia integrata in
+  `next-intl`, video provider pluggabile (YouTube base / Bunny o Cloudflare Stream
+  signed URL per anti-leak B2B), modello multi-arte con `curriculum_tracks`
+  (`unlock_ahead_ranks`), `grade_levels` (`rank_order`) e `skill_categories`
+  senza `ENUM` rigidi.
+- Dettaglio completo (incluso posizionamento Co-Branded vs White-Label, ordine
+  commerciale *Bowling Alley* e leve frontier AI): leggi
+  [../plan/white-label-strategy.md](../plan/white-label-strategy.md).
 
 ## 12. Query, actions e RPC
 

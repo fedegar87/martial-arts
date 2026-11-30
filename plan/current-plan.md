@@ -2,7 +2,7 @@
 
 **Status:** Active
 **Versione brief:** v3
-**Ultimo aggiornamento:** 2026-11-11
+**Ultimo aggiornamento:** 2026-11-30
 
 I piani operativi conclusi sono rimossi dopo aver consolidato le decisioni nei
 documenti correnti; lo storico resta in Git. I test browser ripetibili vivono
@@ -63,7 +63,7 @@ Per il razionale completo vedi `archive/`:
 | **D11** | Calendario unificato | **`/calendar` è l'unica vista calendario dell'app.** Mostra sessioni programmate + pratica libera in una DayView, senza filtri. `/sessions/calendar` e `/journal` non esistono più (unificate il 2026-05-10). `practice_logs` ha chiave logica unica `(user_id, skill_id, date)` e indice `(user_id, date)`. |
 | **D12** | Promemoria push allenamento | **Attivi in produzione dal 2026-11-04 (Web Push VAPID + Supabase `pg_cron`/`pg_net`).** Selettori attivi in `/today` e `/profile`, finestra di recupero di 90m con retry automatico, revoca subscription al logout, messaggio guida iOS Home Screen e fallback white-label da `src/lib/brand.ts`. Runbook per nuove istanze in `skill-practice/scripts/setup-push-cron.sql`. |
 | **D13** | Aggiornamento di sicurezza framework | **Implementato localmente il 2026-09-27.** Next.js ed `eslint-config-next` aggiornati da `16.2.4` a `16.3.6`, React/React DOM da `19.2.4` a `19.2.8`, per includere le correzioni di sicurezza correnti. Lint, typecheck, 79 test e build superati; verifiche HTTP anonime di login, route protette e varianti RSC superate. Verifica interattiva con account e deploy non eseguiti. |
-| **D14** | Strategia White-Label e Multi-Arte Marziale | **Consolidata il 2026-11-04 in `plan/white-label-strategy.md`.** Unico codebase + deploy isolati Vercel/Supabase per organizzazioni esterne (fino a ~15-20 scuole, zero SaaS prematuro). Evoluzione strettamente attivata da trigger reali (zero over-engineering): Fase 1 per altre scuole Chang (separazione Schema SQL vs Seed + Tenant Brand/Asset Pack); Fase 2 per altre arti marziali come Taekwondo/Karate (`curriculum_tracks` `1..N`, `grade_levels` con `rank_order` crescente `1..N`, `skill_categories` con `tracking_mode`). Il riepilogo operativo FESK e' nello stesso documento. |
+| **D14** | Strategia White-Label e Multi-Arte Marziale | **Aggiornata alla v2 il 2026-11-30 in `plan/white-label-strategy.md`.** Unico codebase (zero fork), evoluzione strettamente a trigger (zero over-engineering). **Deploy:** Silo isolato solo per 1–4 grandi federazioni (con Supabase CLI CI dal cliente #2); da 4–5 ASD convergenza su 1 deploy Vercel Host-based + 1 DB Supabase Pro (PWA nativa per dominio). **Offerta & GTM:** Co-Branded (*Powered by* + `/demo` per loop PLG) di default per ASD; White-Label puro solo tier Federazione con Setup Fee + Canone alto; ordine commerciale *Bowling Alley* (FESK → scuole Chang → altre arti). **Tech & Frontier:** config tenant in DB + Storage, terminologia integrata in `next-intl`, video provider pluggabile (YouTube base / Bunny o Cloudflare Stream signed URL per anti-leak B2B), dominio `curriculum_tracks` (`unlock_ahead_ranks`) + `grade_levels` (`rank_order`) + `skill_categories` (no `ENUM`), AI Curriculum Ingestion CLI e test RLS PGlite in CI. |
 
 **D15 — Multilingua (2026-11-07, richiesta esplicita per Arlon):** italiano e francese
 con `next-intl`, cataloghi per chiavi in `src/lib/i18n/`, locale da cookie tecnico
