@@ -1,0 +1,40 @@
+# Skill Practice — Landing Page
+
+Sito vetrina standalone per presentare **Skill Practice** a scuole e maestri di Kung Fu tradizionale (e raccogliere richieste di pilota gratuito).
+
+Mantiene deliberatamente separati codice, Service Worker, manifest e SEO rispetto alla PWA operativa FESK in `../skill-practice/`.
+
+## Sviluppo locale
+
+```bash
+cd landing
+npm install
+npm run dev
+```
+
+Apri `http://localhost:3000`.
+
+## Controlli prima del deploy
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+## Deploy gratuito su Vercel (Hobby — 0 €/mese)
+
+1. Su Vercel clicca **Add New → Project** e importa questo stesso repository Git.
+2. Imposta **Root Directory** su `landing` (lascia il framework preset **Next.js**).
+3. Aggiungi opzionalmente le variabili d'ambiente elencate in `.env.example`:
+   - `NEXT_PUBLIC_CONTACT_EMAIL`: email pubblica esposta nella sezione contatti e usata dal fallback email.
+   - `NEXT_PUBLIC_WHATSAPP_NUMBER`: numero WhatsApp in formato internazionale senza `+` (es. `393401234567`).
+   - `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`: opzionali per ricevere le richieste del form direttamente via email (Resend Free: fino a 3.000 email/mese). Se non impostate, il form valida comunque i campi e prepara un invio immediato via WhatsApp o client email.
+4. Clicca **Deploy**.
+
+### SEO e anteprima WhatsApp inclusi
+
+- Rendering statico (SSG) su CDN Edge (`fra1`).
+- Immagine Open Graph `1200×630` (`src/app/opengraph-image.tsx`) e favicon (`src/app/icon.tsx`) generate automaticamente in stile Dark + Gold.
+- `robots.txt` (`src/app/robots.ts`) e `sitemap.xml` (`src/app/sitemap.ts`) automatici.
+- Dati strutturati JSON-LD (`SoftwareApplication`, `Organization`, `FAQPage`) sincronizzati con le FAQ visibili.

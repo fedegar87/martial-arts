@@ -1,0 +1,422 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-label);
+  --font-editorial: var(--font-body);
+  --font-display: var(--font-display);
+  --font-label: var(--font-label);
+  --font-mono: var(--font-space-mono);
+}
+
+:root {
+  --neutral-950: #0a0908;
+  --neutral-925: #0f0e0d;
+  --neutral-900: #141312;
+  --neutral-850: #1a1816;
+  --neutral-800: #23201d;
+  --warm-100: #f2ece2;
+  --warm-300: #d8cdbd;
+  --warm-500: #b6aa99;
+  --gold-400: #dfc26a;
+  --gold-500: #cca74b;
+  --gold-650: #947530;
+
+  --surface-base: var(--neutral-950);
+  --surface-grouped: var(--neutral-900);
+  --surface-elevated: var(--neutral-850);
+  --surface-inset: #060505;
+
+  --label: var(--warm-100);
+  --label-secondary: var(--warm-500);
+  --label-tertiary: #847a6b;
+  --separator: rgba(242, 236, 226, 0.1);
+  --separator-opaque: var(--neutral-800);
+
+  --tint: var(--gold-500);
+  --tint-muted: var(--gold-650);
+  --tint-glow: rgba(204, 167, 75, 0.18);
+
+  --status-success: #2ea869;
+  --status-error-text: #e26a6a;
+
+  --material-bar-background: color-mix(
+    in srgb,
+    var(--surface-elevated) 76%,
+    transparent
+  );
+  --material-sheet-background: color-mix(
+    in srgb,
+    var(--surface-elevated) 86%,
+    transparent
+  );
+  --material-bar-filter: saturate(145%) blur(22px);
+  --material-sheet-filter: saturate(135%) blur(26px);
+  --material-edge: color-mix(in srgb, var(--label) 11%, transparent);
+  --material-label-secondary: color-mix(
+    in srgb,
+    var(--label-secondary) 86%,
+    var(--label)
+  );
+  --material-bar-shadow:
+    0 8px 24px -4px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.24);
+  --material-sheet-shadow:
+    0 18px 44px -8px rgba(0, 0, 0, 0.65), 0 4px 14px rgba(0, 0, 0, 0.36);
+
+  --ease-spring-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-feedback: 160ms;
+  --duration-transition: 280ms;
+
+  --background: var(--surface-base);
+  --foreground: var(--label);
+  --card: var(--surface-grouped);
+  --card-foreground: var(--label);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--label);
+  --primary: var(--tint);
+  --primary-foreground: var(--surface-base);
+  --secondary: var(--surface-elevated);
+  --secondary-foreground: var(--warm-300);
+  --muted: var(--surface-inset);
+  --muted-foreground: var(--label-secondary);
+  --accent: var(--tint);
+  --accent-foreground: var(--surface-base);
+  --border: var(--separator);
+  --input: var(--separator-opaque);
+  --ring: var(--tint);
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-label), system-ui, -apple-system, sans-serif;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    min-height: 100dvh;
+    background-image:
+      radial-gradient(
+        ellipse 80% 34rem at 50% -4rem,
+        rgba(204, 167, 75, 0.11),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 55% 28rem at 88% 14rem,
+        rgba(242, 236, 226, 0.04),
+        transparent 68%
+      );
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-body), Georgia, serif;
+}
+
+/* Surfaces & glassmorphism — kept outside Tailwind layers so opt-in materials stay authoritative. */
+.surface-card {
+  background-color: var(--card);
+  background-image: linear-gradient(
+    180deg,
+    rgba(242, 236, 226, 0.032) 0%,
+    rgba(242, 236, 226, 0.006) 44%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--label) 10%, transparent);
+  box-shadow:
+    0 12px 30px -14px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 0 color-mix(in srgb, var(--label) 8%, transparent);
+}
+
+.surface-card-focus {
+  background-color: var(--card);
+  background-image: linear-gradient(
+    180deg,
+    rgba(204, 167, 75, 0.07) 0%,
+    rgba(242, 236, 226, 0.01) 48%,
+    rgba(0, 0, 0, 0.16) 100%
+  );
+  border: 1px solid rgba(204, 167, 75, 0.36);
+  box-shadow:
+    0 16px 38px -14px rgba(0, 0, 0, 0.62),
+    0 0 24px -8px var(--tint-glow),
+    inset 0 1px 0 0 rgba(242, 236, 226, 0.11);
+}
+
+.surface-inset {
+  background: var(--surface-inset);
+  border: 1px solid var(--separator);
+}
+
+.material-bar {
+  --muted-foreground: var(--material-label-secondary);
+  background: var(--surface-elevated);
+  border-color: var(--material-edge);
+  box-shadow:
+    var(--material-bar-shadow),
+    inset 0 1px 0 var(--material-edge);
+}
+
+.material-sheet {
+  background: var(--surface-elevated);
+  border: 1px solid var(--material-edge);
+  box-shadow:
+    var(--material-sheet-shadow),
+    inset 0 1px 0 var(--material-edge);
+  transition-property: opacity, transform;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .material-bar {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(242, 236, 226, 0.035) 0%,
+        rgba(242, 236, 226, 0) 100%
+      ),
+      var(--material-bar-background);
+    -webkit-backdrop-filter: var(--material-bar-filter);
+    backdrop-filter: var(--material-bar-filter);
+  }
+
+  .material-sheet {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(242, 236, 226, 0.045) 0%,
+        rgba(242, 236, 226, 0) 100%
+      ),
+      var(--material-sheet-background);
+    -webkit-backdrop-filter: var(--material-sheet-filter);
+    backdrop-filter: var(--material-sheet-filter);
+  }
+}
+
+.section-label {
+  font-family: var(--font-label), system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--primary);
+}
+
+.btn-primary {
+  font-family: var(--font-label), system-ui, sans-serif;
+  font-weight: 600;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1.35rem;
+  font-size: 0.92rem;
+  color: #0a0908;
+  background-image: linear-gradient(180deg, #dfc26a 0%, #cca74b 52%, #b38f38 100%);
+  box-shadow:
+    0 4px 18px var(--tint-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transition:
+    filter var(--duration-feedback) ease,
+    transform var(--duration-feedback) var(--ease-spring-snappy),
+    box-shadow var(--duration-transition) ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 6px 24px rgba(204, 167, 75, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.btn-primary:active {
+  transform: translateY(1px) scale(0.99);
+  filter: brightness(0.96);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.btn-outline {
+  font-family: var(--font-label), system-ui, sans-serif;
+  font-weight: 500;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  font-size: 0.92rem;
+  color: var(--foreground);
+  background: rgba(20, 19, 18, 0.6);
+  border: 1px solid color-mix(in srgb, var(--label) 15%, transparent);
+  transition:
+    background-color var(--duration-feedback) ease,
+    border-color var(--duration-feedback) ease,
+    color var(--duration-feedback) ease,
+    transform var(--duration-feedback) var(--ease-spring-snappy);
+}
+
+.btn-outline:hover {
+  background: rgba(35, 32, 29, 0.85);
+  border-color: rgba(204, 167, 75, 0.4);
+}
+
+.btn-outline:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.038;
+  mix-blend-mode: overlay;
+  background-image:
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(255, 255, 255, 0.08) 0 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at 70% 40%,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      transparent 1px
+    );
+  background-size: 11px 11px, 17px 17px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anim-fade-up {
+    animation: fade-up 560ms var(--ease-spring-smooth) both;
+  }
+
+  .anim-delay-1 {
+    animation-delay: 90ms;
+  }
+
+  .anim-delay-2 {
+    animation-delay: 180ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.12s !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body,
+  .surface-card,
+  .surface-card-focus {
+    background-image: none;
+  }
+
+  .material-bar,
+  .material-sheet {
+    background: var(--surface-elevated);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .surface-card,
+  .surface-card-focus,
+  .material-bar,
+  .material-sheet {
+    border-color: var(--label-secondary);
+  }
+}
+
+@media (forced-colors: active) {
+  body,
+  .surface-card,
+  .surface-card-focus,
+  .material-bar,
+  .material-sheet {
+    background: Canvas;
+    background-image: none;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
