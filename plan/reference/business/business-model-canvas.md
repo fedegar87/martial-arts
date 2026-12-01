@@ -3,7 +3,7 @@
 **Status:** v1 state-of-the-art Strategyzer/Osterwalder
 **Data:** 2026-06-04
 **Scope:** trasformare Skill Practice da PWA personale/pilota a servizio sostenibile per scuole, federazione e praticanti usando Business Model Canvas, Value Proposition Canvas, Business Model Environment e testing sistematico delle ipotesi.
-**Fonte prodotto:** `plan/current-plan.md`, `plan/2026-05-02-monetization-strategy.md`, `plan/reference/business/positioning-analysis.md`, `archive/04-validation-framework.md`.
+**Fonte prodotto:** `plan/current-plan.md`, `plan/reference/business/monetization-strategy.md`, `plan/reference/business/positioning-analysis.md`, `archive/04-validation-framework.md`.
 
 ---
 

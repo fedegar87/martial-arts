@@ -2,7 +2,7 @@
 
 Versione: 2026-11-08.
 
-Questo documento e' la guida rapida per scegliere componenti UI, classi locali e cartelle. Il piano completo e' in `docs/ui-codebase-refactor-plan.md`.
+Questo documento e' la guida rapida per scegliere componenti UI, classi locali e cartelle.
 
 ## Cartelle
 

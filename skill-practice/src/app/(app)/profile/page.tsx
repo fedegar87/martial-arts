@@ -1,10 +1,10 @@
 import { Disclosure } from "@/components/primitives/Disclosure";
 import { ChangePasswordSection } from "@/components/profile/ChangePasswordSection";
 import { GradeEditor } from "@/components/profile/GradeEditor";
+import { LocaleSwitcher } from "@/components/profile/LocaleSwitcher";
 import { PrivacyDataSection } from "@/components/profile/PrivacyDataSection";
 import { SignOutButton } from "@/components/profile/SignOutButton";
 import { TrainingReminderSettings } from "@/components/profile/TrainingReminderSettings";
-import { LocaleSwitcher } from "@/components/shared/LocaleSwitcher";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { UiTranslator } from "@/lib/i18n/config";

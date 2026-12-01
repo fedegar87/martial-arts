@@ -53,17 +53,11 @@ const allowedRoots = [
   "src/components/ui",
   "src/components/primitives",
   "src/lib/ui-classes.ts",
-  "src/components/shared/Chip.tsx",
-  "src/components/shared/OptionCard.tsx",
-  "src/components/shared/SegmentedNav.tsx",
 ];
 const domainExclusions = [
   "src/app/globals.css",
   "src/components/ui/",
   "src/components/primitives/",
-  "src/components/shared/Chip.tsx",
-  "src/components/shared/OptionCard.tsx",
-  "src/components/shared/SegmentedNav.tsx",
 ];
 
 function normalizePath(path) {

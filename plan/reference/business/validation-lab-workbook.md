@@ -900,7 +900,7 @@ Karate, Judo, Aikido, Taekwondo, Kung Fu, Kobudo, Ju Jitsu, Hapkido. In generale
 
 > ATTENZIONE: questo pricing freemium/per-scuola diverge dall'ipotesi corrente del piano
 > (quota annuale federazione post-pilota, vedi 1.4 e 2.3) e dalla strategia in
-> `plan/2026-05-02-monetization-strategy.md`. Da non assumere come deciso: e' materiale da testare con i buyer.
+> `plan/reference/business/monetization-strategy.md`. Da non assumere come deciso: e' materiale da testare con i buyer.
 
 ### 13.10 Posizionamento
 
@@ -1022,5 +1022,5 @@ Elementi presenti in 13.11/13.12 ma NON ancora nei file `business-model-canvas*.
 
 1. ICP piu' preciso: il segmento d'ingresso non e' "scuola" generica. Formulazione Sessione 2 iniziale: "scuola strutturata analogica" (curriculum gia' formalizzato + gestione ancora manuale). Formulazione operativa raffinata: "patrimonio tecnico pronto, supporto didattico interno, materiali dispersi, maestro sponsor e decision path". E' la tensione che crea valore, ma solo se il maestro puo agire.
 2. Assi di segmentazione: formalizzazione/prontezza del patrimonio tecnico + logica di valore della piattaforma come due variabili-guida. La frizione nella distribuzione/pratica resta filtro operativo, non asse narrativo principale.
-3. Scuola come operatore economico: scenari revenue-sharing / premium agli allievi / white label - estendono la monetizzazione oltre la sola "quota federazione post-pilota" del piano. ATTENZIONE: divergono da 1.4/2.3 e da `2026-05-02-monetization-strategy.md`; trattare come target strategico futuro, non come decisione del primo pilota.
+3. Scuola come operatore economico: scenari revenue-sharing / premium agli allievi / white label - estendono la monetizzazione oltre la sola "quota federazione post-pilota" del piano. ATTENZIONE: divergono da 1.4/2.3 e da `plan/reference/business/monetization-strategy.md`; trattare come target strategico futuro, non come decisione del primo pilota.
 4. Sequenza go-to-market "istruttori indipendenti -> scuole -> white label -> federazioni": ordine di attacco diverso dal "pilota federazione" oggi ipotizzato; da confrontare con la scorecard opportunita'.

@@ -473,11 +473,11 @@ skill-practice/
 │   │   ├── sessions/                   # WeekdayChips, CadencePicker, RepsStepper, SetupForm, ResetScheduleSection, PlanFormsSection
 │   │   ├── calendar/                   # Calendar, CalendarDayPanel, CalendarEventCard, PracticeCompletionToggle, AddFreePracticeSheet
 │   │   ├── library/                    # DisciplineToggle, LibraryFilters, GradeSection, LockedGradeSection, ProgramSkillRow, CatalogMarkerLegend
-│   │   ├── programma/                  # PlanTabsNav (Scuola/Programma personale)
+│   │   ├── programma/                  # ProgramSelector, ProgramManagement, CustomProgramItemStatus
 │   │   ├── plan/                       # Editor piano (exam/custom)
 │   │   ├── progress/                   # Visualizzazioni progresso
 │   │   ├── skill/                      # VideoPlayer (unica variante attiva), badge livello/stato
-│   │   ├── profile/                    # GradeEditor, ChangePasswordSection, PrivacyDataSection, TrainingReminderSettings, SignOutButton
+│   │   ├── profile/                    # GradeEditor, LocaleSwitcher, ChangePasswordSection, PrivacyDataSection, TrainingReminderSettings, SignOutButton
 │   │   ├── news/                       # BulletinHeader, comunicazioni + badge unread
 │   │   ├── legal/                      # LegalLinks, LegalPage
 │   │   ├── pwa/                        # ServiceWorkerRegister, TrainingReminderPrompt
@@ -513,10 +513,9 @@ skill-practice/
 │   │   │   ├── push-notifications.ts
 │   │   │   └── account.ts              # Richiesta cancellazione (Sprint 1.11)
 │   │   ├── skill-video.ts              # Varianti video, selezione ?v=2 e miniature locali (puro, P2)
-│   │   ├── practice-logic.ts           # Fallback "oggi fai questo" senza schedule (puro)
+│   │   ├── practice-logic.ts           # Logica pura di rotazione legacy (testata, non invocata da /today con schedule obbligatoria)
 │   │   ├── session-scheduler.ts        # getScheduledSession(date, schedule, items) puro
 │   │   ├── calendar-logic.ts           # DayView calendario (puro, testato)
-│   │   ├── plan-manager.ts             # Genera UserPlanItem da ExamProgram
 │   │   ├── progress-logic.ts           # Maturità piano, streak, readiness
 │   │   ├── session-progress.ts
 │   │   ├── grades.ts                   # Mapping grado ↔ nome (Chieh, Mezza Luna, …)
@@ -535,11 +534,8 @@ skill-practice/
 │   │   ├── date.ts | labels.ts | ui-classes.ts | perf.ts
 │   │   ├── types.ts                    # Tipi condivisi (DB + UI)
 │   │   └── utils.ts
-│   └── hooks/                          # Solo client-side reattivo (mutation)
-│       ├── usePracticeMutation.ts
-│       └── usePlanMutation.ts
 ├── supabase/
-│   └── migrations/                     # 26 migrations al 2026-05-16, vedi §5.1
+│   └── migrations/                     # 57 migrations (0001–0057)
 ├── scripts/
 │   ├── generate-fesk-seed.mjs          # Genera 0004_seed_fesk.sql da curriculum-mapping-fesk.md
 │   ├── sync-federation-events.mjs     # Primo import/manuale, nessun invio push
@@ -758,9 +754,9 @@ Algoritmo:
 1. Tutte le skill con `status = "focus"` → mostrate **ogni giorno**
 2. Skill con `status = "maintenance"` → **rotazione**, le 4 meno praticate (`sortByOldestPractice` + `slice(0, 4)`)
 
-**Nota:** questo è il fallback per utenti senza schedule attivo. La distribuzione "vera" (con cicli, pesi e algoritmo deterministico) è in §6.4 (`session-scheduler.ts`).
+**Nota:** modulo puro mantenuto e coperto da test; attualmente `/today` richiede una schedule attiva (`TodayEmptyState` se assente). La distribuzione attiva (con cicli, pesi e algoritmo deterministico) è in §6.4 (`session-scheduler.ts`).
 
-### 6.2 Generazione piano da esame (`plan-manager.ts`)
+### 6.2 Generazione piano da esame (RPC Postgres)
 
 Quando l'utente seleziona un esame:
 1. Per ogni `ExamSkillRequirement` del programma → crea una `UserPlanItem` con `source: "exam_program"` e `status` dal `defaultStatus`

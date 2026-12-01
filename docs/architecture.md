@@ -1,7 +1,7 @@
 # Architettura e briefing operativo per LLM
 
-Data aggiornamento: 2026-11-30. Repo: `martial-arts/`, app principale:
-`skill-practice/`.
+Data aggiornamento: 2026-12-01. Repo: `martial-arts/`, app principale:
+`skill-practice/`, landing pubblica pilota: `landing/`.
 
 Questo documento e' la mappa tecnica canonica dell'app. Serve a dare contesto
 a un altro LLM o a un nuovo maintainer prima di modificare il progetto. Descrive
@@ -93,6 +93,15 @@ martial-arts/
 |   |-- CLAUDE.md
 |   `-- reference/
 |-- archive/
+|-- tools/
+|   `-- video/
+|-- landing/
+|   |-- package.json
+|   |-- next.config.ts
+|   |-- vercel.json
+|   |-- public/screens/
+|   |-- scripts/app-screens/
+|   `-- src/
 `-- skill-practice/
     |-- package.json
     |-- next.config.ts
@@ -100,7 +109,11 @@ martial-arts/
     |-- public/
     |-- scripts/
     |-- src/
-    |-- tests/browser/
+    |-- tests/
+    |   |-- browser/
+    |   |-- database/
+    |   |-- server/
+    |   `-- sql/
     |-- supabase/migrations/
     `-- docs/
 ```
@@ -110,8 +123,10 @@ Cartelle importanti:
 - `plan/current-plan.md`: fonte prodotto/strategia, contiene anche storico
   lungo; alcune parti storiche sono deliberatamente superate.
 - `archive/`: ricerca di mercato e validazione, read-only salvo esplicita richiesta.
-- `skill-practice/`: unica app reale. Non e' monorepo.
-- `skill-practice/docs/`: documenti correnti di UI, verifiche accessi e condizioni legali aperte.
+- `skill-practice/`: PWA principale. Non e' un monorepo.
+- `landing/`: landing pubblica autonoma per il pilota (Next.js su Vercel Hobby, D18; dettagli in [../landing/README.md](../landing/README.md)).
+- `tools/video/`: strumenti locali separati per video tutorial/promo e runtime browser condiviso con test/capture.
+- `skill-practice/docs/`: documenti correnti di UI, i18n, verifiche accessi/auth/allenamento e condizioni legali aperte.
 
 ## 4. Stack tecnico corrente
 
@@ -289,14 +304,20 @@ Profilo corrente:
 
 Landing/login:
 
-1. Utente apre `/`.
-2. Se non loggato va a `/login`.
-3. Dopo login, se `next` e' valido torna al deep link; altrimenti
-   `resolveLandingDestination(profile)` manda a `/hub` o `/onboarding`.
+1. `/` e' pubblica e renderizza la landing (`FeskLandingHero`) con CTA `Entra`,
+   la cui destinazione e' risolta da `resolveLandingDestination(profile)` (`/login`
+   se anonimo, `/hub` o `/onboarding` se autenticato).
+2. Dopo login su `/login`, se `next` e' un path interno protetto valido viene
+   consumato; altrimenti il redirect porta a `/hub`.
+3. `/hub` verifica `isProfileOnboarded(profile)` e redirige a `/onboarding` se
+   il setup iniziale manca.
 
 Onboarding:
 
-1. Profilo creato da trigger `handle_new_user`.
+1. Profilo creato da trigger `handle_new_user` da invito `pending` in
+   `user_invites` (con eccezione esplicita di bootstrap admin a `user_profiles`
+   vuoto e esattamente una scuola in `schools`, da chiudere prima di esporre
+   una nuova istanza).
 2. Utente imposta livelli Shaolin/T'ai Chi e sceglie esame o nessun esame.
 3. `isProfileOnboarded` considera onboarded il profilo in custom mode o con
    esame preparato.
@@ -553,12 +574,16 @@ Stato reale del dominio:
 - Il modello contiene `school_id` su contenuti statici e profili con isolamento
   RLS (`0028`), con l'unica eccezione nota di `federation_events` (`0049`).
 - La visibilita del catalogo e del piano e' governata lato DB da
-  `public.is_skill_in_scope(skill_id)` (`0046`): gli studenti
-  (`up_to_assigned_level`, `profile_locked = true`) vedono fino al livello
-  successivo a quello posseduto per le discipline praticate (`<> 0`), senza
-  `Altro` (`is_extra`), piu l'outline solo-titolo dei livelli futuri
-  (`list_locked_skill_outline`, `0047`); gli utenti `all_school_content` vedono
-  tutto.
+  `public.is_skill_in_scope(skill_id)` (`0046`): richiede stessa `school_id`,
+  consente bypass completo per `content_access_mode = 'all_school_content'`,
+  applica il gate `can_view_extra_content` per `is_extra` e ammette la tecnica
+  se rientra fino al livello successivo della disciplina praticata (`<> 0`)
+  oppure se appartiene all'esame in preparazione. Nel preset normale studente
+  (`up_to_assigned_level`, `can_view_extra_content = false`, `profile_locked = true`,
+  dove `profile_locked` protegge le modifiche profilo ma non fa parte del
+  predicato di lettura) l'allievo vede fino al grado successivo senza `Altro`,
+  piu l'outline solo-titolo dei livelli futuri (`list_locked_skill_outline`, `0047`).
+  Il catalogo UI (`src/lib/queries/skills.ts`) applica ulteriori filtri di vista.
 - Il dominio DB/TS resta deliberatamente FESK-first (`shaolin`/`taichi`, scala
   Chi/Chieh/Mezza Luna `8..-7`) finche non si attiva una seconda organizzazione
   reale.
@@ -593,6 +618,7 @@ Query files:
 | --- | --- |
 | `account.ts` | Deletion/export account |
 | `calendar.ts` | DayView calendario e skill options |
+| `custom-programs.ts` | Programmi personali multipli con nome (`0057`) |
 | `federation-events.ts` | Eventi nel periodo e selezioni/preferenze dell'utente |
 | `exam-programs.ts` | Programmi esame e requisiti |
 | `news.ts` | Bacheca/unread |
@@ -619,7 +645,9 @@ Action files:
 | `account.ts` | Richiesta cancellazione account |
 | `auth.ts` | Login, logout, reset/update/change password |
 | `calendar.ts` | Toggle completamento per data, pratica libera |
+| `custom-programs.ts` | Crea, rinomina, attiva ed elimina programmi personali (`0057`) |
 | `federation-events.ts` | Opt-in/rimozione evento con auth, validazione e rilettura server |
+| `locale.ts` | Salvataggio lingua preferita account/cookie (`it`/`fr`) |
 | `news.ts` | Mark news seen |
 | `onboarding.ts` | Setup iniziale e scelta esame |
 | `plan.ts` | Piano exam/custom, add/hide/status |
@@ -647,19 +675,23 @@ Moduli testabili in `src/lib/`:
 
 | File | Responsabilita |
 | --- | --- |
-| `practice-logic.ts` | Fallback "oggi": focus tutti i giorni + maintenance meno praticate |
+| `practice-logic.ts` | Logica pura legacy focus + rotazione maintenance (testata; `/today` richiede oggi uno schedule attivo) |
 | `session-scheduler.ts` | Scheduler deterministico su ciclo N settimane x giorni |
 | `calendar-logic.ts` | DayView calendario, scheduled/free, future/toggle |
+| `content-localization.ts` | Risoluzione traduzioni JSONB con fallback |
+| `custom-program-logic.ts` | Validazione e helper puri per programmi personali con nome |
 | `ical-events.ts` | Parser ICS con timezone, ricorrenze, annullamenti e limiti |
 | `federation-event-logic.ts` | Disponibilita', scadenza, orari e payload eventi |
 | `progress-logic.ts` | Calendar 90 giorni, readiness, conteggi sessioni |
 | `session-progress.ts` | Stato sessioni e reps su periodo |
+| `skill-presentation.ts` | Presentazione sottotitoli/durate/video nelle liste |
+| `skill-video.ts` | Varianti video, selezione `?v=2` e miniature locali |
 | `grades.ts` | Scala FESK, label, next grade, esami selezionabili |
-| `plan-manager.ts` | Costruzione item manuale |
 | `onboarding-state.ts` | Profilo onboarded |
 | `landing.ts` | Landing destination |
 | `auth-validation.ts` | Email/password/redirect validation |
-| `youtube.ts` | Parsing URL YouTube |
+| `youtube.ts` | Parsing e validazione URL YouTube |
+| `youtube-api.ts` | Loader condiviso YouTube IFrame API |
 | `push-notifications.ts` | Helper puri per subscription/time/payload |
 | `date.ts` | Date locali `YYYY-MM-DD`, default Europe/Rome |
 | `perf.ts` | Timing helper server-only |
@@ -761,7 +793,11 @@ Push reminders:
   Supabase `pg_cron` + `pg_net` (`scripts/setup-push-cron.sql`, finestra di
   recupero 90m e retry sui `failed`).
 - Sender: `src/lib/training-reminder-sender.ts`, usa service role, `web-push` e
-  fallback `VAPID_SUBJECT` da `brand.supportEmail`.
+  fallback `VAPID_SUBJECT` da `brand.supportEmail`. Nel run del cron i
+  promemoria allenamento precedono gli eventi; le delivery `failed` vengono
+  ritentate entro la finestra di recupero (le `pending` bloccate non vengono
+  reclamate automaticamente), le risposte HTTP 404/410 revocano la
+  subscription (`revoked_at`), e gli errori sono isolati per proprietario/evento.
 - Payload costruito in `src/lib/push-notifications.ts`.
 - Eventi: `event-reminder-sender.ts` invia solo quelli scelti con Ricordamelo,
   il giorno prima all'orario/fuso comune salvato. Esclude annullati e iniziati;
@@ -940,9 +976,13 @@ Coverage:
   usa-e-getta, con Auth simulata e grant dichiarati. Non osserva le impostazioni
   del provider, l'API PostgREST o i grant della produzione.
 - Non e' una suite E2E con account e database reali.
-- Comandi: `npm run test:custom-selection` e `npm run test:federation-calendar`.
-  Usano il tooling browser locale in `tools/video/`; gli artefatti sono in
-  `skill-practice/test-results/` (ignorata da Git).
+- Comandi suite aggiuntive (dopo `npm run build`, riusano esbuild/Chromium di `../tools/video/` e PGlite locale in `test-results/sql-tools/`, artefatti in `skill-practice/test-results/` ignorata da Git):
+  - `npm run test:custom-selection`, `npm run test:federation-calendar`, `npm run test:i18n`, `npm run test:profile` (`tests/browser/`)
+  - `npm run test:training-schedule` (unitari + `tests/server/training-schedule.mjs` + `tests/browser/training-schedule.smoke.mjs`)
+  - `npm run test:training-plan` (`tests/database/training-plan.mjs`)
+  - `npm run test:named-programs` (`tests/database/named-programs.mjs` + `tests/server/named-program-*.mjs` + `tests/browser/named-programs.smoke.mjs`)
+  - `node tests/server/locale.mjs` e `node tests/database/invite-locale.mjs` (documentati in `skill-practice/docs/i18n.md`).
+- CI GitHub (`.github/workflows/ci.yml`): esegue `lint`, `typecheck` e `test` su `skill-practice/`, e `lint` + `typecheck` su `landing/`.
 
 Quando tocchi:
 

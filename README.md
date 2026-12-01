@@ -10,11 +10,13 @@ PWA per la pratica guidata del curriculum FESK Shaolin + T'ai Chi.
 | [plan/white-label-strategy.md](plan/white-label-strategy.md) | Strategia per altre scuole e arti marziali |
 | [docs/architecture.md](docs/architecture.md) | Architettura, operativita' e debito tecnico aperto |
 | [skill-practice/](skill-practice/) | App Next.js, migrazioni e test |
+| [landing/](landing/) | Landing pubblica Next.js per il pilota (progetto autonomo, D18) |
 | [plan/reference/](plan/reference/) | Curriculum, identita' visiva e ricerca business |
-| [archive/](archive/) e [docs/research/](docs/research/) | Evidenze di ricerca e validazione |
+| [archive/](archive/) | Cronologia di ricerca e validazione (sola lettura) |
 | [tools/video/](tools/video/) | Strumenti per tutorial e video promozionali |
 
 Setup e controlli dell'app: [skill-practice/README.md](skill-practice/README.md).
+Setup landing pilota: [landing/README.md](landing/README.md).
 Setup video: [docs/video-tutorial-setup.md](docs/video-tutorial-setup.md).
 Regole di manutenzione: [CLAUDE.md](CLAUDE.md) e [plan/CLAUDE.md](plan/CLAUDE.md).
 
