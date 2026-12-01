@@ -1,15 +1,15 @@
 const principles = [
   {
     title: "Solo su invito",
-    text: "Nessuna iscrizione pubblica: decidi tu chi entra, con il grado già assegnato.",
+    text: "Scegli quali allievi invitare e con quale grado farli iniziare.",
   },
   {
     title: "Solo didattica",
-    text: "Niente quote o presenze: resta accanto agli strumenti di segreteria che usi già.",
+    text: "Gli allievi seguono le tue indicazioni anche a casa. Per quote e presenze continui a usare gli strumenti della segreteria.",
   },
   {
-    title: "Contenuti della scuola",
-    text: "Programma e video restano tuoi; quelli dei gradi futuri restano protetti.",
+    title: "Materiali per grado",
+    text: "Nell’app ogni allievo apre video e note fino al grado che sta preparando. Dei gradi successivi vede solo l’indice.",
   },
 ] as const;
 
@@ -24,7 +24,7 @@ export function TrustSection() {
           id="trust-title"
           className="type-title mx-auto max-w-[20ch] lg:max-w-none"
         >
-          Accanto al maestro, non al suo posto.
+          Sei tu a guidare la pratica.
         </h2>
         <ul className="mt-[clamp(2.5rem,2rem+2vw,4rem)] grid gap-9 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-border">
           {principles.map((principle) => (

@@ -1,57 +1,60 @@
-# Skill Practice — Landing Page
+# Skill Practice — Landing
 
-Sito vetrina standalone per presentare **Skill Practice** a scuole e maestri di Kung Fu tradizionale (e raccogliere richieste di pilota gratuito).
+Pagina per i maestri di Kung Fu Chang che vogliono provare il quaderno tecnico con la propria scuola. Il pilota gratuito dura 30 giorni e coinvolge 5–15 allievi. La landing è un progetto Next.js autonomo.
 
-Mantiene deliberatamente separati codice, Service Worker, manifest e SEO rispetto alla PWA operativa FESK in `../skill-practice/`.
+## Sviluppo e verifica
 
-## Sviluppo locale
-
-```bash
-cd landing
-npm install
-npm run dev
-```
-
-Apri `http://localhost:3000`.
-
-## Schermate dell'app
-
-Le immagini in `public/screens/` e l'anteprima `src/app/opengraph-image.png` sono screenshot delle pagine reali di `../skill-practice` (Allenamento, Scheda, Scuola, Progressi), renderizzate con dati dimostrativi neutri: nessun utente, video o marchio reale.
-
-Per rigenerarle dopo una modifica all'interfaccia dell'app:
-
-```bash
-cd ../skill-practice && npm run build   # CSS e font compilati dell'app
-cd ../landing && npm run screens
-```
-
-Lo script (`scripts/app-screens/capture.mjs`) legge `skill-practice` in sola lettura, sostituisce query, azioni e servizi Next con le fixture di `scripts/app-screens/fixtures/`, blocca ogni richiesta esterna e usa esbuild e Playwright già installati in `../tools/video`. I dati dimostrativi sono in `fixtures/data.js`.
-
-## Controlli prima del deploy
+Da `landing/` eseguire `npm ci` e `npm run dev`. Per riprodurre le opzioni di contatto, copiare `.env.example` in `.env.local` e valorizzare i canali da provare. La home e l’informativa sono generate alla build. Dopo aver modificato le variabili in Vercel, eseguire un nuovo deploy.
 
 ```bash
 npm run lint
 npm run typecheck
 npm run build
+npm start
 ```
 
-## Deploy gratuito su Vercel (Hobby — 0 €/mese)
+## Contatti
 
-1. Su Vercel clicca **Add New → Project** e importa questo stesso repository Git.
-2. Imposta **Root Directory** su `landing` (lascia il framework preset **Next.js**).
-3. Imposta le variabili d'ambiente elencate in `.env.example` (Production e Preview):
-   - `NEXT_PUBLIC_WHATSAPP_NUMBER`: numero WhatsApp in formato internazionale, solo cifre (es. `393401234567`).
-   - `NEXT_PUBLIC_CONTACT_EMAIL`: email pubblica del pulsante "Scrivimi un'email".
-   - `NEXT_PUBLIC_FOUNDER_NAME`: opzionale, nome mostrato nella nota di chi risponde.
-   - `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`: opzionali; il modulo di richiesta compare solo se sono configurati (Resend Free: fino a 3.000 email/mese).
+| Configurazione | Azione nel primo schermo | Sezione contatti |
+|---|---|---|
+| WhatsApp | Apre una conversazione con messaggio modificabile | Pulsante WhatsApp |
+| Email | Apre una bozza nel programma di posta | Pulsante email |
+| WhatsApp ed email | WhatsApp, con email accanto su desktop | Entrambi i pulsanti |
+| Solo modulo | Porta al modulo | Tre campi già visibili |
+| Canale diretto e modulo | Usa il canale diretto | Modulo espandibile |
+| Nessun canale valido o un valore impostato ma non valido | In sviluppo e anteprima rimanda alle schermate | La build Vercel di produzione si ferma e indica la variabile |
 
-   Un canale non configurato non viene mostrato. In produzione la build si ferma se non c'è nessun canale di contatto: meglio un deploy fallito che una pagina senza modo di risponderti.
-4. Clicca **Deploy**.
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` contiene il numero con `+` e prefisso internazionale, ad esempio `+39 340 1234567`. Senza `+` un cellulare italiano verrebbe letto come numero estero. `NEXT_PUBLIC_CONTACT_EMAIL` espone l’indirizzo al pubblico. `NEXT_PUBLIC_FOUNDER_NAME` è la firma facoltativa di chi risponde.
+- Il modulo richiede `RESEND_API_KEY` e un destinatario valido. `CONTACT_TO_EMAIL` è privato e ha precedenza sull’email pubblica. Il mittente di prova `onboarding@resend.dev` può scrivere soltanto alla casella dell’account Resend. Per un altro destinatario configurare `CONTACT_FROM_EMAIL` con un dominio verificato. [Mittente di prova Resend](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain)
+- Con JavaScript attivo il modulo invia un POST JSON a `/api/contact`. Senza JavaScript il browser invia un POST alla pagina `/richiesta`, dove è possibile correggere i campi. Un errore del provider lascia i dati disponibili per riprovare.
 
-### SEO e anteprima WhatsApp inclusi
+## Informativa e indicizzazione
 
-- Rendering statico (SSG) su CDN Edge (`fra1`).
-- Immagine Open Graph `1200×630` (`src/app/opengraph-image.png`, generata con `npm run screens` dalla schermata reale dell'app) e favicon (`src/app/icon.tsx`).
-- Titolo entro 60 caratteri e descrizione entro 155 (`src/lib/site-config.ts`): oltre, Google li tronca.
-- `robots.txt` (`src/app/robots.ts`) e `sitemap.xml` (`src/app/sitemap.ts`) automatici.
-- Dati strutturati JSON-LD (`SoftwareApplication`, `Organization`, `FAQPage`) sincronizzati con le FAQ visibili.
+Prima di raccogliere richieste pubbliche, completare e rileggere `/privacy`. Le sezioni sui canali seguono la configurazione effettiva. I seguenti valori sono destinati alla pubblicazione.
+
+| Variabile | Valore da inserire |
+|---|---|
+| `PRIVACY_CONTROLLER` | Identità effettiva del titolare del trattamento |
+| `PRIVACY_CONTACT_EMAIL` | Recapito per esercitare i diritti. Se omesso viene usato `NEXT_PUBLIC_CONTACT_EMAIL` |
+| `PRIVACY_LEGAL_BASIS` | Una frase completa con la base giuridica applicabile alle richieste |
+| `PRIVACY_RETENTION` | Una frase completa con il periodo o il criterio di conservazione effettivo |
+
+Con dati incompleti o in Vercel Preview le pagine dichiarano `noindex` e la sitemap è vuota. I crawler possono leggere il tag. L’anteprima resta accessibile a chi ha il link. In produzione, con l’informativa configurata, la sitemap elenca home e privacy. La pagina di risposta al modulo resta esclusa. [Informazioni da fornire agli interessati](https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/8981258)
+
+## Schermate e anteprima social
+
+Le quattro schermate provengono dalle pagine reali della PWA, renderizzate con le fixture neutre di `scripts/app-screens/fixtures/`. Il generatore usa i CSS e i font di una build della PWA già disponibile, esbuild e Playwright di `../tools/video`. La PWA è una sorgente di sola lettura. Il deploy della landing usa i PNG presenti nel progetto.
+
+```bash
+npm run screens
+npm run screens -- library og
+```
+
+Il secondo comando aggiorna soltanto il programma e l’anteprima Open Graph. Verificare che titolo, selettore della disciplina e primo lucchetto siano visibili nello stesso telefono e che il titolo dell’anteprima si legga a 300 px.
+
+## Pubblicazione su Vercel
+
+1. Verificare che l’utilizzo previsto rientri nelle condizioni Hobby. Vercel riserva il piano agli usi personali o non commerciali. La gratuità del pilota, da sola, non stabilisce l’ammissibilità dell’acquisizione di scuole. [Condizioni Vercel, sezione 4](https://vercel.com/legal/terms#4-hobby-plan)
+2. Importare il repository come progetto Next.js e impostare **Root Directory** su `landing`. Le pagine statiche sono distribuite dalla CDN. `regions: ["fra1"]` indica la regione di esecuzione delle funzioni.
+3. Configurare contatti e informativa per l’ambiente di destinazione. Per un dominio personalizzato usare `NEXT_PUBLIC_SITE_URL`. In sua assenza viene usato il dominio di produzione fornito da Vercel.
+4. Verificare in anteprima il passaggio a WhatsApp, la bozza email e, se abilitato, l’arrivo di una richiesta di prova a una casella controllata. Per il modulo, provare anche un errore e la correzione con JavaScript disattivato. Controllare il primo schermo a 360 e 390 px, lo scorrimento della galleria e l’anteprima del link su un telefono.

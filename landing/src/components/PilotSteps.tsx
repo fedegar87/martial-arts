@@ -7,12 +7,13 @@ const steps = [
   {
     numeral: "II",
     title: "Preparo la tua scuola",
-    text: "Carico gradi e video e preparo gli inviti per 5–15 allievi.",
+    // ⁠ impedisce l'a capo dopo il trattino di "5–15".
+    text: "Carico gradi e video e preparo gli inviti per 5–⁠15 allievi.",
   },
   {
     numeral: "III",
     title: "La provate per 30 giorni",
-    text: "Senza costi né impegni: alla fine decidi tu.",
+    text: "Gli allievi aprono l’invito sul telefono e usano i tuoi materiali tra una lezione e l’altra.",
   },
 ] as const;
 
