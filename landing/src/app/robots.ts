@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
+import { allowIndexing } from "@/lib/privacy";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -8,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: `${siteConfig.siteUrl}/sitemap.xml`,
+    sitemap: allowIndexing ? `${siteConfig.siteUrl}/sitemap.xml` : undefined,
     host: siteConfig.siteUrl,
   };
 }

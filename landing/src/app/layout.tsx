@@ -5,6 +5,7 @@ import {
   Spectral,
 } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
+import { allowIndexing } from "@/lib/privacy";
 import "./globals.css";
 
 // Precaricati solo i due font del primo schermo; le etichette arrivano dopo.
@@ -43,10 +44,10 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   robots: {
-    index: true,
+    index: allowIndexing,
     follow: true,
     googleBot: {
-      index: true,
+      index: allowIndexing,
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,

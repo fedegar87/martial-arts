@@ -7,7 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { PilotSteps } from "@/components/PilotSteps";
 import { StructuredData } from "@/components/StructuredData";
 import { TrustSection } from "@/components/TrustSection";
-import { getContactDelivery } from "@/lib/contact-delivery";
+import { getContactDelivery } from "@/lib/contact-config";
 
 export default function HomePage() {
   const formEnabled = getContactDelivery() !== null;
@@ -15,9 +15,9 @@ export default function HomePage() {
   return (
     <>
       <StructuredData />
-      <Navbar />
+      <Navbar formEnabled={formEnabled} />
       <main id="contenuto" className="flex-1">
-        <Hero />
+        <Hero formEnabled={formEnabled} />
         <AppGallery />
         <TrustSection />
         <PilotSteps />

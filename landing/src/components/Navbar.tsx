@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 
-export function Navbar() {
+export function Navbar({ formEnabled }: { formEnabled: boolean }) {
+  const hasContact = Boolean(
+    siteConfig.whatsappNumber || siteConfig.contactEmail || formEnabled,
+  );
+
   return (
     <header className="material-bar sticky top-0 z-30 border-b">
       <div className="page-container flex h-16 items-center justify-between gap-3">
         <Link
           href="/"
-          className="type-heading whitespace-nowrap tracking-tight text-foreground no-underline"
+          className="type-heading inline-flex min-h-11 items-center whitespace-nowrap tracking-tight text-foreground no-underline"
         >
           {siteConfig.name}
         </Link>
@@ -15,16 +19,19 @@ export function Navbar() {
           aria-label="Navigazione principale"
           className="flex items-center gap-6"
         >
+          {hasContact && (
+            <Link
+              href="/#app"
+              className="type-note hidden min-h-11 items-center no-underline transition-colors hover:text-foreground md:inline-flex"
+            >
+              Come funziona
+            </Link>
+          )}
           <Link
-            href="/#app"
-            className="type-note hidden no-underline transition-colors hover:text-foreground md:inline"
+            href={hasContact ? "/#contatti" : "/#app"}
+            className="btn btn-tint btn-compact"
           >
-            Come funziona
-          </Link>
-          <Link href="/#contatti" className="btn btn-tint btn-compact">
-            <span className="hidden max-[359px]:inline">Pilota</span>
-            <span className="max-[359px]:hidden sm:hidden">Pilota gratuito</span>
-            <span className="hidden sm:inline">Richiedi il pilota gratuito</span>
+            {hasContact ? "Contatti" : "Schermate"}
           </Link>
         </nav>
       </div>

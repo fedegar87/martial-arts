@@ -1,4 +1,6 @@
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+import { getDirectContacts } from "./contact-config";
+
+export { isValidEmail } from "./contact-config";
 
 function normalizeUrl(raw: string | undefined): string | undefined {
   if (!raw) return undefined;
@@ -13,21 +15,6 @@ function normalizeUrl(raw: string | undefined): string | undefined {
   } catch {
     return undefined;
   }
-}
-
-export function isValidEmail(value: string): boolean {
-  return EMAIL_PATTERN.test(value);
-}
-
-function normalizeEmail(raw: string | undefined): string {
-  const email = raw?.trim() ?? "";
-  return isValidEmail(email) && !email.endsWith("tuodominio.it") ? email : "";
-}
-
-// E.164: al massimo 15 cifre, prefisso internazionale incluso.
-function normalizeWhatsAppNumber(raw: string | undefined): string {
-  const digits = (raw ?? "").replace(/\D/g, "");
-  return digits.length >= 8 && digits.length <= 15 ? digits : "";
 }
 
 const resolvedSiteUrl =
@@ -47,10 +34,7 @@ export const siteConfig = {
   siteUrl: resolvedSiteUrl,
   locale: "it_IT",
   lang: "it",
-  contactEmail: normalizeEmail(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
-  whatsappNumber: normalizeWhatsAppNumber(
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
-  ),
+  ...getDirectContacts(),
   founderName: process.env.NEXT_PUBLIC_FOUNDER_NAME?.trim() ?? "",
 } as const;
 
@@ -61,24 +45,19 @@ export type FaqEntry = {
 
 export const faqEntries: readonly FaqEntry[] = [
   {
-    question: "Sostituisce il maestro o la lezione?",
+    question: "I video della scuola restano riservati?",
     answer:
-      "No. È pensata per i giorni tra una lezione e l'altra: aiuta l'allievo a ricordare le sequenze e a seguire le note della scuola, così arriva in palestra più preparato.",
+      "Nell’app l’accesso segue il grado assegnato. Se usi un video YouTube non in elenco, chi riceve il suo link può guardarlo anche fuori dall’app. Per il pilota scegli tu quali video condividere.",
   },
   {
-    question: "È un gestionale per quote o presenze?",
+    question: "Come si usa sul telefono?",
     answer:
-      "No. Si occupa solo di didattica e pratica tecnica, accanto agli strumenti di segreteria che usi già.",
-  },
-  {
-    question: "Bisogna scaricarla da uno store?",
-    answer:
-      "No. Si apre dal browser, in italiano o in francese, e si aggiunge alla schermata Home di iPhone e Android in due tocchi; i promemoria di allenamento arrivano come notifiche.",
+      "Si apre dal browser, in italiano o in francese. Chi vuole i promemoria di allenamento può attivare le notifiche. Su iPhone occorre prima aggiungere l’app alla schermata Home e riaprirla da lì.",
   },
   {
     question: "Cosa succede dopo i 30 giorni?",
     answer:
-      "Decidi liberamente se proseguire o fermarti, senza alcun vincolo. Il pilota non ha costi.",
+      "Ci sentiamo per capire com’è andata con gli allievi. Decidi tu se proseguire o fermarti, senza alcun impegno.",
   },
 ] as const;
 
@@ -96,7 +75,7 @@ export function buildMailtoHref(): string | null {
   if (!siteConfig.contactEmail) return null;
   const subject = encodeURIComponent("Pilota Skill Practice");
   const body = encodeURIComponent(
-    "Buongiorno,\n\nvorrei vedere Skill Practice e capire come funziona il pilota per la mia scuola.\n\nScuola e città:\nNumero indicativo di allievi:\n",
+    "Buongiorno,\n\nvorrei vedere Skill Practice e capire come funziona il pilota per la mia scuola.",
   );
   return `mailto:${siteConfig.contactEmail}?subject=${subject}&body=${body}`;
 }

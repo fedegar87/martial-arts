@@ -11,6 +11,7 @@ export function ContactSection({ formEnabled }: { formEnabled: boolean }) {
   const whatsappHref = buildWhatsAppHref();
   const mailtoHref = buildMailtoHref();
   const hasDirectChannel = Boolean(whatsappHref || mailtoHref);
+  if (!hasDirectChannel && !formEnabled) return null;
 
   return (
     <section
@@ -23,26 +24,19 @@ export function ContactSection({ formEnabled }: { formEnabled: boolean }) {
           <h2 id="contact-title" className="type-title">
             Proviamola nella tua scuola.
           </h2>
-          <figure className="mx-auto mt-6 max-w-[34rem]">
-            <blockquote className="type-lead">
-              <p>
-                Ti rispondo io: ho sviluppato Skill Practice per allenarmi
-                nella Scuola Chang. Ti mostro l&apos;app in dieci minuti e
-                seguo personalmente ogni pilota.
-              </p>
-            </blockquote>
-            <figcaption className="type-note mt-3 text-foreground">
-              {siteConfig.founderName || "Chi sviluppa Skill Practice"}
-            </figcaption>
-          </figure>
+          <p className="type-lead mx-auto mt-6 max-w-[34rem]">
+            Ho sviluppato Skill Practice per allenarmi nella Scuola Chang.
+            Ti rispondo di persona e ti mostro l’app in dieci minuti.
+          </p>
+          {siteConfig.founderName && (
+            <p className="type-note mt-3 text-foreground">{siteConfig.founderName}</p>
+          )}
 
           {hasDirectChannel && (
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
               {whatsappHref && (
                 <a
                   href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="btn btn-gold"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -55,7 +49,7 @@ export function ContactSection({ formEnabled }: { formEnabled: boolean }) {
                   className={`btn ${whatsappHref ? "btn-quiet" : "btn-gold"}`}
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
-                  Scrivimi un&apos;email
+                  Scrivimi un’email
                 </a>
               )}
             </div>
@@ -66,8 +60,8 @@ export function ContactSection({ formEnabled }: { formEnabled: boolean }) {
               className="group mt-10 text-left"
               open={!hasDirectChannel || undefined}
             >
-              <summary className="type-note mx-auto flex w-fit cursor-pointer list-none items-center gap-2 text-foreground">
-                Preferisci lasciare i tuoi dati?
+              <summary className="type-note mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 px-2 text-foreground">
+                {hasDirectChannel ? "Preferisci che ti ricontatti?" : "Lascia un recapito"}
                 <ChevronDown
                   className="h-4 w-4 text-primary transition-transform duration-200 group-open:rotate-180"
                   aria-hidden="true"
@@ -79,14 +73,8 @@ export function ContactSection({ formEnabled }: { formEnabled: boolean }) {
             </details>
           )}
 
-          {!hasDirectChannel && !formEnabled && (
-            <p className="type-note mt-10">
-              I contatti non sono ancora configurati.
-            </p>
-          )}
-
           <p className="type-note mt-10">
-            Nessuna newsletter: uso i tuoi dati solo per risponderti.{" "}
+            Uso i tuoi dati solo per risponderti.{" "}
             <Link href="/privacy" className="text-link">
               Privacy
             </Link>

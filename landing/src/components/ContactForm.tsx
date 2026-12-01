@@ -1,143 +1,104 @@
 "use client";
 
-import { CheckCircle2, Send } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { CheckCircle2 } from "lucide-react";
+import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
+import { sendContactForm } from "@/app/richiesta/actions";
+import { contactFields, contactSuccessMessage, type ContactField } from "@/lib/contact-form";
 
-type Status =
-  | { kind: "idle" }
-  | { kind: "sending" }
+type Feedback =
   | { kind: "sent" }
-  | { kind: "error"; message: string };
-
-const fieldClassName =
-  "min-h-12 w-full rounded-lg border border-border bg-[var(--surface-inset)] px-4 text-base text-foreground placeholder:text-muted-foreground focus:border-primary";
-
-const labelClassName = "type-note block text-foreground";
+  | { kind: "error"; message: string; field?: ContactField };
 
 export function ContactForm({ primary }: { primary: boolean }) {
-  const [status, setStatus] = useState<Status>({ kind: "idle" });
+  // Prima dell’idratazione il browser invia un POST a una pagina con lo stesso modulo.
+  const [nativeResult, action] = useActionState(sendContactForm, null, "/richiesta");
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [sending, setSending] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const noticeRef = useRef<HTMLParagraphElement>(null);
+  const result = feedback ?? nativeResult;
+  const error = result?.kind === "error" ? result : null;
+
+  useEffect(() => {
+    if (!feedback) return;
+    const field = feedback.kind === "error" && feedback.field
+      ? formRef.current?.elements.namedItem(feedback.field)
+      : null;
+    if (field instanceof HTMLInputElement) field.focus();
+    else noticeRef.current?.focus();
+  }, [feedback]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
-    const payload = Object.fromEntries(new FormData(form));
-    setStatus({ kind: "sending" });
-
+    if (sending) return;
+    const payload = Object.fromEntries(new FormData(event.currentTarget));
+    setSending(true);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const result = (await response.json().catch(() => ({}))) as {
-        error?: string;
-      };
-      if (!response.ok) {
-        setStatus({
+      const data = await response.json();
+      if (response.ok && data.status === "sent") {
+        setFeedback({ kind: "sent" });
+      } else {
+        setFeedback({
           kind: "error",
-          message: result.error ?? "Controlla i campi e riprova.",
+          message: data.error || "Invio non riuscito. Riprova tra qualche minuto.",
+          field: data.field,
         });
-        return;
       }
-      form.reset();
-      setStatus({ kind: "sent" });
     } catch {
-      setStatus({
-        kind: "error",
-        message: "Connessione non riuscita. Riprova tra qualche minuto.",
-      });
+      setFeedback({ kind: "error", message: "Invio non riuscito. Controlla la connessione e riprova." });
+    } finally {
+      setSending(false);
     }
   }
 
-  if (status.kind === "sent") {
+  if (result?.kind === "sent") {
     return (
       <div role="status" className="flex items-start gap-3">
-        <CheckCircle2
-          className="mt-1 h-5 w-5 shrink-0 text-[var(--status-success)]"
-          aria-hidden="true"
-        />
-        <p className="type-body text-foreground">
-          Richiesta ricevuta. Ti ricontatto io per fissare una breve
-          dimostrazione.
-        </p>
+        <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[var(--status-success)]" aria-hidden="true" />
+        <p ref={noticeRef} tabIndex={-1} className="type-body text-foreground">{contactSuccessMessage}</p>
       </div>
     );
   }
 
-  const sending = status.kind === "sending";
-
+  const defaults = nativeResult?.kind === "error" ? nativeResult.values : undefined;
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form ref={formRef} action={action} onSubmit={handleSubmit} className="space-y-5">
       <div hidden aria-hidden="true">
         <label htmlFor="contact-website">Sito web</label>
-        <input
-          id="contact-website"
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-        />
+        <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-
-      <div className="space-y-2">
-        <label htmlFor="contact-name" className={labelClassName}>
-          Nome e cognome
-        </label>
-        <input
-          id="contact-name"
-          name="name"
-          type="text"
-          required
-          autoComplete="name"
-          className={fieldClassName}
-        />
-      </div>
-
-      <div className="space-y-2">
-        <label htmlFor="contact-school" className={labelClassName}>
-          Scuola e città
-        </label>
-        <input
-          id="contact-school"
-          name="school"
-          type="text"
-          required
-          autoComplete="organization"
-          placeholder="ASD Kung Fu · Milano"
-          className={fieldClassName}
-        />
-      </div>
-
-      <div className="space-y-2">
-        <label htmlFor="contact-channel" className={labelClassName}>
-          Email o numero WhatsApp
-        </label>
-        <input
-          id="contact-channel"
-          name="contact"
-          type="text"
-          required
-          inputMode="email"
-          autoComplete="email"
-          className={fieldClassName}
-        />
-      </div>
-
-      {status.kind === "error" && (
-        <p
-          role="alert"
-          className="type-note rounded-lg border border-[var(--status-error-text)]/40 bg-[var(--status-error-text)]/10 px-4 py-3 text-[var(--status-error-text)]"
-        >
-          {status.message}
-        </p>
+      {contactFields.map(({ name, label, autoComplete, maxLength }) => {
+        const invalid = error?.field === name;
+        const fieldId = `contact-${name}`;
+        return (
+          <div className="space-y-2" key={name}>
+            <label htmlFor={fieldId} className="type-note block text-foreground">{label}</label>
+            <input
+              id={fieldId}
+              name={name}
+              type="text"
+              required
+              autoComplete={autoComplete}
+              maxLength={maxLength}
+              defaultValue={defaults?.[name]}
+              autoFocus={nativeResult?.kind === "error" && nativeResult.field === name}
+              aria-invalid={invalid || undefined}
+              aria-describedby={invalid ? "contact-error" : undefined}
+              className="min-h-12 w-full rounded-lg border border-border bg-[var(--surface-inset)] px-4 text-base text-foreground focus:border-primary"
+            />
+            {invalid && <p id="contact-error" role="alert" className="type-note text-[var(--status-error-text)]">{error.message}</p>}
+          </div>
+        );
+      })}
+      {error && !error.field && (
+        <p ref={noticeRef} tabIndex={-1} role="alert" className="type-note text-[var(--status-error-text)]">{error.message}</p>
       )}
-
-      <button
-        type="submit"
-        disabled={sending}
-        className={`btn w-full ${primary ? "btn-gold" : "btn-quiet"}`}
-      >
-        <Send className="h-4 w-4" aria-hidden="true" />
+      <button type="submit" disabled={sending} className={`btn w-full ${primary ? "btn-gold" : "btn-quiet"}`}>
         {sending ? "Invio in corso…" : "Invia la richiesta"}
       </button>
     </form>
