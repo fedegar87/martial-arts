@@ -2,7 +2,7 @@
 
 **Status:** Active
 **Versione brief:** v3
-**Ultimo aggiornamento:** 2026-11-30
+**Ultimo aggiornamento:** 2026-12-01
 
 I piani operativi conclusi sono rimossi dopo aver consolidato le decisioni nei
 documenti correnti; lo storico resta in Git. I test browser ripetibili vivono
@@ -155,6 +155,20 @@ etichetta descrittiva o badge Attivo ripetuto sotto; restano dettagli degli
 esami e conteggio esercizi. La selezione evidenziata identifica il contenuto
 consultato, mentre Usa per allenarti conserva l'attivazione esplicita.
 
+**D18 — Landing pubblica per il pilota (2026-12-01):** sostituisce l'ipotesi
+Carrd/Framer di §15.6. Progetto Next.js separato in `landing/`, stessa versione
+di Next/React dell'app e nessuna dipendenza nuova, da pubblicare su Vercel Hobby
+come progetto a sé (Root Directory `landing`); nessun codice, manifest o service
+worker condiviso con `skill-practice`. Motivo: stessa identità visiva dell'app
+(token e font copiati da `globals.css`) e schermate reali a costo zero, generate
+con `npm run screens` renderizzando le pagine di `skill-practice` in sola lettura
+con dati dimostrativi, senza dati di produzione né marchio FESK. Contatti:
+WhatsApp ed email compaiono solo se configurati, il modulo solo con Resend; la
+build di produzione si ferma se manca ogni canale. Prima di pubblicarla
+indicizzabile valgono i trigger di §15.2 e l'informativa della landing va
+completata con il titolare del trattamento. Variabili e procedura in
+`landing/README.md`.
+
 ### 2.2 Decisioni aperte ⚠️
 
 | # | Decisione | Opzioni | Impatto | Priorità |
@@ -177,6 +191,7 @@ consultato, mentre Usa per allenarti conserva l'attivazione esplicita.
 | Video | YouTube unlisted embed | Zero infrastruttura video |
 | Calendario federale | Feed iCalendar pubblico, parser `ical.js` solo server | Snapshot Supabase, promemoria solo su eventi scelti |
 | Hosting | Vercel | Free tier |
+| Landing pubblica | Next.js separato in `landing/`, Vercel Hobby | Vedi D18; nessun codice condiviso con l'app |
 | Monorepo | No | Singolo progetto |
 
 **Esplicitamente escluso:** Supabase Storage video, signed URL, API route video, compressione/upload, CDN proprio.
@@ -1213,7 +1228,7 @@ L'AppHeader è non-sticky per evitare collisioni con sub-header sticky pre-esist
 
 Lo stato di onboarding è centralizzato in `src/lib/onboarding-state.ts` (helper `isProfileOnboarded`). Usato da landing, /hub, /onboarding per evitare check duplicati e inconsistenti.
 
-Per pre-vendita federazione: landing statica separata su Carrd (€19/anno) o Framer (free tier). Una pagina, value prop, screenshot, form contatto. Non integrata nell'app.
+Per il pilota con altre scuole: landing separata in `landing/` (Next.js su Vercel Hobby, vedi D18). Una pagina: value prop, schermate reali dell'app, pilota in tre passi, domande, contatto via WhatsApp/email e modulo opzionale. Non integrata nell'app.
 
 ---
 
