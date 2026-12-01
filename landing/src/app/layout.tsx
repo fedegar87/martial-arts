@@ -2,39 +2,32 @@ import type { Metadata, Viewport } from "next";
 import {
   Cormorant_Garamond,
   Plus_Jakarta_Sans,
-  Space_Mono,
   Spectral,
 } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
 import "./globals.css";
 
+// Precaricati solo i due font del primo schermo; le etichette arrivano dopo.
 const displayFont = Cormorant_Garamond({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["600"],
   display: "swap",
 });
 
 const bodyFont = Spectral({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: ["400"],
   display: "swap",
 });
 
 const labelFont = Plus_Jakarta_Sans({
   variable: "--font-label",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600"],
   display: "swap",
-});
-
-const monoFont = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -90,16 +83,15 @@ export default function RootLayout({
   return (
     <html
       lang={siteConfig.lang}
-      className={`dark ${displayFont.variable} ${bodyFont.variable} ${labelFont.variable} ${monoFont.variable} antialiased`}
+      className={`dark ${displayFont.variable} ${bodyFont.variable} ${labelFont.variable} antialiased`}
     >
-      <body className="min-h-dvh flex flex-col">
+      <body className="flex min-h-dvh flex-col">
         <a
           href="#contenuto"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
         >
           Salta al contenuto
         </a>
-        <div className="grain-overlay" aria-hidden="true" />
         {children}
       </body>
     </html>
