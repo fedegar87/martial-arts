@@ -14,6 +14,19 @@ npm run dev
 
 Apri `http://localhost:3000`.
 
+## Schermate dell'app
+
+Le immagini in `public/screens/` e l'anteprima `src/app/opengraph-image.png` sono screenshot delle pagine reali di `../skill-practice` (Allenamento, Scheda, Scuola, Progressi), renderizzate con dati dimostrativi neutri: nessun utente, video o marchio reale.
+
+Per rigenerarle dopo una modifica all'interfaccia dell'app:
+
+```bash
+cd ../skill-practice && npm run build   # CSS e font compilati dell'app
+cd ../landing && npm run screens
+```
+
+Lo script (`scripts/app-screens/capture.mjs`) legge `skill-practice` in sola lettura, sostituisce query, azioni e servizi Next con le fixture di `scripts/app-screens/fixtures/`, blocca ogni richiesta esterna e usa esbuild e Playwright già installati in `../tools/video`. I dati dimostrativi sono in `fixtures/data.js`.
+
 ## Controlli prima del deploy
 
 ```bash
