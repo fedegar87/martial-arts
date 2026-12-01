@@ -1,3 +1,5 @@
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 function normalizeUrl(raw: string | undefined): string | undefined {
   if (!raw) return undefined;
   const trimmed = raw.trim();
@@ -13,9 +15,19 @@ function normalizeUrl(raw: string | undefined): string | undefined {
   }
 }
 
-function normalizePhoneDigits(raw: string | undefined): string {
-  if (!raw) return "";
-  return raw.replace(/[^\d]/g, "");
+export function isValidEmail(value: string): boolean {
+  return EMAIL_PATTERN.test(value);
+}
+
+function normalizeEmail(raw: string | undefined): string {
+  const email = raw?.trim() ?? "";
+  return isValidEmail(email) && !email.endsWith("tuodominio.it") ? email : "";
+}
+
+// E.164: al massimo 15 cifre, prefisso internazionale incluso.
+function normalizeWhatsAppNumber(raw: string | undefined): string {
+  const digits = (raw ?? "").replace(/\D/g, "");
+  return digits.length >= 8 && digits.length <= 15 ? digits : "";
 }
 
 const resolvedSiteUrl =
@@ -23,16 +35,6 @@ const resolvedSiteUrl =
   normalizeUrl(process.env.VERCEL_PROJECT_PRODUCTION_URL) ??
   normalizeUrl(process.env.VERCEL_URL) ??
   "http://localhost:3000";
-
-const rawContactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() ?? "";
-const contactEmail =
-  rawContactEmail && !rawContactEmail.includes("tuodominio.it")
-    ? rawContactEmail
-    : "";
-
-const whatsappNumber = normalizePhoneDigits(
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
-);
 
 export const siteConfig = {
   name: "Skill Practice",
@@ -44,8 +46,11 @@ export const siteConfig = {
   siteUrl: resolvedSiteUrl,
   locale: "it_IT",
   lang: "it",
-  contactEmail,
-  whatsappNumber,
+  contactEmail: normalizeEmail(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+  whatsappNumber: normalizeWhatsAppNumber(
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
+  ),
+  founderName: process.env.NEXT_PUBLIC_FOUNDER_NAME?.trim() ?? "",
   keywords: [
     "app pratica kung fu",
     "quaderno tecnico digitale arti marziali",
@@ -80,27 +85,21 @@ export const faqEntries: readonly FaqEntry[] = [
   },
 ] as const;
 
-export function buildWhatsAppHref(customMessage?: string): string {
-  const defaultMessage =
-    customMessage ??
-    "Ciao, ho visto Skill Practice e vorrei informazioni per provare un pilota con la mia scuola di Kung Fu.";
-  const encoded = encodeURIComponent(defaultMessage);
-  if (siteConfig.whatsappNumber) {
-    return `https://wa.me/${siteConfig.whatsappNumber}?text=${encoded}`;
-  }
-  return `https://api.whatsapp.com/send?text=${encoded}`;
+const DEFAULT_WHATSAPP_MESSAGE =
+  "Ciao, ho visto Skill Practice e vorrei sapere di più sul pilota per la mia scuola di Kung Fu.";
+
+export function buildWhatsAppHref(
+  message: string = DEFAULT_WHATSAPP_MESSAGE,
+): string | null {
+  if (!siteConfig.whatsappNumber) return null;
+  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export function buildMailtoHref(params?: {
-  subject?: string;
-  body?: string;
-}): string {
-  const subject = encodeURIComponent(
-    params?.subject ?? "Richiesta pilota Skill Practice",
-  );
+export function buildMailtoHref(): string | null {
+  if (!siteConfig.contactEmail) return null;
+  const subject = encodeURIComponent("Pilota Skill Practice");
   const body = encodeURIComponent(
-    params?.body ??
-      "Buongiorno,\n\nvorrei ricevere informazioni per una dimostrazione o un pilota gratuito di Skill Practice per la nostra scuola.\n\nScuola / Palestra:\nCittà:\nNumero indicativo di allievi:",
+    "Buongiorno,\n\nvorrei vedere Skill Practice e capire come funziona il pilota per la mia scuola.\n\nScuola e città:\nNumero indicativo di allievi:\n",
   );
   return `mailto:${siteConfig.contactEmail}?subject=${subject}&body=${body}`;
 }

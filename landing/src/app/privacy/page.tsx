@@ -33,10 +33,11 @@ export default function PrivacyPage() {
             </h2>
             <p>
               I dati inseriti volontariamente nel modulo di richiesta pilota
-              (nome, nome della scuola, email, eventuale telefono e messaggio)
-              sono utilizzati esclusivamente per rispondere alla richiesta di
+              (nome, scuola e città, email o numero di telefono) sono
+              utilizzati esclusivamente per rispondere alla richiesta di
               dimostrazione o attivazione di un test gratuito di{" "}
-              {siteConfig.name}.
+              {siteConfig.name}. Il modulo li recapita via email tramite il
+              servizio di invio Resend.
             </p>
           </section>
 

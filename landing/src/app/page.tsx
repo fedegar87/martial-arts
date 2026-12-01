@@ -5,8 +5,11 @@ import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
 import { PilotStepsAndFaq } from "@/components/PilotStepsAndFaq";
 import { StructuredData } from "@/components/StructuredData";
+import { getContactDelivery } from "@/lib/contact-delivery";
 
 export default function HomePage() {
+  const formEnabled = getContactDelivery() !== null;
+
   return (
     <>
       <StructuredData />
@@ -15,7 +18,7 @@ export default function HomePage() {
         <Hero />
         <FeatureShowcase />
         <PilotStepsAndFaq />
-        <ContactSection />
+        <ContactSection formEnabled={formEnabled} />
       </main>
       <Footer />
     </>

@@ -26,10 +26,13 @@ npm run build
 
 1. Su Vercel clicca **Add New → Project** e importa questo stesso repository Git.
 2. Imposta **Root Directory** su `landing` (lascia il framework preset **Next.js**).
-3. Aggiungi opzionalmente le variabili d'ambiente elencate in `.env.example`:
-   - `NEXT_PUBLIC_CONTACT_EMAIL`: email pubblica esposta nella sezione contatti e usata dal fallback email.
-   - `NEXT_PUBLIC_WHATSAPP_NUMBER`: numero WhatsApp in formato internazionale senza `+` (es. `393401234567`).
-   - `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`: opzionali per ricevere le richieste del form direttamente via email (Resend Free: fino a 3.000 email/mese). Se non impostate, il form valida comunque i campi e prepara un invio immediato via WhatsApp o client email.
+3. Imposta le variabili d'ambiente elencate in `.env.example` (Production e Preview):
+   - `NEXT_PUBLIC_WHATSAPP_NUMBER`: numero WhatsApp in formato internazionale, solo cifre (es. `393401234567`).
+   - `NEXT_PUBLIC_CONTACT_EMAIL`: email pubblica del pulsante "Scrivimi un'email".
+   - `NEXT_PUBLIC_FOUNDER_NAME`: opzionale, nome mostrato nella nota di chi risponde.
+   - `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`: opzionali; il modulo di richiesta compare solo se sono configurati (Resend Free: fino a 3.000 email/mese).
+
+   Un canale non configurato non viene mostrato. In produzione la build si ferma se non c'è nessun canale di contatto: meglio un deploy fallito che una pagina senza modo di risponderti.
 4. Clicca **Deploy**.
 
 ### SEO e anteprima WhatsApp inclusi
