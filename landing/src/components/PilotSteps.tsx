@@ -1,0 +1,51 @@
+const steps = [
+  {
+    numeral: "I",
+    title: "Mi mandi il programma",
+    text: "Uno o due gradi, anche in PDF, con i link ai video che usate già.",
+  },
+  {
+    numeral: "II",
+    title: "Preparo la tua scuola",
+    text: "Carico gradi e video e preparo gli inviti per 5–15 allievi.",
+  },
+  {
+    numeral: "III",
+    title: "La provate per 30 giorni",
+    text: "Senza costi né impegni: alla fine decidi tu.",
+  },
+] as const;
+
+export function PilotSteps() {
+  return (
+    <section
+      id="pilota"
+      aria-labelledby="pilot-title"
+      className="page-section scroll-mt-16"
+    >
+      <div className="page-container text-center">
+        <h2 id="pilot-title" className="type-title">
+          Si parte in tre passi.
+        </h2>
+        <ol className="mt-[clamp(2.5rem,2rem+2vw,4rem)] grid gap-9 lg:grid-cols-3 lg:gap-10">
+          {steps.map((step) => (
+            <li key={step.numeral}>
+              <h3 className="type-heading text-foreground">
+                <span
+                  aria-hidden="true"
+                  className="mr-2 text-primary lg:mb-3 lg:mr-0 lg:block lg:text-[length:var(--step-title)] lg:leading-none"
+                >
+                  {step.numeral}
+                </span>
+                {step.title}
+              </h3>
+              <p className="type-body mx-auto mt-2.5 max-w-[20rem]">
+                {step.text}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}

@@ -10,9 +10,11 @@ type Status =
   | { kind: "error"; message: string };
 
 const fieldClassName =
-  "min-h-12 w-full rounded-md border border-border bg-[#060505] px-3.5 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none";
+  "min-h-12 w-full rounded-lg border border-border bg-[var(--surface-inset)] px-4 text-base text-foreground placeholder:text-muted-foreground focus:border-primary";
 
-export function ContactForm() {
+const labelClassName = "type-note block text-foreground";
+
+export function ContactForm({ primary }: { primary: boolean }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -49,12 +51,12 @@ export function ContactForm() {
 
   if (status.kind === "sent") {
     return (
-      <div role="status" className="flex items-start gap-3 py-2">
+      <div role="status" className="flex items-start gap-3">
         <CheckCircle2
-          className="mt-0.5 h-5 w-5 shrink-0 text-[#2ea869]"
+          className="mt-1 h-5 w-5 shrink-0 text-[var(--status-success)]"
           aria-hidden="true"
         />
-        <p className="text-base leading-relaxed text-foreground">
+        <p className="type-body text-foreground">
           Richiesta ricevuta. Ti ricontatto io per fissare una breve
           dimostrazione.
         </p>
@@ -65,7 +67,7 @@ export function ContactForm() {
   const sending = status.kind === "sending";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
       <div hidden aria-hidden="true">
         <label htmlFor="contact-website">Sito web</label>
         <input
@@ -77,8 +79,8 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="space-y-1.5">
-        <label htmlFor="contact-name" className="block text-sm font-medium">
+      <div className="space-y-2">
+        <label htmlFor="contact-name" className={labelClassName}>
           Nome e cognome
         </label>
         <input
@@ -91,8 +93,8 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="space-y-1.5">
-        <label htmlFor="contact-school" className="block text-sm font-medium">
+      <div className="space-y-2">
+        <label htmlFor="contact-school" className={labelClassName}>
           Scuola e città
         </label>
         <input
@@ -106,8 +108,8 @@ export function ContactForm() {
         />
       </div>
 
-      <div className="space-y-1.5">
-        <label htmlFor="contact-channel" className="block text-sm font-medium">
+      <div className="space-y-2">
+        <label htmlFor="contact-channel" className={labelClassName}>
           Email o numero WhatsApp
         </label>
         <input
@@ -124,15 +126,19 @@ export function ContactForm() {
       {status.kind === "error" && (
         <p
           role="alert"
-          className="rounded-md border border-[#e26a6a]/40 bg-[#a82828]/15 px-3.5 py-2.5 text-sm text-[#e26a6a]"
+          className="type-note rounded-lg border border-[var(--status-error-text)]/40 bg-[var(--status-error-text)]/10 px-4 py-3 text-[var(--status-error-text)]"
         >
           {status.message}
         </p>
       )}
 
-      <button type="submit" disabled={sending} className="btn-primary w-full">
+      <button
+        type="submit"
+        disabled={sending}
+        className={`btn w-full ${primary ? "btn-gold" : "btn-quiet"}`}
+      >
         <Send className="h-4 w-4" aria-hidden="true" />
-        <span>{sending ? "Invio in corso…" : "Invia la richiesta"}</span>
+        {sending ? "Invio in corso…" : "Invia la richiesta"}
       </button>
     </form>
   );

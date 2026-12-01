@@ -1,10 +1,12 @@
+import { AppGallery } from "@/components/AppGallery";
 import { ContactSection } from "@/components/ContactSection";
-import { FeatureShowcase } from "@/components/FeatureShowcase";
+import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
-import { PilotStepsAndFaq } from "@/components/PilotStepsAndFaq";
+import { PilotSteps } from "@/components/PilotSteps";
 import { StructuredData } from "@/components/StructuredData";
+import { TrustSection } from "@/components/TrustSection";
 import { getContactDelivery } from "@/lib/contact-delivery";
 
 export default function HomePage() {
@@ -16,8 +18,10 @@ export default function HomePage() {
       <Navbar />
       <main id="contenuto" className="flex-1">
         <Hero />
-        <FeatureShowcase />
-        <PilotStepsAndFaq />
+        <AppGallery />
+        <TrustSection />
+        <PilotSteps />
+        <Faq />
         <ContactSection formEnabled={formEnabled} />
       </main>
       <Footer />

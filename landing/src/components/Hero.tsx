@@ -1,45 +1,44 @@
-import { ArrowRight } from "lucide-react";
-import { HeroPhonePreview } from "./HeroPhonePreview";
+import { DeviceFrame } from "./DeviceFrame";
 
 export function Hero() {
   return (
-    <section className="relative pb-16 pt-12 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        <div className="lg:col-span-7">
-          <p className="section-label anim-fade-up">
-            Per scuole e maestri di Kung Fu tradizionale
-          </p>
-
-          <h1 className="anim-fade-up anim-delay-1 mt-4 font-display text-4xl font-semibold leading-[1.06] text-foreground sm:text-5xl lg:text-[3.85rem]">
-            Il quaderno tecnico digitale della tua scuola.
-          </h1>
-
-          <p className="font-editorial anim-fade-up anim-delay-2 mt-5 max-w-xl text-xl leading-relaxed text-muted-foreground sm:text-[1.35rem]">
-            Programmi per grado, video di riferimento della tua palestra e
-            pratica quotidiana guidata. Sul telefono degli allievi, senza
-            sostituire il maestro.
-          </p>
-
-          <div className="anim-fade-up anim-delay-2 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href="#contatti" className="btn-primary">
-              <span>Provala nella tua scuola</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a href="#funzionalita" className="btn-outline">
-              <span>Esplora l&apos;app</span>
-            </a>
-          </div>
-
-          <p className="anim-fade-up anim-delay-2 mt-6 text-sm text-muted-foreground">
-            Accesso solo su invito &middot; Nessuno Store richiesto &middot;
-            Pilota gratuito 30 giorni
-          </p>
+    <section
+      aria-labelledby="hero-title"
+      className="page-container pt-[clamp(3rem,2rem+4vw,6rem)] text-center"
+    >
+      <div className="motion-rise mx-auto max-w-[50rem]">
+        <h1 id="hero-title" className="type-display text-foreground">
+          Il quaderno tecnico digitale della tua scuola.
+        </h1>
+        <p className="type-lead mx-auto mt-6 max-w-[38rem]">
+          Programma per grado, video della scuola e pratica di ogni giorno, sul
+          telefono degli allievi di Kung Fu tradizionale.
+        </p>
+        <div className="mt-9 flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-8">
+          <a href="#contatti" className="btn btn-gold w-full sm:w-auto">
+            Richiedi il pilota gratuito
+          </a>
+          <a
+            href="#app"
+            className="text-link type-note hidden text-foreground sm:inline"
+          >
+            Guarda le schermate
+          </a>
         </div>
-
-        <div className="lg:col-span-5">
-          <HeroPhonePreview />
-        </div>
+        <p className="type-note mt-6">
+          Pilota di 30 giorni senza costi · Accesso solo su invito · Si
+          installa dal browser
+        </p>
       </div>
+
+      <DeviceFrame
+        src="/screens/today.png"
+        alt="Schermata Allenamento di Skill Practice: la forma del giorno in Focus con la nota del maestro e il contatore delle ripetizioni, due su tre."
+        sizes="(min-width: 640px) 400px, 72vw"
+        priority
+        peek
+        className="motion-rise-late mx-auto mt-[clamp(2.5rem,2rem+2vw,4rem)] w-[min(72vw,25rem)]"
+      />
     </section>
   );
 }

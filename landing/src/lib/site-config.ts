@@ -69,19 +69,24 @@ export type FaqEntry = {
 
 export const faqEntries: readonly FaqEntry[] = [
   {
-    question: "Sostituisce il maestro o la lezione in palestra?",
+    question: "Sostituisce il maestro o la lezione?",
     answer:
-      "No. Nasce per i giorni tra una lezione e l'altra: aiuta l'allievo a ricordare le sequenze, seguire le note della propria scuola e arrivare in palestra più preparato.",
+      "No. È pensata per i giorni tra una lezione e l'altra: aiuta l'allievo a ricordare le sequenze e a seguire le note della scuola, così arriva in palestra più preparato.",
   },
   {
-    question: "È un gestionale per quote, iscrizioni o presenze?",
+    question: "È un gestionale per quote o presenze?",
     answer:
-      "No. Skill Practice si occupa esclusivamente della didattica e della pratica tecnica, restando leggera e complementare a qualsiasi strumento di segreteria già in uso.",
+      "No. Si occupa solo di didattica e pratica tecnica, accanto agli strumenti di segreteria che usi già.",
   },
   {
-    question: "Come funziona il pilota e cosa succede dopo i 30 giorni?",
+    question: "Bisogna scaricarla da uno store?",
     answer:
-      "Bastano il programma di uno o due gradi e i link ai tuoi video di riferimento: prepariamo noi l'ambiente di prova per 5-15 allievi. Al termine dei 30 giorni decidi liberamente se proseguire o fermarti, senza alcun vincolo.",
+      "No. Si apre dal browser, in italiano o in francese, e si aggiunge alla schermata Home di iPhone e Android in due tocchi; i promemoria di allenamento arrivano come notifiche.",
+  },
+  {
+    question: "Cosa succede dopo i 30 giorni?",
+    answer:
+      "Decidi liberamente se proseguire o fermarti, senza alcun vincolo. Il pilota non ha costi.",
   },
 ] as const;
 
