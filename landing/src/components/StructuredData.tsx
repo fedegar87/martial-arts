@@ -9,15 +9,9 @@ export function StructuredData() {
         name: siteConfig.name,
         applicationCategory: "EducationalApplication",
         operatingSystem: "iOS, Android, Web",
-        inLanguage: "it",
+        inLanguage: ["it", "fr"],
         description: siteConfig.description,
         url: siteConfig.siteUrl,
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "EUR",
-          description: "Pilota gratuito di 30 giorni per scuole e maestri",
-        },
       },
       {
         "@type": "Organization",
@@ -44,7 +38,9 @@ export function StructuredData() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+      }}
     />
   );
 }

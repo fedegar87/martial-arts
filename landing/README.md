@@ -51,6 +51,7 @@ npm run build
 ### SEO e anteprima WhatsApp inclusi
 
 - Rendering statico (SSG) su CDN Edge (`fra1`).
-- Immagine Open Graph `1200×630` (`src/app/opengraph-image.tsx`) e favicon (`src/app/icon.tsx`) generate automaticamente in stile Dark + Gold.
+- Immagine Open Graph `1200×630` (`src/app/opengraph-image.png`, generata con `npm run screens` dalla schermata reale dell'app) e favicon (`src/app/icon.tsx`).
+- Titolo entro 60 caratteri e descrizione entro 155 (`src/lib/site-config.ts`): oltre, Google li tronca.
 - `robots.txt` (`src/app/robots.ts`) e `sitemap.xml` (`src/app/sitemap.ts`) automatici.
 - Dati strutturati JSON-LD (`SoftwareApplication`, `Organization`, `FAQPage`) sincronizzati con le FAQ visibili.

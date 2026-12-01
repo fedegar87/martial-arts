@@ -36,13 +36,14 @@ const resolvedSiteUrl =
   normalizeUrl(process.env.VERCEL_URL) ??
   "http://localhost:3000";
 
+// Titolo ≤ 60 e descrizione ≤ 155 caratteri: oltre, Google li tronca.
 export const siteConfig = {
   name: "Skill Practice",
-  tagline: "Il quaderno tecnico digitale della tua scuola di Kung Fu",
+  title: "Skill Practice · Quaderno tecnico per scuole di Kung Fu",
   description:
-    "PWA per la pratica guidata del Kung Fu tradizionale e della Scuola Chang. Programmi per grado, video di riferimento della scuola e sessioni giornaliere sul telefono, senza sostituire il maestro.",
-  shortDescription:
-    "Programmi per grado, video della tua scuola e pratica quotidiana guidata per scuole e maestri di Kung Fu tradizionale.",
+    "Programma per grado, video della scuola e pratica guidata sul telefono degli allievi. Pilota gratuito di 30 giorni per scuole di Kung Fu tradizionale.",
+  shareDescription:
+    "Programma per grado, video della scuola e pratica di ogni giorno, sul telefono degli allievi.",
   siteUrl: resolvedSiteUrl,
   locale: "it_IT",
   lang: "it",
@@ -51,15 +52,6 @@ export const siteConfig = {
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
   ),
   founderName: process.env.NEXT_PUBLIC_FOUNDER_NAME?.trim() ?? "",
-  keywords: [
-    "app pratica kung fu",
-    "quaderno tecnico digitale arti marziali",
-    "kung fu tradizionale scuola chang",
-    "preparazione esami kung fu",
-    "piattaforma didattica scuole arti marziali",
-    "app forme shaolin tai chi",
-    "programma tecnico gradi kung fu",
-  ],
 } as const;
 
 export type FaqEntry = {
