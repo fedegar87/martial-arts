@@ -163,11 +163,14 @@ worker condiviso con `skill-practice`. Motivo: stessa identità visiva dell'app
 (token e font copiati da `globals.css`) e schermate reali a costo zero, generate
 con `npm run screens` renderizzando le pagine di `skill-practice` in sola lettura
 con dati dimostrativi, senza dati di produzione né marchio FESK. Contatti:
-WhatsApp ed email compaiono solo se configurati, il modulo solo con Resend; la
-build di produzione si ferma se manca ogni canale. Prima di pubblicarla
-indicizzabile valgono i trigger di §15.2 e l'informativa della landing va
-completata con il titolare del trattamento. Variabili e procedura in
-`landing/README.md`.
+WhatsApp ed email compaiono solo se configurati, il modulo solo con Resend; il
+primo pulsante apre direttamente il canale principale (WhatsApp, poi email, poi
+modulo). La build di produzione si ferma se manca ogni canale o se un valore
+impostato non è valido; senza JavaScript il modulo invia un POST a `/richiesta`.
+Diffusione iniziale su invito, peer to peer: finché l'informativa non ha
+titolare, base giuridica e conservazione (variabili `PRIVACY_*`) le pagine
+restano `noindex` con sitemap vuota. Prima di renderla indicizzabile valgono i
+trigger di §15.2. Variabili e procedura in `landing/README.md`.
 
 ### 2.2 Decisioni aperte ⚠️
 
