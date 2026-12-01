@@ -102,6 +102,7 @@ export const skills = [
   skill("tai-chi-forma-breve", "T'ai Chi Ch'uan, forma breve", "forme", "taichi", 5, {
     teacher_notes: "Radica il piede prima di spostare il peso.",
   }),
+  skill("tai-chi-sequenza", "Sequenza a mani nude", "forme", "taichi", 4),
 ];
 
 function outline(id, name, category, discipline, grade) {
@@ -118,6 +119,7 @@ function outline(id, name, category, discipline, grade) {
 }
 
 export const lockedOutline = [
+  outline("tai-chi-coppia", "Esercizio in coppia", "forme", "taichi", 3),
   outline("mei-hua-chuan", "Mei Hua Ch'uan", "forme", "shaolin", 4),
   outline("po-chi-5", "Po Chi 5", "po_chi", "shaolin", 4),
   outline("shuang-tao", "Shuang Tao", "armi_forma", "shaolin", 4),

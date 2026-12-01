@@ -1,7 +1,7 @@
 // Renderizza le pagine reali di skill-practice con dati dimostrativi e salva
 // gli screenshot usati dalla landing, più l'immagine di anteprima (Open Graph).
-// Legge skill-practice in sola lettura; richiede una build esistente dell'app
-// (`npm run build` in skill-practice) per CSS e font compilati.
+// Legge CSS e font da una build già disponibile di skill-practice.
+// Per aggiornare solo alcuni asset: npm run screens -- library og
 import fs from "node:fs/promises";
 import http from "node:http";
 import { createRequire } from "node:module";
@@ -29,23 +29,13 @@ process.env.PLAYWRIGHT_BROWSERS_PATH = "0";
 const { build } = requireTools("esbuild");
 const { chromium } = requireTools("playwright");
 
-const SCREENS = [
-  { name: "today" },
-  { name: "skill" },
-  {
-    name: "library",
-    prepare: (page) =>
-      page.evaluate(() => {
-        const marker = [...document.querySelectorAll("span")].find(
-          (element) => element.textContent.trim() === "Livelli successivi",
-        );
-        if (!marker) throw new Error("Sezione dei livelli bloccati assente");
-        const top = marker.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo(0, Math.max(0, top - 360));
-      }),
-  },
-  { name: "progress" },
-];
+const SCREENS = ["today", "skill", "library", "progress"];
+const outputs = [...SCREENS, "og"];
+const requested = process.argv.slice(2);
+const selected = new Set(requested.length ? requested : outputs);
+for (const name of selected) {
+  if (!outputs.includes(name)) throw new Error(`Schermata sconosciuta: ${name}`);
+}
 
 const REQUIRED_FONTS = ["Cormorant Garamond", "Spectral", "Plus Jakarta Sans"];
 
@@ -116,7 +106,7 @@ async function readAppCss() {
   }
   if (files.length === 0) {
     throw new Error(
-      "CSS dell'app non trovato: esegui prima `npm run build` in skill-practice.",
+      "CSS dell'app assente. Per la cattura serve una build esistente di skill-practice.",
     );
   }
   const css = await Promise.all(
@@ -142,14 +132,13 @@ function appPage({ fontClasses, links }) {
 function ogPage({ fontClasses, links }) {
   return `<!doctype html><html lang="it" class="dark ${fontClasses}"><head><meta charset="utf-8">${links}<style>
 body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0a0908;color:#eee7dc;font-family:var(--font-body),Georgia,serif}
-.og{display:flex;align-items:center;gap:80px;height:100%;padding:0 88px;box-sizing:border-box;background:radial-gradient(ellipse 70% 70% at 25% -10%,rgba(204,167,75,.16),transparent 70%)}
+.og{display:flex;align-items:center;gap:54px;height:100%;padding:0 76px;box-sizing:border-box;background:radial-gradient(ellipse 70% 70% at 25% -10%,rgba(204,167,75,.16),transparent 70%)}
 .copy{flex:1;min-width:0}
-.mark{font-family:var(--font-display),serif;font-weight:600;font-size:30px;color:#cca74b}
-h1{margin:30px 0 0;font-family:var(--font-display),serif;font-weight:600;font-size:68px;line-height:1.03;letter-spacing:-.015em;text-wrap:balance}
-p{margin:28px 0 0;font-size:27px;line-height:1.45;color:#b3a796;text-wrap:balance}
-.device{flex:none;width:270px;padding:9px;border-radius:46px;background:#050505;box-shadow:0 0 0 1px rgba(238,231,220,.14),0 40px 80px -30px rgba(0,0,0,.9);transform:translateY(150px)}
+.mark{font-family:var(--font-display),serif;font-weight:600;font-size:60px;line-height:1;color:#cca74b}
+h1{margin:30px 0 0;font-family:var(--font-display),serif;font-weight:600;font-size:82px;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+.device{flex:none;width:300px;padding:9px;border-radius:46px;background:#050505;box-shadow:0 0 0 1px rgba(238,231,220,.14),0 40px 80px -30px rgba(0,0,0,.9);transform:translateY(110px)}
 .device img{display:block;width:100%;border-radius:37px}
-</style></head><body><div class="og"><div class="copy"><div class="mark">Skill Practice</div><h1>Il quaderno tecnico digitale della tua scuola.</h1><p>Programma per grado, video della scuola e pratica di ogni giorno, sul telefono degli allievi.</p></div><div class="device"><img src="/screens/today.png" alt=""></div></div></body></html>`;
+</style></head><body><div class="og"><div class="copy"><div class="mark">Skill Practice</div><h1>Il quaderno tecnico per le scuole di Kung Fu.</h1></div><div class="device"><img src="/screens/today.png" alt=""></div></div></body></html>`;
 }
 
 async function serveFile(response, root, relative) {
@@ -233,7 +222,7 @@ try {
   await fs.mkdir(screensDir, { recursive: true });
   browser = await chromium.launch();
 
-  for (const screen of SCREENS) {
+  for (const screen of SCREENS.filter((name) => selected.has(name))) {
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },
       deviceScaleFactor: 3,
@@ -249,31 +238,48 @@ try {
       route.request().url().startsWith(origin) ? route.continue() : route.abort(),
     );
     await page.clock.setFixedTime(FIXED_TIME);
-    await page.goto(`${origin}/?screen=${screen.name}`);
+    await page.goto(`${origin}/?screen=${screen}`);
     await page.waitForFunction(() => window.__ready === true, null, {
       timeout: 20_000,
     });
     if (errors.length > 0) {
-      throw new Error(`${screen.name}: ${errors.join(" | ")}`);
+      throw new Error(`${screen}: ${errors.join(" | ")}`);
     }
-    await assertFontsLoaded(page, screen.name);
-    if (screen.prepare) await screen.prepare(page);
-    await page.screenshot({ path: path.join(screensDir, `${screen.name}.png`) });
-    console.log(`Schermata salvata: public/screens/${screen.name}.png`);
+    await assertFontsLoaded(page, screen);
+    if (screen === "library") {
+      await page.evaluate(() => {
+        const lock = document.querySelector(
+          'section[aria-label$=" - bloccato"] svg',
+        );
+        const nav = document.querySelector(".app-nav");
+        if (
+          !lock ||
+          !nav ||
+          window.scrollY !== 0 ||
+          lock.getBoundingClientRect().bottom > nav.getBoundingClientRect().top
+        ) {
+          throw new Error("Il primo lucchetto deve essere visibile a inizio pagina.");
+        }
+      });
+    }
+    await page.screenshot({ path: path.join(screensDir, `${screen}.png`) });
+    console.log(`Schermata salvata: public/screens/${screen}.png`);
     await context.close();
   }
 
-  const og = await browser.newPage({
-    viewport: { width: 1200, height: 630 },
-    colorScheme: "dark",
-  });
-  await og.goto(`${origin}/og`);
-  await og.waitForFunction(() =>
-    [...document.images].every((image) => image.complete && image.naturalWidth > 0),
-  );
-  await og.evaluate(() => document.fonts.ready);
-  await og.screenshot({ path: ogFile });
-  console.log("Anteprima salvata: src/app/opengraph-image.png");
+  if (selected.has("og")) {
+    const og = await browser.newPage({
+      viewport: { width: 1200, height: 630 },
+      colorScheme: "dark",
+    });
+    await og.goto(`${origin}/og`);
+    await og.waitForFunction(() =>
+      [...document.images].every((image) => image.complete && image.naturalWidth > 0),
+    );
+    await og.evaluate(() => document.fonts.ready);
+    await og.screenshot({ path: ogFile });
+    console.log("Anteprima salvata: src/app/opengraph-image.png");
+  }
 } finally {
   await browser?.close();
   server?.close();

@@ -21,7 +21,7 @@ const screens = {
   },
   library: {
     path: "/library",
-    load: () => LibraryPage({ searchParams: Promise.resolve({}) }),
+    load: () => LibraryPage({ searchParams: Promise.resolve({ d: "taichi" }) }),
   },
   progress: { path: "/progress", load: () => ProgressPage() },
 };

@@ -3,21 +3,21 @@ import { DeviceFrame } from "./DeviceFrame";
 const screens = [
   {
     src: "/screens/skill.png",
-    title: "Il video giusto, al ritmo giusto",
-    text: "Due ruoli per i lavori in coppia, rallentatore a 0,5× e 0,75× e la nota del maestro sotto il video.",
-    alt: "Scheda della tecnica Tan Tao Tui Pang Fa: selettore tra ruolo sciabola e ruolo bastone, video e nota del maestro.",
+    title: "I due ruoli della tecnica",
+    text: "L’allievo sceglie il proprio ruolo, apre il video e ritrova la nota del maestro.",
+    alt: "Tan Tao Tui Pang Fa. È selezionato «Ruolo sciabola», accanto a «Ruolo bastone». Sotto il pulsante di riproduzione compare la nota del maestro.",
   },
   {
     src: "/screens/library.png",
     title: "Il programma, grado per grado",
-    text: "Shaolin e T'ai Chi divisi per grado. Ogni allievo vede fino al prossimo esame; i gradi successivi restano bloccati.",
-    alt: "Programma della Scuola Chang per grado: tecniche del 6° e 5° Chi disponibili, 4° e 3° Chi bloccati fino al passaggio di grado.",
+    text: "L’allievo apre le tecniche fino al grado in preparazione. Dei gradi successivi vede solo i titoli.",
+    alt: "Scuola Chang. Nel programma di T’ai Chi il 5° e il 4° Chi sono disponibili. Un lucchetto indica il 3° Chi.",
   },
   {
     src: "/screens/progress.png",
-    title: "La costanza, a colpo d'occhio",
-    text: "Sessioni del ciclo, giorni di pratica e calendario degli ultimi novanta giorni, con promemoria sul telefono.",
-    alt: "Schermata Progresso: sei sessioni completate su sette, 46 giorni di pratica e calendario degli ultimi 90 giorni.",
+    title: "I giorni di pratica",
+    text: "Il calendario mostra quando l’allievo si è allenato negli ultimi novanta giorni.",
+    alt: "Progresso. Sei sessioni su sette completate nel ciclo, 46 giorni di pratica in totale e 40 segnati nel calendario degli ultimi 90 giorni.",
   },
 ] as const;
 
@@ -33,7 +33,7 @@ export function AppGallery() {
           id="app-title"
           className="type-title mx-auto max-w-[22ch] lg:max-w-none"
         >
-          Quello che l&apos;allievo trova sul telefono.
+          Quello che l’allievo trova sul telefono.
         </h2>
       </div>
 
@@ -41,7 +41,7 @@ export function AppGallery() {
         <div
           className="screen-strip"
           role="region"
-          aria-label="Schermate dell'app: scorri per vederle tutte"
+          aria-label="Tre schermate dell’app"
           tabIndex={0}
         >
           {screens.map((screen) => (
@@ -49,7 +49,7 @@ export function AppGallery() {
               <DeviceFrame
                 src={screen.src}
                 alt={screen.alt}
-                sizes="(min-width: 1024px) 300px, 78vw"
+                sizes="(min-width: 429px) 284px, 66.4vw"
                 className="mx-auto w-full max-w-[18.75rem]"
               />
               <figcaption className="mt-7">
