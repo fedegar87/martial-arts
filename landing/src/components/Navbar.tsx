@@ -17,14 +17,15 @@ export function Navbar({ formEnabled }: { formEnabled: boolean }) {
         </Link>
         <nav
           aria-label="Navigazione principale"
-          className="flex items-center gap-6"
+          className="flex items-center gap-4 sm:gap-6"
         >
           {hasContact && (
             <Link
               href="/#app"
-              className="type-note hidden min-h-11 items-center no-underline transition-colors hover:text-foreground md:inline-flex"
+              className="type-note inline-flex min-h-11 items-center no-underline transition-colors hover:text-foreground"
             >
-              Come funziona
+              <span className="md:hidden">Esempio</span>
+              <span className="hidden md:inline">Come funziona</span>
             </Link>
           )}
           <Link

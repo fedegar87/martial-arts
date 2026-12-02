@@ -8,6 +8,9 @@
    marziali, attivati solo da esigenze reali.
 3. [../docs/architecture.md](../docs/architecture.md): codice, operativita' e
    questioni tecniche ancora aperte.
+4. [Revisione della landing del pilota](landing-pilota-implementazione.md):
+   testi, passi di sviluppo e verifica. Le
+   [tavole GUI/UX](../docs/piano-gui-ux-skill-practice.pdf) sono solo riferimento visivo.
 
 ## Riferimenti
 

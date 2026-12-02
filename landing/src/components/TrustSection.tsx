@@ -17,7 +17,7 @@ export function TrustSection() {
   return (
     <section
       aria-labelledby="trust-title"
-      className="page-section border-y border-border bg-card"
+      className="page-section"
     >
       <div className="page-container text-center">
         <h2
@@ -26,6 +26,10 @@ export function TrustSection() {
         >
           Sei tu a guidare la pratica.
         </h2>
+        <p className="type-lead mx-auto mt-6 max-w-[34rem]">
+          L’app non sostituisce la lezione: serve agli allievi per ripassare
+          quello che hai insegnato.
+        </p>
         <ul className="mt-[clamp(2.5rem,2rem+2vw,4rem)] grid gap-9 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-border">
           {principles.map((principle) => (
             <li key={principle.title} className="lg:px-8">

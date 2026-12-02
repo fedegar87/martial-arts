@@ -1,10 +1,6 @@
 import { ChevronDown, Mail, MessageCircle } from "lucide-react";
 import Link from "next/link";
-import {
-  buildMailtoHref,
-  buildWhatsAppHref,
-  siteConfig,
-} from "@/lib/site-config";
+import { buildMailtoHref, buildWhatsAppHref } from "@/lib/site-config";
 import { ContactForm } from "./ContactForm";
 
 export function ContactSection({ formEnabled }: { formEnabled: boolean }) {
@@ -22,15 +18,12 @@ export function ContactSection({ formEnabled }: { formEnabled: boolean }) {
       <div className="page-container">
         <div className="mx-auto max-w-[40rem] text-center">
           <h2 id="contact-title" className="type-title">
-            Proviamola nella tua scuola.
+            Vediamola insieme in dieci minuti.
           </h2>
           <p className="type-lead mx-auto mt-6 max-w-[34rem]">
-            Ho sviluppato Skill Practice per allenarmi nella Scuola Chang.
-            Ti rispondo di persona e ti mostro l’app in dieci minuti.
+            Scrivimi e fissiamo una breve demo. Dopo decidi tu se provarla con
+            la tua scuola.
           </p>
-          {siteConfig.founderName && (
-            <p className="type-note mt-3 text-foreground">{siteConfig.founderName}</p>
-          )}
 
           {hasDirectChannel && (
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">

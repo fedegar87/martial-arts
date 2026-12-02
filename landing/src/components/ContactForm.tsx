@@ -89,7 +89,7 @@ export function ContactForm({ primary }: { primary: boolean }) {
               autoFocus={nativeResult?.kind === "error" && nativeResult.field === name}
               aria-invalid={invalid || undefined}
               aria-describedby={invalid ? "contact-error" : undefined}
-              className="min-h-12 w-full rounded-lg border border-border bg-[var(--surface-inset)] px-4 text-base text-foreground focus:border-primary"
+              className="min-h-12 w-full rounded-lg border border-[var(--field-border)] bg-[var(--surface-inset)] px-4 text-base text-foreground focus:border-primary"
             />
             {invalid && <p id="contact-error" role="alert" className="type-note text-[var(--status-error-text)]">{error.message}</p>}
           </div>

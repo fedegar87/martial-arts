@@ -44,6 +44,8 @@
   --label-secondary: var(--warm-500);
   --separator: rgba(238, 231, 220, 0.1);
   --separator-opaque: var(--neutral-800);
+  /* Contorno dei campi: almeno 3:1 sul pannello, a differenza dei separatori. */
+  --field-border: #756c5e;
   --tint: var(--gold-500);
   --tint-muted: var(--gold-650);
   --tint-glow: rgba(204, 167, 75, 0.18);
@@ -359,35 +361,6 @@
   @media (min-width: 64rem) {
     .device-peek {
       max-height: 150cqw;
-    }
-  }
-
-  .screen-strip {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: min(70vw, 18.75rem);
-    gap: 1rem;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    padding-inline: var(--page-gutter);
-    scroll-padding-inline: var(--page-gutter);
-    padding-bottom: 1rem;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(238, 231, 220, 0.22) transparent;
-  }
-
-  .screen-strip > * {
-    scroll-snap-align: start;
-  }
-
-  @media (min-width: 64rem) {
-    .screen-strip {
-      grid-auto-flow: row;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 3rem;
-      overflow: visible;
-      padding-bottom: 0;
     }
   }
 }

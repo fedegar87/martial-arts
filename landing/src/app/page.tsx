@@ -1,4 +1,5 @@
 import { AppGallery } from "@/components/AppGallery";
+import { CompareSection } from "@/components/CompareSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
@@ -19,6 +20,7 @@ export default function HomePage() {
       <main id="contenuto" className="flex-1">
         <Hero formEnabled={formEnabled} />
         <AppGallery />
+        <CompareSection />
         <TrustSection />
         <PilotSteps />
         <Faq />

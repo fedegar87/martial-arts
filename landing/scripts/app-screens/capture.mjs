@@ -136,9 +136,10 @@ body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0a0908;color
 .copy{flex:1;min-width:0}
 .mark{font-family:var(--font-display),serif;font-weight:600;font-size:60px;line-height:1;color:#cca74b}
 h1{margin:30px 0 0;font-family:var(--font-display),serif;font-weight:600;font-size:82px;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+.sub{margin:22px 0 0;font-size:34px;line-height:1.2;color:#a39686}
 .device{flex:none;width:300px;padding:9px;border-radius:46px;background:#050505;box-shadow:0 0 0 1px rgba(238,231,220,.14),0 40px 80px -30px rgba(0,0,0,.9);transform:translateY(110px)}
 .device img{display:block;width:100%;border-radius:37px}
-</style></head><body><div class="og"><div class="copy"><div class="mark">Skill Practice</div><h1>Il quaderno tecnico per le scuole di Kung Fu.</h1></div><div class="device"><img src="/screens/today.png" alt=""></div></div></body></html>`;
+</style></head><body><div class="og"><div class="copy"><div class="mark">Skill Practice</div><h1>Il video giusto per il grado di ogni allievo.</h1><p class="sub">Per le scuole di Kung Fu</p></div><div class="device"><img src="/screens/today.png" alt=""></div></div></body></html>`;
 }
 
 async function serveFile(response, root, relative) {

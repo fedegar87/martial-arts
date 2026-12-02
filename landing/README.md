@@ -19,10 +19,12 @@ npm start
 |---|---|---|
 | WhatsApp | Apre una conversazione con messaggio modificabile | Pulsante WhatsApp |
 | Email | Apre una bozza nel programma di posta | Pulsante email |
-| WhatsApp ed email | WhatsApp, con email accanto su desktop | Entrambi i pulsanti |
+| WhatsApp ed email | WhatsApp | Entrambi i pulsanti |
 | Solo modulo | Porta al modulo | Tre campi già visibili |
 | Canale diretto e modulo | Usa il canale diretto | Modulo espandibile |
-| Nessun canale valido o un valore impostato ma non valido | In sviluppo e anteprima rimanda alle schermate | La build Vercel di produzione si ferma e indica la variabile |
+| Nessun canale valido o un valore impostato ma non valido | In sviluppo e anteprima porta all’esempio | La build Vercel di produzione si ferma e indica la variabile |
+
+Con almeno un canale attivo, accanto all’azione del primo schermo compare il link «Guarda un esempio» verso la galleria. I messaggi precompilati chiedono una demo di dieci minuti.
 
 - `NEXT_PUBLIC_WHATSAPP_NUMBER` contiene il numero con `+` e prefisso internazionale, ad esempio `+39 340 1234567`. Senza `+` un cellulare italiano verrebbe letto come numero estero. `NEXT_PUBLIC_CONTACT_EMAIL` espone l’indirizzo al pubblico. `NEXT_PUBLIC_FOUNDER_NAME` è la firma facoltativa di chi risponde.
 - Il modulo richiede `RESEND_API_KEY` e un destinatario valido. `CONTACT_TO_EMAIL` è privato e ha precedenza sull’email pubblica. Il mittente di prova `onboarding@resend.dev` può scrivere soltanto alla casella dell’account Resend. Per un altro destinatario configurare `CONTACT_FROM_EMAIL` con un dominio verificato. [Mittente di prova Resend](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain)
@@ -57,4 +59,4 @@ Il secondo comando aggiorna soltanto il programma e l’anteprima Open Graph. Ve
 1. Verificare che l’utilizzo previsto rientri nelle condizioni Hobby. Vercel riserva il piano agli usi personali o non commerciali. La gratuità del pilota, da sola, non stabilisce l’ammissibilità dell’acquisizione di scuole. [Condizioni Vercel, sezione 4](https://vercel.com/legal/terms#4-hobby-plan)
 2. Importare il repository come progetto Next.js e impostare **Root Directory** su `landing`. Le pagine statiche sono distribuite dalla CDN. `regions: ["fra1"]` indica la regione di esecuzione delle funzioni.
 3. Configurare contatti e informativa per l’ambiente di destinazione. Per un dominio personalizzato usare `NEXT_PUBLIC_SITE_URL`. In sua assenza viene usato il dominio di produzione fornito da Vercel.
-4. Verificare in anteprima il passaggio a WhatsApp, la bozza email e, se abilitato, l’arrivo di una richiesta di prova a una casella controllata. Per il modulo, provare anche un errore e la correzione con JavaScript disattivato. Controllare il primo schermo a 360 e 390 px, lo scorrimento della galleria e l’anteprima del link su un telefono.
+4. Verificare in anteprima il passaggio a WhatsApp, la bozza email e, se abilitato, l’arrivo di una richiesta di prova a una casella controllata. Per il modulo, provare anche un errore e la correzione con JavaScript disattivato. Controllare il primo schermo a 360 e 390 px, la galleria letta in verticale, il confronto «Oggi / Con Skill Practice» e l’anteprima del link su un telefono.
