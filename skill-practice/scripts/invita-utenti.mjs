@@ -241,7 +241,9 @@ async function main() {
         continue;
       }
 
-      const { error: invErr } = await supabase.auth.admin.inviteUserByEmail(it.email);
+      const { error: invErr } = await supabase.auth.admin.inviteUserByEmail(it.email, {
+          data: { locale: it.locale },
+        });
       if (invErr) throw new Error(`invio email fallito: ${invErr.message}`);
 
       report.push({ email: it.email, esito: reinvite && existing ? "re-invitato" : "invitato", note: "email inviata" });

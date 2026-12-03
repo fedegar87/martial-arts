@@ -66,8 +66,8 @@ Salva.
 
 Dashboard -> **Authentication -> Email Templates -> Invite user**:
 
-- **Subject**: `Benvenuto nel Tempio Digitale FESK`
-- **Message body**: incolla il contenuto di `invite.html` (questa cartella).
+- **Subject**: `{{ if eq .Data.locale "fr" }}Votre invitation à FESK Practice{{ else }}Il tuo invito a FESK Practice{{ end }}`
+- **Message body**: incolla il contenuto di `invite.html` (questa cartella). Entrambi gli script di invito passano la lingua nei metadati Auth. In assenza di una lingua esplicita il modello usa l’italiano.
 
 Per **Reset password**:
 

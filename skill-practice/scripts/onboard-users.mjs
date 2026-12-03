@@ -168,7 +168,9 @@ async function main() {
 
     try {
       if (inviteMode) {
-        const { error } = await supabase.auth.admin.inviteUserByEmail(it.email);
+        const { error } = await supabase.auth.admin.inviteUserByEmail(it.email, {
+          data: { locale: it.locale },
+        });
         report.push(
           error
             ? { email: it.email, invite: inviteStatus, auth: "error", note: error.message }
