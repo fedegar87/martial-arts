@@ -3,7 +3,7 @@ import LibraryPage from "@/app/(app)/library/page";
 import ProgressPage from "@/app/(app)/progress/page";
 import SkillPage from "@/app/(app)/skill/[skillId]/page";
 import TodayPage from "@/app/(app)/today/page";
-import messages from "@/lib/i18n/it.json";
+import { copy, failOnMissingMessage, locale, messages } from "./locale.js";
 import { NextIntlClientProvider } from "next-intl";
 import React from "react";
 import { createRoot } from "react-dom/client";
@@ -49,13 +49,24 @@ window.__path = screen.path;
 const content = await resolveServerTree(await screen.load());
 
 createRoot(document.getElementById("root")).render(
-  <NextIntlClientProvider locale="it" messages={messages} timeZone="Europe/Rome">
+  <NextIntlClientProvider locale={locale} messages={messages} timeZone="Europe/Rome" onError={failOnMissingMessage}>
     <AppLayout>{content}</AppLayout>
   </NextIntlClientProvider>,
 );
 
 requestAnimationFrame(() =>
   requestAnimationFrame(() => {
+    // Two labels in the original PWA bypass next-intl. Localise them only
+    // inside these marketing previews, leaving the application untouched.
+    const months = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+    const walker = document.createTreeWalker(document.getElementById("root"), NodeFilter.SHOW_TEXT);
+    const formatter = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.data === "contenuti") node.data = copy.items;
+      const month = months.indexOf(node.data);
+      if (month >= 0) node.data = formatter.format(Date.UTC(2026, month, 1));
+    }
     window.__ready = true;
   }),
 );

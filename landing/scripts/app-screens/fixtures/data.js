@@ -1,4 +1,5 @@
 // Dati dimostrativi neutri: nessun utente, video o contenuto reale di una scuola.
+import { copy } from "./locale.js";
 const TIME_ZONE = "Europe/Rome";
 
 export function todayKey() {
@@ -74,16 +75,13 @@ export const skills = [
       "Calcio all'altezza giusta, non più alto: conta il ritorno in guardia.",
   }),
   skill("lien-pu-chuan", "Lien Pu Ch'uan", "forme", "shaolin", 7, {
-    teacher_notes:
-      "Mantieni la linea centrale e il peso basso nei cambi di guardia.",
+    teacher_notes: copy.lienNote,
   }),
   skill("kung-li-chuan", "Kung Li Ch'uan", "forme", "shaolin", 6, {
-    teacher_notes:
-      "La forza parte dalle gambe: respira sulle chiusure, non sulle aperture.",
+    teacher_notes: copy.kungNote,
   }),
   skill("siao-hu-yen", "Siao Hu Yen", "forme", "shaolin", 5, {
-    teacher_notes:
-      "Abbassa il baricentro nelle transizioni e lascia che lo sguardo anticipi ogni cambio di direzione.",
+    teacher_notes: copy.siaoNote,
   }),
   skill("po-chi-3", "Po Chi 3", "po_chi", "shaolin", 5, {
     practice_mode: "paired",
@@ -91,18 +89,17 @@ export const skills = [
       "Prima la distanza, poi il ritmo: lavora lento finché l'entrata è pulita.",
   }),
   skill(featuredSkillId, "Tan Tao Tui Pang Fa", "armi_combattimento", "shaolin", 5, {
-    subtitle: "Sciabola contro bastone",
+    subtitle: copy.featuredSubtitle,
     practice_mode: "paired",
-    video_label: "Ruolo sciabola",
+    video_label: copy.sabre,
     secondary_video_url: "https://www.youtube.com/watch?v=demoVideo99",
-    secondary_video_label: "Ruolo bastone",
-    teacher_notes:
-      "Controlla la distanza prima della parata bassa e ruota bene il polso in uscita.",
+    secondary_video_label: copy.staff,
+    teacher_notes: copy.featuredNote,
   }),
-  skill("tai-chi-forma-breve", "T'ai Chi Ch'uan, forma breve", "forme", "taichi", 5, {
+  skill("tai-chi-forma-breve", copy.shortFormName, "forme", "taichi", 5, {
     teacher_notes: "Radica il piede prima di spostare il peso.",
   }),
-  skill("tai-chi-sequenza", "Sequenza a mani nude", "forme", "taichi", 4),
+  skill("tai-chi-sequenza", copy.sequenceName, "forme", "taichi", 4),
 ];
 
 function outline(id, name, category, discipline, grade) {
@@ -119,7 +116,7 @@ function outline(id, name, category, discipline, grade) {
 }
 
 export const lockedOutline = [
-  outline("tai-chi-coppia", "Esercizio in coppia", "forme", "taichi", 3),
+  outline("tai-chi-coppia", copy.pairedName, "forme", "taichi", 3),
   outline("mei-hua-chuan", "Mei Hua Ch'uan", "forme", "shaolin", 4),
   outline("po-chi-5", "Po Chi 5", "po_chi", "shaolin", 4),
   outline("shuang-tao", "Shuang Tao", "armi_forma", "shaolin", 4),

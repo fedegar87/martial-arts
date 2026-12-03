@@ -1,11 +1,14 @@
+import type { Messages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/locales";
 import { ChevronDown, Mail, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { buildMailtoHref, buildWhatsAppHref } from "@/lib/site-config";
 import { ContactForm } from "./ContactForm";
 
-export function ContactSection({ formEnabled }: { formEnabled: boolean }) {
-  const whatsappHref = buildWhatsAppHref();
-  const mailtoHref = buildMailtoHref();
+export function ContactSection({ messages, locale, formEnabled }: { messages: Messages; locale: Locale; formEnabled: boolean }) {
+  const c = messages.contact;
+  const whatsappHref = buildWhatsAppHref(c.waBody);
+  const mailtoHref = buildMailtoHref(c.subject, c.mailBody);
   const hasDirectChannel = Boolean(whatsappHref || mailtoHref);
   if (!hasDirectChannel && !formEnabled) return null;
 
@@ -17,13 +20,8 @@ export function ContactSection({ formEnabled }: { formEnabled: boolean }) {
     >
       <div className="page-container">
         <div className="mx-auto max-w-[40rem] text-center">
-          <h2 id="contact-title" className="type-title">
-            Vediamola insieme in dieci minuti.
-          </h2>
-          <p className="type-lead mx-auto mt-6 max-w-[34rem]">
-            Scrivimi e fissiamo una breve demo. Dopo decidi tu se provarla con
-            la tua scuola.
-          </p>
+          <h2 id="contact-title" className="type-title">{c.title}</h2>
+          <p className="type-lead mx-auto mt-6 max-w-[34rem]">{c.intro}</p>
 
           {hasDirectChannel && (
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
@@ -33,7 +31,7 @@ export function ContactSection({ formEnabled }: { formEnabled: boolean }) {
                   className="btn btn-gold"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  Scrivimi su WhatsApp
+                  {c.whatsapp}
                 </a>
               )}
               {mailtoHref && (
@@ -42,7 +40,7 @@ export function ContactSection({ formEnabled }: { formEnabled: boolean }) {
                   className={`btn ${whatsappHref ? "btn-quiet" : "btn-gold"}`}
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
-                  Scrivimi un’email
+                  {c.email}
                 </a>
               )}
             </div>
@@ -54,22 +52,22 @@ export function ContactSection({ formEnabled }: { formEnabled: boolean }) {
               open={!hasDirectChannel || undefined}
             >
               <summary className="type-note mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 px-2 text-foreground">
-                {hasDirectChannel ? "Preferisci che ti ricontatti?" : "Lascia un recapito"}
+                {hasDirectChannel ? c.callback : c.details}
                 <ChevronDown
                   className="h-4 w-4 text-primary transition-transform duration-200 group-open:rotate-180"
                   aria-hidden="true"
                 />
               </summary>
               <div className="mt-6 rounded-xl border border-border bg-card p-6 sm:p-8">
-                <ContactForm primary={!hasDirectChannel} />
+                <ContactForm locale={locale} labels={messages.form} primary={!hasDirectChannel} />
               </div>
             </details>
           )}
 
           <p className="type-note mt-10">
-            Uso i tuoi dati solo per risponderti.{" "}
-            <Link href="/privacy" className="text-link">
-              Privacy
+            {c.data}{" "}
+            <Link href={`/${locale}/privacy`} className="text-link">
+              {messages.nav.privacy}
             </Link>
           </p>
         </div>

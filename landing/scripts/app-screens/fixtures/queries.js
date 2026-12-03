@@ -2,6 +2,7 @@ import {
   getScheduledPlanItems,
   getScheduledSession,
 } from "@/lib/session-scheduler";
+import { locale } from "./locale.js";
 import {
   calendarDays,
   lockedOutline,
@@ -43,7 +44,7 @@ function weekLogs() {
 function cycleProgress() {
   const { start_date: start, end_date: end } = schedule();
   const format = (key) =>
-    new Date(`${key}T00:00:00Z`).toLocaleDateString("it-IT", {
+    new Date(`${key}T00:00:00Z`).toLocaleDateString(locale, {
       day: "numeric",
       month: "short",
     });
@@ -62,7 +63,7 @@ export const getCurrentProfileAccount = async () => ({
   email: "allievo@example.com",
   school_name: "Scuola dimostrativa",
 });
-export const getCurrentUserLocale = async () => "it";
+export const getCurrentUserLocale = async () => locale;
 export const getCustomProgram = async () => null;
 export const listCustomPrograms = async () => [];
 export const getUserPlanItems = async (_userId, discipline, source) =>

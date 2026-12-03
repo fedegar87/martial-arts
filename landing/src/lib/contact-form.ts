@@ -11,11 +11,8 @@ export type ContactResult =
       values: ContactValues;
     };
 
-export const contactSuccessMessage =
-  "Richiesta ricevuta. Ti ricontatto per fissare una breve dimostrazione.";
-
 export const contactFields = [
-  { name: "name", label: "Nome e cognome", autoComplete: "name", maxLength: 100 },
-  { name: "school", label: "Scuola e città", autoComplete: "organization", maxLength: 140 },
-  { name: "contact", label: "Email o numero WhatsApp", autoComplete: "off", maxLength: 160 },
+  { name: "name", autoComplete: "name", maxLength: 100 },
+  { name: "school", autoComplete: "organization", maxLength: 140 },
+  { name: "contact", autoComplete: "off", maxLength: 160 },
 ] as const;

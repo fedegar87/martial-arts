@@ -1,7 +1,8 @@
+import type { Messages } from "@/i18n/messages";
 import { ChevronDown } from "lucide-react";
-import { faqEntries } from "@/lib/site-config";
+import { faqEntries } from "@/i18n/messages";
 
-export function Faq() {
+export function Faq({ messages }: { messages: Messages }) {
   return (
     <section
       id="domande"
@@ -9,11 +10,9 @@ export function Faq() {
       className="scroll-mt-16 pb-[var(--section-y)]"
     >
       <div className="page-container max-w-[48rem]">
-        <h2 id="faq-title" className="type-title text-center">
-          Domande frequenti
-        </h2>
+        <h2 id="faq-title" className="type-title text-center">{messages.faq.title}</h2>
         <div className="mt-10 divide-y divide-border border-y border-border">
-          {faqEntries.map((item) => (
+          {faqEntries(messages.faq).map((item) => (
             <details key={item.question} className="group">
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-left">
                 <span className="type-heading text-foreground">

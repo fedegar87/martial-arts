@@ -13,6 +13,12 @@ npm run build
 npm start
 ```
 
+## Lingue
+
+La home e l’informativa sono prerenderizzate in italiano, francese, tedesco, inglese e spagnolo. Gli indirizzi senza prefisso (`/`, `/privacy` e `/richiesta`) scelgono la prima lingua supportata tra quelle preferite dal browser, rispettando priorità e varianti regionali. In assenza di una corrispondenza si apre l’italiano. Un link esplicito, per esempio `/fr/privacy`, apre sempre la lingua indicata.
+
+Il selettore in testata conserva la scelta per un anno nel cookie `landing_lang`, mantiene la pagina corrente e funziona anche senza JavaScript. I cataloghi in `src/i18n/messages/` comprendono testi, FAQ, accessibilità, metadati social, contatti e messaggi del modulo. I PNG in `public/screens/<lingua>/` includono le anteprime tradotte. L’app di allenamento è disponibile in italiano e francese.
+
 ## Contatti
 
 | Configurazione | Azione nel primo schermo | Sezione contatti |
@@ -28,7 +34,7 @@ Con almeno un canale attivo, accanto all’azione del primo schermo compare il l
 
 - `NEXT_PUBLIC_WHATSAPP_NUMBER` contiene il numero con `+` e prefisso internazionale, ad esempio `+39 340 1234567`. Senza `+` un cellulare italiano verrebbe letto come numero estero. `NEXT_PUBLIC_CONTACT_EMAIL` espone l’indirizzo al pubblico. `NEXT_PUBLIC_FOUNDER_NAME` è la firma facoltativa di chi risponde.
 - Il modulo richiede `RESEND_API_KEY` e un destinatario valido. `CONTACT_TO_EMAIL` è privato e ha precedenza sull’email pubblica. Il mittente di prova `onboarding@resend.dev` può scrivere soltanto alla casella dell’account Resend. Per un altro destinatario configurare `CONTACT_FROM_EMAIL` con un dominio verificato. [Mittente di prova Resend](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain)
-- Con JavaScript attivo il modulo invia un POST JSON a `/api/contact`. Senza JavaScript il browser invia un POST alla pagina `/richiesta`, dove è possibile correggere i campi. Un errore del provider lascia i dati disponibili per riprovare.
+- Con JavaScript attivo il modulo invia un POST JSON a `/api/contact`. Senza JavaScript il browser invia un POST alla pagina `/<lingua>/richiesta`, dove è possibile correggere i campi. Un errore del provider lascia i dati disponibili per riprovare.
 
 ## Informativa e indicizzazione
 
@@ -41,7 +47,9 @@ Prima di raccogliere richieste pubbliche, completare e rileggere `/privacy`. Le 
 | `PRIVACY_LEGAL_BASIS` | Una frase completa con la base giuridica applicabile alle richieste |
 | `PRIVACY_RETENTION` | Una frase completa con il periodo o il criterio di conservazione effettivo |
 
-Con dati incompleti o in Vercel Preview le pagine dichiarano `noindex` e la sitemap è vuota. I crawler possono leggere il tag. L’anteprima resta accessibile a chi ha il link. In produzione, con l’informativa configurata, la sitemap elenca home e privacy. La pagina di risposta al modulo resta esclusa. [Informazioni da fornire agli interessati](https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/8981258)
+Per i due paragrafi configurabili dell’informativa, aggiungere le traduzioni con i suffissi `_FR`, `_DE`, `_EN` e `_ES` (ad esempio `PRIVACY_RETENTION_FR`). In assenza di una traduzione viene mostrato il testo originale, contrassegnato come italiano.
+
+Con dati incompleti o in Vercel Preview le pagine dichiarano `noindex` e la sitemap è vuota. I crawler possono leggere il tag. L’anteprima resta accessibile a chi ha il link. In produzione, con l’informativa configurata, la sitemap elenca le cinque versioni di home e privacy con i relativi collegamenti `hreflang`. La pagina di risposta al modulo resta esclusa. [Informazioni da fornire agli interessati](https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/8981258)
 
 ## Schermate e anteprima social
 

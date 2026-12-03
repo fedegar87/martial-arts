@@ -1,15 +1,16 @@
+import type { Messages } from "@/i18n/messages";
 import { getContactDelivery, getDirectContacts, isValidEmail } from "./contact-config";
 import { contactFields, type ContactField, type ContactResult, type ContactValues } from "./contact-form";
 
-function recoveryHint() {
+function recoveryHint(t: Messages["form"]) {
   const { whatsappNumber, contactEmail } = getDirectContacts();
-  if (whatsappNumber && contactEmail) return "Puoi riprovare o scrivermi su WhatsApp o via email.";
-  if (whatsappNumber) return "Puoi riprovare o scrivermi su WhatsApp.";
-  if (contactEmail) return "Puoi riprovare o scrivermi via email.";
-  return "Riprova tra qualche minuto.";
+  if (whatsappNumber && contactEmail) return t.both;
+  if (whatsappNumber) return t.whatsapp;
+  if (contactEmail) return t.email;
+  return t.retry;
 }
 
-export async function submitContact(payload: unknown): Promise<ContactResult> {
+export async function submitContact(payload: unknown, t: Messages["form"]): Promise<ContactResult> {
   const data = typeof payload === "object" && payload !== null
     ? payload as Record<string, unknown>
     : {};
@@ -23,19 +24,19 @@ export async function submitContact(payload: unknown): Promise<ContactResult> {
   }
 
   const delivery = getContactDelivery();
-  if (!delivery) return failure(`Il modulo non è attivo. ${recoveryHint()}`, 503);
+  if (!delivery) return failure(`${t.inactive} ${recoveryHint(t)}`, 503);
   if ("website" in data && typeof data.website === "string" && data.website.trim()) {
     return { kind: "sent" };
   }
-  if (values.name.length < 2) return failure("Scrivi il tuo nome.", 400, "name");
-  if (values.school.length < 2) return failure("Scrivi il nome della scuola e la città.", 400, "school");
+  if (values.name.length < 2) return failure(t.nameError, 400, "name");
+  if (values.school.length < 2) return failure(t.schoolError, 400, "school");
 
   const { name, school, contact } = values;
   const contactIsEmail = isValidEmail(contact);
   const digits = contact.replace(/\D/g, "");
   const contactIsPhone = /^[+\d\s().-]+$/.test(contact) && /^\d{7,15}$/.test(digits);
   if (!contactIsEmail && !contactIsPhone) {
-    return failure("Scrivi un’email valida o un numero di telefono.", 400, "contact");
+    return failure(t.contactError, 400, "contact");
   }
 
   const text = [
@@ -65,5 +66,5 @@ export async function submitContact(payload: unknown): Promise<ContactResult> {
   } catch {
     // Anche un errore di rete deve lasciare la richiesta modificabile.
   }
-  return failure(`Invio non riuscito. ${recoveryHint()}`, 502);
+  return failure(`${t.failed} ${recoveryHint(t)}`, 502);
 }

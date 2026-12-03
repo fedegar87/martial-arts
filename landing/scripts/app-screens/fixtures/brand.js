@@ -1,11 +1,12 @@
 // Marchio neutro: le schermate pubbliche non mostrano il marchio di una federazione.
+import { copy } from "./locale.js";
 export const brand = {
   appName: "Skill Practice",
   shortName: "Skill Practice",
   description: "Pratica guidata del Kung Fu tradizionale",
   federationName: "Scuola dimostrativa",
   supportEmail: "info@example.com",
-  lineageLabel: "Scuola Chang",
+  lineageLabel: copy.lineage,
   exportSlug: "skill-practice",
   lang: "it",
   locale: "it_IT",
@@ -22,8 +23,6 @@ export const brand = {
   },
 };
 
-export function localizedBrand(locale) {
-  return locale.startsWith("fr")
-    ? { ...brand, ...brand.translations.fr }
-    : brand;
+export function localizedBrand() {
+  return brand;
 }

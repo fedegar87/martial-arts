@@ -17,7 +17,7 @@ const appSrc = path.join(app, "src");
 const appStatic = path.join(app, ".next", "static");
 const fixtures = path.join(here, "fixtures");
 const screensDir = path.join(landing, "public", "screens");
-const ogFile = path.join(landing, "src", "app", "opengraph-image.png");
+const content = JSON.parse(await fs.readFile(path.join(fixtures, "content.json"), "utf8"));
 
 // Un martedì: giorno di allenamento nei dati dimostrativi.
 const FIXED_TIME = new Date("2026-12-01T18:30:00+01:00");
@@ -125,12 +125,12 @@ async function readAppCss() {
   return { fontClasses, links };
 }
 
-function appPage({ fontClasses, links }) {
-  return `<!doctype html><html lang="it" class="dark ${fontClasses} h-full antialiased"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${links}</head><body class="bg-background text-foreground min-h-full flex flex-col"><div class="grain-overlay" aria-hidden="true"></div><div id="root" style="display:contents"></div><script type="module" src="/bundle.js"></script></body></html>`;
+function appPage({ fontClasses, links }, locale) {
+  return `<!doctype html><html lang="${locale}" class="dark ${fontClasses} h-full antialiased"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">${links}</head><body class="bg-background text-foreground min-h-full flex flex-col"><div class="grain-overlay" aria-hidden="true"></div><div id="root" style="display:contents"></div><script type="module" src="/bundle.js"></script></body></html>`;
 }
 
-function ogPage({ fontClasses, links }) {
-  return `<!doctype html><html lang="it" class="dark ${fontClasses}"><head><meta charset="utf-8">${links}<style>
+function ogPage({ fontClasses, links }, locale) {
+  return `<!doctype html><html lang="${locale}" class="dark ${fontClasses}"><head><meta charset="utf-8">${links}<style>
 body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0a0908;color:#eee7dc;font-family:var(--font-body),Georgia,serif}
 .og{display:flex;align-items:center;gap:54px;height:100%;padding:0 76px;box-sizing:border-box;background:radial-gradient(ellipse 70% 70% at 25% -10%,rgba(204,167,75,.16),transparent 70%)}
 .copy{flex:1;min-width:0}
@@ -139,7 +139,7 @@ h1{margin:30px 0 0;font-family:var(--font-display),serif;font-weight:600;font-si
 .sub{margin:22px 0 0;font-size:34px;line-height:1.2;color:#a39686}
 .device{flex:none;width:300px;padding:9px;border-radius:46px;background:#050505;box-shadow:0 0 0 1px rgba(238,231,220,.14),0 40px 80px -30px rgba(0,0,0,.9);transform:translateY(110px)}
 .device img{display:block;width:100%;border-radius:37px}
-</style></head><body><div class="og"><div class="copy"><div class="mark">Skill Practice</div><h1>Il video giusto per il grado di ogni allievo.</h1><p class="sub">Per le scuole di Kung Fu</p></div><div class="device"><img src="/screens/today.png" alt=""></div></div></body></html>`;
+</style></head><body><div class="og"><div class="copy"><div class="mark">Skill Practice</div><h1>${content[locale].socialTitle}</h1><p class="sub">${content[locale].socialSubtitle}</p></div><div class="device"><img src="/screens/${locale}/today.png" alt=""></div></div></body></html>`;
 }
 
 async function serveFile(response, root, relative) {
@@ -196,13 +196,17 @@ try {
     plugins: [appModules],
   });
   const bundle = await fs.readFile(path.join(temporary, "bundle.js"));
-  const pages = { "/": appPage(styles), "/og": ogPage(styles) };
+  const pages = new Map();
+  for (const locale of Object.keys(content)) {
+    pages.set(`/${locale}`, appPage(styles, locale));
+    pages.set(`/${locale}/og`, ogPage(styles, locale));
+  }
 
   server = http.createServer(async (request, response) => {
     const { pathname } = new URL(request.url, "http://localhost");
-    if (pages[pathname]) {
+    if (pages.has(pathname)) {
       response.setHeader("Content-Type", "text/html; charset=utf-8");
-      return response.end(pages[pathname]);
+      return response.end(pages.get(pathname));
     }
     if (pathname === "/bundle.js") {
       response.setHeader("Content-Type", CONTENT_TYPES[".js"]);
@@ -223,63 +227,66 @@ try {
   await fs.mkdir(screensDir, { recursive: true });
   browser = await chromium.launch();
 
-  for (const screen of SCREENS.filter((name) => selected.has(name))) {
-    const context = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-      deviceScaleFactor: 3,
-      colorScheme: "dark",
-      reducedMotion: "reduce",
-      locale: "it-IT",
-      timezoneId: "Europe/Rome",
-    });
-    const page = await context.newPage();
-    const errors = [];
-    page.on("pageerror", (error) => errors.push(error.message));
-    await page.route("**/*", (route) =>
-      route.request().url().startsWith(origin) ? route.continue() : route.abort(),
-    );
-    await page.clock.setFixedTime(FIXED_TIME);
-    await page.goto(`${origin}/?screen=${screen}`);
-    await page.waitForFunction(() => window.__ready === true, null, {
-      timeout: 20_000,
-    });
-    if (errors.length > 0) {
-      throw new Error(`${screen}: ${errors.join(" | ")}`);
-    }
-    await assertFontsLoaded(page, screen);
-    if (screen === "library") {
-      await page.evaluate(() => {
-        const lock = document.querySelector(
-          'section[aria-label$=" - bloccato"] svg',
-        );
-        const nav = document.querySelector(".app-nav");
-        if (
-          !lock ||
-          !nav ||
-          window.scrollY !== 0 ||
-          lock.getBoundingClientRect().bottom > nav.getBoundingClientRect().top
-        ) {
-          throw new Error("Il primo lucchetto deve essere visibile a inizio pagina.");
-        }
+  for (const locale of Object.keys(content)) {
+    const localeDir = path.join(screensDir, locale);
+    await fs.mkdir(localeDir, { recursive: true });
+    for (const screen of SCREENS.filter((name) => selected.has(name))) {
+      const context = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        deviceScaleFactor: 3,
+        colorScheme: "dark",
+        reducedMotion: "reduce",
+        locale,
+        timezoneId: "Europe/Rome",
       });
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.route("**/*", (route) =>
+        route.request().url().startsWith(origin) ? route.continue() : route.abort(),
+      );
+      await page.clock.setFixedTime(FIXED_TIME);
+      await page.goto(`${origin}/${locale}?screen=${screen}`);
+      await page.waitForFunction(() => window.__ready === true, null, {
+        timeout: 20_000,
+      });
+      if (errors.length > 0) {
+        throw new Error(`${screen}: ${errors.join(" | ")}`);
+      }
+      await assertFontsLoaded(page, screen);
+      if (screen === "library") {
+        await page.evaluate(() => {
+          const lock = document.querySelector("section:has([aria-disabled=true]) > div > svg");
+          const nav = document.querySelector(".app-nav");
+          if (
+            !lock ||
+            !nav ||
+            window.scrollY !== 0 ||
+            lock.getBoundingClientRect().bottom > nav.getBoundingClientRect().top
+          ) {
+            throw new Error("Il primo lucchetto deve essere visibile a inizio pagina.");
+          }
+        });
+      }
+      await page.screenshot({ path: path.join(localeDir, `${screen}.png`) });
+      console.log(`Schermata salvata: public/screens/${locale}/${screen}.png`);
+      await context.close();
     }
-    await page.screenshot({ path: path.join(screensDir, `${screen}.png`) });
-    console.log(`Schermata salvata: public/screens/${screen}.png`);
-    await context.close();
-  }
 
-  if (selected.has("og")) {
-    const og = await browser.newPage({
-      viewport: { width: 1200, height: 630 },
-      colorScheme: "dark",
-    });
-    await og.goto(`${origin}/og`);
-    await og.waitForFunction(() =>
-      [...document.images].every((image) => image.complete && image.naturalWidth > 0),
-    );
-    await og.evaluate(() => document.fonts.ready);
-    await og.screenshot({ path: ogFile });
-    console.log("Anteprima salvata: src/app/opengraph-image.png");
+    if (selected.has("og")) {
+      const og = await browser.newPage({
+        viewport: { width: 1200, height: 630 },
+        colorScheme: "dark",
+      });
+      await og.goto(`${origin}/${locale}/og`);
+      await og.waitForFunction(() =>
+        [...document.images].every((image) => image.complete && image.naturalWidth > 0),
+      );
+      await og.evaluate(() => document.fonts.ready);
+      await og.screenshot({ path: path.join(localeDir, "social.png") });
+      await og.close();
+      console.log(`Anteprima salvata: public/screens/${locale}/social.png`);
+    }
   }
 } finally {
   await browser?.close();

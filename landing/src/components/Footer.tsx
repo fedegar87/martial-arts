@@ -1,7 +1,9 @@
+import type { Messages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/locales";
 import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 
-export function Footer() {
+export function Footer({ messages, locale }: { messages: Messages; locale: Locale }) {
   const year = new Date().getFullYear();
 
   return (
@@ -10,9 +12,9 @@ export function Footer() {
         <p>
           © {year} {siteConfig.name}
         </p>
-        <nav aria-label="Link di servizio" className="flex flex-wrap gap-6">
-          <Link href="/privacy" className="text-link">
-            Privacy
+        <nav aria-label={messages.nav.links} className="flex flex-wrap gap-6">
+          <Link href={`/${locale}/privacy`} className="text-link">
+            {messages.nav.privacy}
           </Link>
           {siteConfig.contactEmail && (
             <a href={`mailto:${siteConfig.contactEmail}`} className="text-link">

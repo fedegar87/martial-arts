@@ -1,6 +1,9 @@
-import { faqEntries, siteConfig } from "@/lib/site-config";
+import type { Messages } from "@/i18n/messages";
+import type { Locale } from "@/i18n/locales";
+import { faqEntries } from "@/i18n/messages";
+import { siteConfig } from "@/lib/site-config";
 
-export function StructuredData() {
+export function StructuredData({ messages, locale }: { messages: Messages; locale: Locale }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -10,8 +13,8 @@ export function StructuredData() {
         applicationCategory: "EducationalApplication",
         operatingSystem: "iOS, Android, Web",
         inLanguage: ["it", "fr"],
-        description: siteConfig.description,
-        url: siteConfig.siteUrl,
+        description: messages.meta.description,
+        url: `${siteConfig.siteUrl}/${locale}`,
       },
       {
         "@type": "Organization",
@@ -23,7 +26,8 @@ export function StructuredData() {
       },
       {
         "@type": "FAQPage",
-        mainEntity: faqEntries.map((item) => ({
+        inLanguage: locale,
+        mainEntity: faqEntries(messages.faq).map((item) => ({
           "@type": "Question",
           name: item.question,
           acceptedAnswer: {

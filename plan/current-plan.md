@@ -170,7 +170,8 @@ impostato non è valido; senza JavaScript il modulo invia un POST a `/richiesta`
 Diffusione iniziale su invito, peer to peer: finché l'informativa non ha
 titolare, base giuridica e conservazione (variabili `PRIVACY_*`) le pagine
 restano `noindex` con sitemap vuota. Prima di renderla indicizzabile valgono i
-trigger di §15.2. Variabili e procedura in `landing/README.md`.
+trigger di §15.2. La landing offre IT, FR, DE, EN ed ES con URL per lingua,
+scelta iniziale dal browser e selettore persistente. Variabili e procedura in `landing/README.md`.
 
 ### 2.2 Decisioni aperte ⚠️
 

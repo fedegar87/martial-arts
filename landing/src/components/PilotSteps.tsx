@@ -1,24 +1,13 @@
+import type { Messages } from "@/i18n/messages";
 import { siteConfig } from "@/lib/site-config";
 
-const steps = [
-  {
-    numeral: "I",
-    title: "Tu mi mandi il programma",
-    text: "Uno o due gradi, anche in PDF, con i link ai video che usate già.",
-  },
-  {
-    numeral: "II",
-    title: "Io preparo la scuola",
-    text: "Carico gradi e video e preparo gli inviti per i tuoi allievi.",
-  },
-  {
-    numeral: "III",
-    title: "La provate per 30 giorni",
-    text: "Da 5 a 15 allievi maggiorenni aprono l’invito sul telefono e usano i tuoi materiali tra una lezione e l’altra.",
-  },
-] as const;
-
-export function PilotSteps() {
+export function PilotSteps({ messages }: { messages: Messages }) {
+  const p = messages.pilot;
+  const steps = [
+    { numeral: "I", title: p.send, text: p.sendText },
+    { numeral: "II", title: p.setup, text: p.setupText },
+    { numeral: "III", title: p.trial, text: p.trialText },
+  ];
   return (
     <section
       id="pilota"
@@ -26,13 +15,8 @@ export function PilotSteps() {
       className="page-section scroll-mt-16 border-y border-border bg-card"
     >
       <div className="page-container text-center">
-        <h2 id="pilot-title" className="type-title">
-          Si parte in tre passi.
-        </h2>
-        <p className="type-lead mx-auto mt-6 max-w-[34rem]">
-          Ho sviluppato Skill Practice per allenarmi nella Scuola Chang. È un
-          progetto personale: ti rispondo io.
-        </p>
+        <h2 id="pilot-title" className="type-title">{p.title}</h2>
+        <p className="type-lead mx-auto mt-6 max-w-[34rem]">{p.intro}</p>
         {siteConfig.founderName && (
           <p className="type-note mt-3 text-foreground">
             {siteConfig.founderName}
