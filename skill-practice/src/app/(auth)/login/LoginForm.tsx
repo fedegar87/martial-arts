@@ -2,6 +2,8 @@
 import { useTranslations } from "next-intl";
 
 import { LegalLinks } from "@/components/legal/LegalLinks";
+import { PoweredByAttribution } from "@/components/shared/PoweredByAttribution";
+import { SchoolMark } from "@/components/shared/SchoolMark";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -34,8 +36,13 @@ export function LoginForm({
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle>{brand.appName}</CardTitle>
-        <CardDescription>{tr("loginDescription")}</CardDescription>
+        <div className="flex items-center gap-3">
+          <SchoolMark variant="login" />
+          <div className="min-w-0">
+            <CardTitle>{brand.appName}</CardTitle>
+            <CardDescription>{tr("loginDescription")}</CardDescription>
+          </div>
+        </div>
       </CardHeader>
       <CardContent>
         <form action={action} className="space-y-4">
@@ -78,6 +85,7 @@ export function LoginForm({
           {tr("forgotPasswordLink")}
         </Link>
         <LegalLinks />
+        <PoweredByAttribution />
       </CardFooter>
     </Card>
   );

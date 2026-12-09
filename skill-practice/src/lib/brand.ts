@@ -1,8 +1,9 @@
+export type LogoSurface = "transparent" | "light-badge" | "dark-badge";
+export type LogoShape = "emblem" | "wordmark";
+
 // Configurazione brand/istanza centralizzata.
-// Per ribrandizzare l'app (altra scuola/federazione) modifica SOLO questo file:
-// nome app, nome breve, descrizione, federazione titolare, email, label del lignaggio
-// curricolare, colori PWA e copy della landing. Tutte le superfici (metadata,
-// manifest, landing, login, export, pagine legali, nav) leggono da qui.
+// Tutte le superfici (metadata, manifest, landing, login, header, hub, export,
+// pagine legali, nav, push) leggono da qui.
 export const brand = {
   appName: "FESK Practice",
   shortName: "FESK",
@@ -17,7 +18,16 @@ export const brand = {
   locale: "it_IT",
   themeColor: "#080808",
   backgroundColor: "#080808",
+  logoUrl: "/icons/icon-512.png",
+  iconMarkUrl: "/icons/icon-192.png",
+  logoSurface: "transparent" as LogoSurface,
+  logoShape: "emblem" as LogoShape,
   notificationIcon: "/icons/icon-192.png",
+  platform: {
+    name: "Skill Practice",
+    url: "",
+    showPoweredBy: false,
+  },
   calendar: {
     sourceUrl: "https://www.feskfongttai.it/la-f-e-s-k/eventi/calendario.html",
     feedUrl:
@@ -28,17 +38,27 @@ export const brand = {
     motto: "Fong Ttai",
     // Ideogrammi indicativi (abbondanza + pace): DA CONFERMARE con FESK.
     ideogram: "豐泰",
+    subtitle: "",
   },
   translations: {
     fr: {
       description: "Pratique guidée du Kung Fu traditionnel FESK",
       lineageLabel: "École Chang",
+      landingSubtitle: "",
     },
   },
 } as const;
 
 export function localizedBrand(locale: string) {
   return locale.startsWith("fr")
-    ? { ...brand, ...brand.translations.fr }
+    ? {
+        ...brand,
+        description: brand.translations.fr.description,
+        lineageLabel: brand.translations.fr.lineageLabel,
+        landing: {
+          ...brand.landing,
+          subtitle: brand.translations.fr.landingSubtitle || brand.landing.subtitle,
+        },
+      }
     : brand;
 }

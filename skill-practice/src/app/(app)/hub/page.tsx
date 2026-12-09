@@ -1,6 +1,8 @@
 import { HubBackground } from "@/components/hub/HubBackground";
 import { HubGrid } from "@/components/hub/HubGrid";
+import { SchoolMark } from "@/components/shared/SchoolMark";
 import { Button } from "@/components/ui/button";
+import { brand } from "@/lib/brand";
 import { isProfileOnboarded } from "@/lib/onboarding-state";
 import { getCurrentProfile } from "@/lib/queries/user-profile";
 import { Bell } from "lucide-react";
@@ -26,6 +28,12 @@ export default async function HubPage() {
       <section className="hub-page relative z-10 mx-auto">
         <header className="mt-8 flex items-start justify-between gap-3">
           <div className="min-w-0">
+            <div className="mb-2 flex items-center gap-2">
+              <SchoolMark variant="badge" />
+              <span className="label-font truncate text-xs font-medium tracking-[0.14em] uppercase text-muted-foreground">
+                {brand.shortName}
+              </span>
+            </div>
             <p className="label-font text-primary text-xs tracking-wider uppercase wrap-anywhere">
               {profile.display_name}
             </p>

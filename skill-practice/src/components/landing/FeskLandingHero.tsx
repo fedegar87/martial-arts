@@ -1,47 +1,60 @@
-import { brand } from "@/lib/brand";
+import { PoweredByAttribution } from "@/components/shared/PoweredByAttribution";
+import { SchoolMark } from "@/components/shared/SchoolMark";
+import { localizedBrand } from "@/lib/brand";
+import { useTranslations } from "next-intl";
 import { EnterButton } from "./EnterButton";
 
-// Landing pubblica FESK: logo della federazione, nome app, ideogrammi e motto "Fong
-// Ttai". Testi e ideogrammi vengono dal brand centralizzato (src/lib/brand.ts).
 export function FeskLandingHero({ ctaHref }: { ctaHref: string }) {
+  const tr = useTranslations("ui");
+  const activeBrand = localizedBrand(tr("locale"));
+  const { ideogram, motto, subtitle } = activeBrand.landing;
+
   return (
     <main
       className="
         landing-hero
-        min-h-svh flex items-center justify-center px-6
+        min-h-svh flex flex-col items-center justify-between px-6
         pt-[max(2rem,env(safe-area-inset-top))]
-        pb-[max(3rem,env(safe-area-inset-bottom))]
+        pb-[max(2rem,env(safe-area-inset-bottom))]
       "
     >
-      <div className="landing-hero__content w-full max-w-md flex flex-col items-center text-center">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/icons/icon-512.png"
-          alt={brand.shortName}
-          width={176}
-          height={176}
-          className="landing-hero__brand-logo landing-anim-horse h-44 w-44"
+      <div className="landing-hero__content my-auto flex w-full max-w-md flex-col items-center py-4 text-center">
+        <SchoolMark
+          variant="hero"
+          className="landing-hero__brand-logo landing-anim-horse"
         />
 
         <h1 className="landing-hero__brand-title landing-anim-ideogram mt-8 text-4xl font-display font-semibold text-foreground">
-          {brand.appName}
+          {activeBrand.appName}
         </h1>
 
-        <p
-          className="landing-hero__brand-symbol landing-anim-citation mt-5 text-5xl text-accent font-serif-tc font-medium tracking-[0.15em]"
-          lang="zh-Hant"
-        >
-          {brand.landing.ideogram}
-        </p>
+        {ideogram && (
+          <p
+            className="landing-hero__brand-symbol landing-anim-citation mt-5 text-5xl text-accent font-serif-tc font-medium tracking-[0.15em]"
+            lang="zh-Hant"
+          >
+            {ideogram}
+          </p>
+        )}
 
-        <p className="landing-hero__brand-motto landing-anim-translation mt-3 text-xl italic text-muted-foreground">
-          {brand.landing.motto}
-        </p>
+        {motto && (
+          <p className="landing-hero__brand-motto landing-anim-translation mt-3 text-xl italic text-muted-foreground">
+            {motto}
+          </p>
+        )}
+
+        {subtitle && (
+          <p className="landing-anim-translation mt-3 max-w-xs text-sm text-muted-foreground">
+            {subtitle}
+          </p>
+        )}
 
         <div className="landing-hero__cta landing-anim-cta mt-12">
           <EnterButton href={ctaHref} />
         </div>
       </div>
+
+      <PoweredByAttribution className="pt-4" />
     </main>
   );
 }

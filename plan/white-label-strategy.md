@@ -1,8 +1,8 @@
 # Strategia White-Label, Multi-Scuola e Multi-Arte Marziale (v2)
 
 **Status:** Attiva (Strategia architetturale e Go-To-Market canonica)  
-**Ultimo aggiornamento:** 2026-11-30 (revisione critica stato dell'arte + pratiche frontier)  
-**Stato codice di riferimento:** Migrazioni `0001`–`0057`, `src/lib/brand.ts`, `src/app/manifest.ts`, `next-intl` (`it`/`fr`), `custom_programs`, `federation_events`, Web Push attive, suite SQL PGlite (`skill-practice/tests/sql/`).  
+**Ultimo aggiornamento:** 2026-12-09 (confermata architettura brand/UX `1B + B2`, `<SchoolMark />` e semplificazione Fase 1 Chang)  
+**Stato codice di riferimento:** Migrazioni `0001`–`0057`, `src/lib/brand.ts`, `src/components/shared/SchoolMark.tsx`, `src/components/shared/PoweredByAttribution.tsx`, `src/app/manifest.ts`, `next-intl` (`it`/`fr`), `custom_programs`, `federation_events`, Web Push attive, suite SQL PGlite (`skill-practice/tests/sql/`).  
 **Sostituisce:** versione v1 del 2026-11-04 (oltre ai precedenti `docs/architecture-multitenancy-readiness.md` e `plan/2026-06-13-white-label-multi-instance-strategy.md`, eliminati).
 
 ---
@@ -36,8 +36,8 @@ L'offerta si articola quindi in **due tier netti**:
 
 | Tier | Target | Cosa include | Motore economico & marketing |
 |---|---|---|---|
-| **Co-Branded (*Default ASD*)** | Singole scuole / ASD (30–150 allievi) | Nome e logo della scuola, programma e video della scuola, scelta tra **3–4 preset cromatici curati** (mai CSS custom libero), discreta firma **"Powered by [NomePiattaforma]"** su login, email e footer con link a `/demo`. | **Unit economics sani** (onboarding rapido su infrastruttura condivisa) + **PLG Loop a CAC €0**: ogni scuola attiva genera lead verso altri maestri che vedono l'app sugli schermi. |
-| **White-Label Premium / Enterprise** | Federazioni e catene multi-sede (200+ allievi) | Dominio custom completo, rimozione *"Powered by"*, eventuale istanza DB dedicata (Silo) se richiesta da contratto/DPA, onboarding assistito. | **Setup Fee (€500–1.500 una tantum) + Canone Annuale (€1.500–4.000+/anno)** che ripagano ampiamente il tempo founder e i costi isolati. |
+| **Co-Branded (*Default ASD — Modello `1B + B2`*)** | Singole scuole / ASD (30–150 allievi) | **Landing `/` e `/login` (`1B`):** stemma e nome scuola protagonisti + firma puramente tipografica a basso contrasto **"Powered by Skill Practice"** in fondo (senza doppio stemma grafico in competizione). **Interno (`B2`):** micro-badge piatto senza cornice pillola (`stemma 20px + nome breve`) in `AppHeader` e in cima a `/hub`. UI e palette dark/gold **100% standard** per tutte le scuole Chang. | **Unit economics sani** (setup in pochi minuti con 1 solo logo scuola) + **PLG Loop a CAC €0**: ogni scuola attiva porta maestri verso la landing B2B (`landing/`). |
+| **White-Label Premium / Enterprise** | Federazioni e catene multi-sede (200+ allievi) | Stesso impianto UI `1B + B2`, ma con `showPoweredBy: false` (nessuna firma *Skill Practice*), dominio custom, eventuale istanza DB dedicata (Silo) se richiesta da contratto/DPA, onboarding assistito. | **Setup Fee (€500–1.500 una tantum) + Canone Annuale (€1.500–4.000+/anno)** che ripagano ampiamente il tempo founder e i costi isolati. |
 
 ### 1.2 Sequenza Commerciale (*Bowling Alley* — non saltare i birilli)
 
@@ -73,16 +73,23 @@ Questi moduli sono già **indipendenti dal Kung Fu** e costituiscono il core inv
 - **Notifiche Web Push in produzione (`0026`, `setup-push-cron.sql`):** VAPID + Supabase `pg_cron`/`pg_net` + Vault cifrato, finestra di recupero 90m con retry, revoca automatica al logout, whitelist SSRF, guida iOS, icona e `VAPID_SUBJECT` letti da `brand.ts`.
 - **Infrastruttura multilingua (`next-intl`, `0050`–`0051`):** UI `it`/`fr` senza prefissi URL, traduzioni JSONB per contenuti authored (`skills`, `exam_programs`, `news_items`), lingua assegnata in invito (`user_invites.locale`) e sincronizzata con i promemoria.
 - **Test SQL isolati su `@electric-sql/pglite` (`skill-practice/tests/sql/`):** base ideale per testare migrazioni e policy RLS in CI senza server esterni.
-- **UI già parzialmente adattiva:** `brand.ts` + `manifest.ts` dinamico, variabili CSS `@theme inline` in `globals.css`, `AppHeader` con icona Lucide neutra (`House`), `DisciplineToggle` che si nasconde automaticamente se `< 2` discipline visibili.
+- **UI già adattiva e pronta per Co-Branding (`1B + B2`, implementata il 2026-12-09):**
+  - `src/lib/brand.ts` + `src/app/manifest.ts` centralizzano nome, contatti, `logoUrl`, `iconMarkUrl`, `logoSurface` (`"transparent" | "light-badge" | "dark-badge"`), `logoShape` (`"emblem" | "wordmark"`), flag `platform.showPoweredBy` e `landing` (`ideogram`/`motto`/`subtitle` tutti opzionali);
+  - `src/components/shared/SchoolMark.tsx` adatta automaticamente qualsiasi logo reale di ASD (toppe circolari, PNG asimmetrici, JPG a fondo bianco con piastra avorio `#f5f0e7`, banner orizzontali 4:1);
+  - `src/components/shared/PoweredByAttribution.tsx` gestisce il credito tipografico discreto `Powered by Skill Practice` dietro flag (`false` su FESK, `true` sulle future ASD Co-Branded);
+  - `AppHeader.tsx` (centro barra tra `House` e `Bell`) e `/hub` (che nasconde `AppHeader`) mostrano il micro-badge piatto della scuola (senza cornice pillola, per evitare *false affordance* da dropdown/switcher per Apple HIG / NN/g);
+  - `FeskLandingHero.tsx` (mantiene il bottone *"Entra"*) e `LoginForm.tsx` usano già `SchoolMark` e `PoweredByAttribution`;
+  - `DisciplineToggle` si nasconde automaticamente se `< 2` discipline visibili; variabili CSS `@theme inline` in `globals.css`.
 
 ### 2.2 Debiti e Accoppiamenti Reali Oggi (5 aree esatte)
 
 #### A. Identità visiva, asset statici e calendario (`brand.ts` + `public/`)
-- Asset fissi in `public/`: `/icons/*`, `/icon.svg`, `/og-image.png`, `/logo-fesk.png`.
-- `FeskLandingHero.tsx` + `src/app/layout.tsx`: presuppongono ideogramma cinese (`lang="zh-Hant"` + font `Noto_Serif_TC`).
-- `src/app/globals.css`: palette dark/gold cablata in `:root` e font `Cormorant_Garamond` / `Spectral`.
-- `brand.calendar` (feed Google Calendar FESK) e `brand.translations` in `src/lib/brand.ts` sono ancora statici nel codice.
-- `public/sw.js` (`CACHE_NAME`), `public/offline.html`, `supabase/email-templates/invite.html` e il refuso letterale `"FESK"` in `src/app/(legal)/privacy/page.tsx` (riga 20).
+- Asset fissi in `public/`: `/icons/*`, `/icon.svg`, `/og-image.png`, `/logo-fesk.png` (il componente `SchoolMark` legge già `brand.logoUrl`/`iconMarkUrl`, ma per multi-scuola gli asset andranno spostati su Supabase Storage).
+- `src/app/layout.tsx`: carica `Noto_Serif_TC` (già `preload: false`, quindi zero download se non ci sono ideogrammi) e font editoriali `Cormorant_Garamond` / `Spectral`.
+- `src/app/globals.css`: palette dark/gold in `:root` — **confermata come standard unica per tutte le scuole Kung Fu Chang** (eventuali preset cromatici rimandati alla Fase 3 per altre arti marziali).
+- `brand.calendar` (feed Google Calendar FESK) e `brand.translations` in `src/lib/brand.ts` sono ancora statici nel codice (`calendar` andrà reso opzionale per scuole senza feed iCal).
+- `public/sw.js` (`CACHE_NAME = "fesk-practice-v7"`), `public/offline.html` e `supabase/email-templates/invite.html` (template email esterno).
+- Il marchio *Cavallo di Fuoco* (`public/landing/cavallo-fuoco.svg`) è preservato per la landing B2B (`landing/`) e un'eventuale futura variante a dominio unico: non va affiancato allo stemma della scuola dentro `1B`.
 
 #### B. Terminologia marziale dentro `next-intl`
 - Con `0050`–`0051` i testi UI vivono in `src/lib/i18n/it.json` e `fr.json`. Alcune chiavi contengono ancora terminologia Chang/Kung Fu (*"forme"*, *"ripetizioni per forma"*). Non va creato un file `terminology.ts` parallelo: questi termini andranno gestiti come **override per scuola del namespace `domain.*` dentro `next-intl`**.
@@ -118,7 +125,7 @@ Dal cliente #2, invece di creare cartelle statiche `src/tenants/<slug>/` che obb
 
 - **Tabella `schools` estesa** (con caching server-side per dominio/slug):
   - `slug text UNIQUE`, `custom_domain text UNIQUE`;
-  - `brand_config jsonb` — `appName`, `shortName`, `federationName`, `supportEmail`, `lineageLabel`, `themePreset` (scelta tra **3–4 preset cromatici testati**, mai CSS arbitrario), `landing` (`motto`, `ideogram` opzionale), `calendar` (`sourceUrl`, `feedUrl`, `timeZone`);
+  - `brand_config jsonb` — `appName`, `shortName`, `federationName`, `supportEmail`, `lineageLabel`, `logoUrl`, `iconMarkUrl`, `logoSurface` (`"transparent" | "light-badge" | "dark-badge"`), `logoShape` (`"emblem" | "wordmark"`), `landing` (`motto`, `ideogram`, `subtitle` tutti opzionali), `calendar` (opzionale: `sourceUrl`, `feedUrl`, `timeZone`), e `themePreset` (rimandato alla Fase 3 per arti non-Chang; palette dark/gold unica e standard per tutte le scuole Chang);
   - `feature_flags jsonb` — `exam_mode` (default `true`), `federation_calendar`, `locked_outline`, `show_powered_by` (`true` per Co-Branded, `false` per White-Label Premium), `video_provider` (`'youtube' | 'bunny' | 'cloudflare'`);
   - `i18n_domain_overrides jsonb` — override opzionale del namespace `domain.*` di `next-intl` per lingua (es. `{ "it": { "unitSingular": "poomsae", "unitPlural": "poomsae" } }`).
 - **Asset grafici (logo, icone PWA 192/512/maskable, OG image):** salvati in **Supabase Storage pubblico per tenant** (o CDN), referenziati da `manifest.ts`, `layout.tsx` e payload push.
@@ -214,10 +221,10 @@ Questa sezione è il **manuale eseguibile** per partire senza ambiguità appena 
   - **PR 1A — DB Expand (`0058_school_runtime_config.sql`):**
     - `ALTER TABLE public.schools ADD COLUMN` (tutte nullable o con default): `slug text UNIQUE`, `custom_domain text UNIQUE`, `brand_config jsonb`, `feature_flags jsonb NOT NULL DEFAULT '{}'::jsonb`, `i18n_domain_overrides jsonb NOT NULL DEFAULT '{}'::jsonb`.
     - Backfill della riga FESK coi valori correnti di `src/lib/brand.ts`. Zero impatto sul codice live.
-  - **PR 1B — Strangler Fig su Brand, Tema & Asset:**
-    - Introdurre `src/lib/queries/tenant.ts` (`getTenantConfig()` cachato server-side con tag `tenant-config`) che legge da `schools` e fa **fallback 1:1 su `src/lib/brand.ts`**.
-    - Aggiornare in modo incrementale: `src/app/manifest.ts`, `src/app/layout.tsx`, `FeskLandingHero.tsx` (ideogramma opzionale; `Noto_Serif_TC` è già `preload: false`), `src/app/(legal)/privacy/page.tsx` (rimuovere il letterale `"FESK"` alla riga 20), `src/app/globals.css` (3–4 preset cromatici tramite attributo `data-theme="fesk-gold | ..."` su `<html>`, default `fesk-gold` = zero variazioni per FESK).
-    - Asset grafici (logo, icone 192/512/maskable, OG) caricati su Supabase Storage pubblico per tenant; `invite.html` generato/parametrizzato; firma discreta `"Powered by ..."` pilotata da `feature_flags.show_powered_by`.
+  - **PR 1B — Strangler Fig su Brand & Asset Storage:**
+    - Introdurre `src/lib/queries/tenant.ts` (`getTenantConfig()` cachato server-side con tag `tenant-config`) che legge da `schools` e fa **fallback 1:1 su `src/lib/brand.ts`** (la UI `1B + B2` — `SchoolMark`, `PoweredByAttribution`, `AppHeader`, `/hub`, `FeskLandingHero`, `LoginForm` — è già pronta!).
+    - Collegare `getTenantConfig()` a `src/app/manifest.ts`, `src/app/layout.tsx`, `SchoolMark`, `AppHeader`, `/hub`, `FeskLandingHero` e `LoginForm`, rendendo opzionale `calendar` (nessun evento federale se `null`).
+    - Asset grafici (logo, eventuale `iconMarkUrl` quadrato per scuole con banner orizzontali, icone PWA 192/512/maskable, OG) caricati su Supabase Storage pubblico per tenant; neutralizzare `CACHE_NAME` in `public/sw.js` e parametrizzare `invite.html`. La palette dark/gold resta **100% standard** per tutte le scuole Chang (niente preset cromatici in Fase 1).
   - **PR 1C — Baseline Schema Pulita & Provisioning Silo #2:**
     - Non riscrivere `0001`–`0057` su FESK: generare `supabase/baseline/schema-only.sql` (dump solo schema da PGlite a `latest`, zero dati FESK) per creare il DB pulito della Scuola #2, eseguire `supabase migration repair --status applied` fino a `latest` (così entrambi i Silo avanzano con le stesse migrazioni CI) e caricare il seed della Scuola #2 da uno script/storage **privato** (mai nel repo pubblico).
   - **PR 1D *(Opzionale, solo se anti-leak P0 richiesto dal cliente)* — Video Provider Pluggabile:**
