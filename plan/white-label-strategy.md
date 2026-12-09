@@ -76,7 +76,7 @@ Questi moduli sono già **indipendenti dal Kung Fu** e costituiscono il core inv
 - **UI già adattiva e pronta per Co-Branding (`1B + B2`, implementata il 2026-12-09):**
   - `src/lib/brand.ts` + `src/app/manifest.ts` centralizzano nome, contatti, `logoUrl`, `iconMarkUrl`, `logoSurface` (`"transparent" | "light-badge" | "dark-badge"`), `logoShape` (`"emblem" | "wordmark"`), flag `platform.showPoweredBy` e `landing` (`ideogram`/`motto`/`subtitle` tutti opzionali);
   - `src/components/shared/SchoolMark.tsx` adatta automaticamente qualsiasi logo reale di ASD (toppe circolari, PNG asimmetrici, JPG a fondo bianco con piastra avorio `#f5f0e7`, banner orizzontali 4:1);
-  - `src/components/shared/PoweredByAttribution.tsx` gestisce il credito tipografico discreto `Powered by Skill Practice` dietro flag (`false` su FESK, `true` sulle future ASD Co-Branded);
+  - `src/components/shared/PoweredByAttribution.tsx` gestisce il credito tipografico discreto `Powered by Skill Practice` dietro flag (`true` di default — attivo anche su FESK verso `https://skill-practice-landing.vercel.app`; disattivabile su eventuali federazioni White-Label Enterprise);
   - `AppHeader.tsx` (centro barra tra `House` e `Bell`) e `/hub` (che nasconde `AppHeader`) mostrano il micro-badge piatto della scuola (senza cornice pillola, per evitare *false affordance* da dropdown/switcher per Apple HIG / NN/g);
   - `FeskLandingHero.tsx` (mantiene il bottone *"Entra"*) e `LoginForm.tsx` usano già `SchoolMark` e `PoweredByAttribution`;
   - `DisciplineToggle` si nasconde automaticamente se `< 2` discipline visibili; variabili CSS `@theme inline` in `globals.css`.

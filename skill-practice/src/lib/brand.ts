@@ -25,8 +25,8 @@ export const brand = {
   notificationIcon: "/icons/icon-192.png",
   platform: {
     name: "Skill Practice",
-    url: "",
-    showPoweredBy: false,
+    url: "https://skill-practice-landing.vercel.app",
+    showPoweredBy: true,
   },
   calendar: {
     sourceUrl: "https://www.feskfongttai.it/la-f-e-s-k/eventi/calendario.html",
