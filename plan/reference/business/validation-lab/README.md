@@ -17,6 +17,7 @@ business/
     ├── README.md                       # questo indice
     ├── 2026-06-10-session-2-where-to-play.md     # Sessione 2: segmentazione + matrice
     ├── 2026-06-27-session-3-script-intervista.md # Sessione 3: metodo, script, matrice definitiva
+    ├── strategia-validazione-extra-fesk.md       # strategia validazione 100% fuori FESK + questionario 7 domande + analisi dati
     ├── outreach-playbook.md            # procedura screening 5-gate, email semplice + screenshot, regole Gmail
     ├── candidati-outreach.md           # pool prospect verificato e filtrato (Tier A/B/C + esclusioni FESK)
     ├── interviste-tracker.md           # CRM: contatti, stato, indice interviste, saturazione
@@ -33,6 +34,7 @@ business/
 | `../validation-lab-workbook.md` | Tracker vivo: ipotesi, evidence log, script, esperimenti e decisioni | Ogni volta che una evidenza cambia ipotesi, early adopter, esperimenti o scorecard |
 | `2026-06-10-session-2-where-to-play.md` | Consolidamento dell'attivita Miro della Sessione 2 | Quando si raffinano matrici, cluster, early adopter o prossime azioni |
 | `2026-06-27-session-3-script-intervista.md` | Script intervista Sessione 3 (indagine): metodo, domande, intervista ricostruita, matrice definitiva | Quando si evolvono le domande, il metodo o la matrice |
+| `strategia-validazione-extra-fesk.md` | Strategia di validazione 100% extra-FESK (2 binari), Test Card, micro-questionario maestri (7 domande + opt-in), piano di analisi dati e mail *Give-to-Get* | Quando si raffinano domande del questionario, soglie decisionali o esiti della raccolta |
 | `outreach-playbook.md` | Procedura strutturata di screening (5 gate anti-FESK), template email semplice con screenshot e workflow Gmail | Quando cambiano criteri di filtro, testo email, allegati o cadenza di invio |
 | `candidati-outreach.md` | Pool prospect verificato: scuole Chang extra-FESK divise in Tier A/B/C, da confermare ed esclusioni FESK | Quando si esegue una nuova ondata di screening o si promuove un lead nel tracker |
 | `interviste-tracker.md` | Tracker vivo: outreach contatti, stato, indice interviste, saturazione | A ogni contatto, risposta, intervista o cambio stato |
@@ -53,4 +55,5 @@ Regola pratica: i post-it, brainstorming e matrici vivono nei documenti di attiv
 | 2026-06-27 | `2026-06-27-session-3-script-intervista.md` | Script intervista a blocchi, intervista ricostruita, matrice definitiva |
 | 2026-06-27 (living) | `interviste-tracker.md` + `interviste/` | Tracker contatti/outreach e schede interviste |
 | 2026-12-15 (living) | `outreach-playbook.md` + `candidati-outreach.md` | Procedura di screening 5-gate (extra-FESK), pool verificato (7 Tier A, 11 Tier B, 3 da confermare, esclusioni FESK), template email semplice con screenshot e workflow Gmail |
+| 2026-12-16 (living) | `strategia-validazione-extra-fesk.md` | Strategia di validazione 100% extra-FESK a 2 binari, Test Card con soglie, micro-questionario maestri (7 domande + opt-in), guida Tally.so e piano analisi dati |
 

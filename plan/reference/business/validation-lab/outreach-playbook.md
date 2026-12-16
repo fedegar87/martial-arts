@@ -3,7 +3,7 @@
 **Status:** In pausa (strategia e screening salvati; invio fermo fino al raffinamento della bozza email da parte di Federico)  
 **Ultimo aggiornamento:** 2026-12-16  
 **Account mittente previsto:** `federico.garzia@gmail.com`  
-**Collegamenti:** [candidati-outreach.md](candidati-outreach.md) (pool filtrato) · [interviste-tracker.md](interviste-tracker.md) (stato contatti e risposte) · [white-label-strategy.md](../../../white-label-strategy.md)
+**Collegamenti:** [strategia-validazione-extra-fesk.md](strategia-validazione-extra-fesk.md) (validazione + micro-questionario 7 domande) · [candidati-outreach.md](candidati-outreach.md) (pool filtrato) · [interviste-tracker.md](interviste-tracker.md) (stato contatti e risposte) · [white-label-strategy.md](../../../white-label-strategy.md)
 
 ---
 
