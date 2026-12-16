@@ -16,9 +16,10 @@
 
 - [Curriculum FESK](reference/domain/curriculum-mapping-fesk.md).
 - [Identita' visiva e design](reference/design/).
-- [Business e validazione](reference/business/), inclusa la
+- [Business e validazione](reference/business/), inclusi la
   [strategia di monetizzazione](reference/business/monetization-strategy.md)
-  da rivalutare dopo l'uso operativo reale.
+  (da rivalutare dopo l'uso operativo reale) e il
+  [playbook di screening e outreach scuole Chang](reference/business/validation-lab/outreach-playbook.md).
 
 ## Manutenzione
 

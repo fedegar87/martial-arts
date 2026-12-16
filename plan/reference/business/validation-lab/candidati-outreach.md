@@ -1,94 +1,107 @@
-# Candidati Outreach - Pool Prospect
+# Candidati Outreach — Pool Prospect Scuole Kung Fu Chang (Extra-FESK)
 
-**Status:** living (pool di scuole candidate per interviste; da qui si promuovono i lead in `interviste-tracker.md` quando li contatti)
-**Creato:** 2026-06-27
-**Metodo:** ricerca web regione per regione (4 filoni: rete Chang/FESK nazionale, Nord, Centro, Sud+Isole), filtrata sul profilo early adopter (workbook §3.3, §10.8).
-
----
-
-## Come usare questo documento
-
-- Qui vive il **pool di prospect** (top-of-funnel): scuole trovate ma non ancora contattate.
-- Quando invii un contatto, sposta il lead in `interviste-tracker.md` §1 (stato `contattato`).
-- Priorità = allineamento al profilo: **lignaggio Chang confermato** (gancio comune) + **già producono/condividono video-materiali online** (frizione osservabile) + contatti raggiungibili.
-- Non inventati contatti: dove manca un recapito diretto e' indicato "via sito/social" o "da recuperare".
-
-**Gia contattati (in tracker, non ricontattare qui):** Kung Fu Chang "Lao Kuan" (Arco), Kung Fu Chang Kun Lun (Verona).
+**Status:** living — pool verificato e filtrato secondo i 5 gate di [outreach-playbook.md](outreach-playbook.md)  
+**Ultimo screening completo:** 2026-12-15  
+**Scope attuale:** scuole **Kung Fu Chang indipendenti (fuori da FESK)** in Italia.  
+**Regola operativa:** quando contatti una scuola, spostala in [interviste-tracker.md](interviste-tracker.md) §1 (`stato: contattato`). Non ricontattare mai scuole in Sezione 5.
 
 ---
 
-## 1. Priorità ALTA
+## Sintesi Screening (2026-12-15)
 
-Lignaggio Chang confermato + segnali digitali forti (video/materiali gia online o curriculum a gradi esplicito) + contatti utilizzabili.
+| Categoria | Conteggio | Stato operativo |
+|---|---:|---|
+| **Tier A — Pronte (priorità massima)** | 7 | Chang extra-FESK verificate, segnali digitali/strutturali forti, email diretta pronta |
+| **Tier B — Pronte (seconda ondata)** | 11 (+1 federazione FEIK) | Chang extra-FESK verificate, email diretta pronta |
+| **Da confermare (ex-FESK / confine FESK)** | 3 | Parcheggiate finché Federico non conferma se includerle |
+| **Tier C — Senza email diretta idonea** | 4 (+ miniere) | Solo form sito, social, telefono o PEC (mai scrivere su PEC o email DPO/Safeguarding) |
+| **Escluse (FESK / già contattate / non-Chang)** | 11 | Bloccate in lista di esclusione permanente per questa ondata |
 
-| Scuola / ASD | Regione · Città | Lignaggio/stile | Segnali early-adopter | Contatto | Fonte |
-|---|---|---|---|---|---|
-| Tong Yuan Wushu (M° Stanislao Falanga) | Campania · Napoli | Tanglang + connessione diretta Chang Dsu Yao (1977-86) | **Ha gia "Area Riservata - Didattica online"** (materiali protetti agli allievi) + YouTube/FB/IG | via sito tongyuan.it (form) + social | https://www.tongyuan.it/falanga-stanislao/ |
-| Scuola Arti Marziali Milano (M° Santini) | Lombardia · Milano | Chang Dsu Yao (scuola storica, Chang insegno qui dal 1978) | Canale YouTube attivo + FB + IG; archivio storico | tel 02 6152305 · info@artimarzialimilano.com · artimarzialimilano.com | https://www.artimarzialimilano.com/chang-dsu-yao |
-| Kuoshu.net - Scuola KF Chang Prato (M° Manenti) | Toscana · Prato (+5 sedi) | Chang Dsu Yao, Fe.I.K. | YouTube + Instagram, 6 sedi, passaggi di grado | wushu@kuoshu.net · 349 1502123 · kuoshu.net | https://www.kuoshu.net/kung-fu-chang/ |
-| Martial Instinct Kungfu (Jam Studio, M° Azzalin) | Emilia-Romagna · Bologna | Chang Dsu Yao (allievo diretto) | YouTube + FB + IG; esami annuali di livello | 348 0211166 · segreteriajambologna@gmail.com · IG @martialinstinct.kungfu | https://www.jamstudiobologna.com/corsi/kungfu-tradizionale/ |
-| Kuan Ching Tao (M° Franco Galeazzo) | Lombardia · Busto Arsizio/Olgiate/Somma (VA) | Chang Dsu Yao, FESK | Canale YouTube proprio + FB, 3 sedi, cinture | 339 4125572 · franco.galeazzo@kuanchingtao.it | https://www.kuanchingtao.it/ |
-| Scuola Nei Ching (M° Sergio Volpiano) | Piemonte · Torino/Ciriè/Rivoli | Chang Dsu Yao (Shaolin + Tai Chi) | FB group + IG, più sedi (anche estero), stage internazionali, livelli | infoneiching@gmail.com · IG @scuola_nei_ching · kungfuchang.it | https://www.kungfuchang.it/ |
-| Shào Hé A.S.D. | Lombardia · Castelleone (CR) | Chang Dsu Yao, FESK | Tris social completo: FB + IG + YouTube | via sito shaohe.it (recapiti diretti non trovati) | https://www.shaohe.it/la-scuola/ |
-| A.S.D. Meihua Chuan (M° Mallardi) | Lombardia · Lecco | Chang Dsu Yao / Pei Pai Shaolin Meihua | FB + IG attivi, curriculum a gradi, 7 istruttori | FB/IG @kungfumeihua · kungfumeihua.com (email/tel non trovati) | https://kungfumeihua.com/ |
-| A.S.D. Taiyang Zhi Jia | Lombardia · Milano | Chang Dsu Yao | FB + IG + LinkedIn; gradi Chieh dichiarati | PEC info@pec.taiyangzhijia.it · taiyangzhijia.it · social | https://www.taiyangzhijia.it/chi-siamo/ |
-| A.S.D. Il Fiore di Pruno - Mei Hua (Pupo/Mallardi) | Lombardia · Bovisio Masciago (MB) | Chang Dsu Yao + Mei Hua (ex-FESK) | Sito con eventi/corsi + video su Facebook | info@ilfioredipruno.com · 346 6862117 · FB/ilfioredipruno | https://www.ilfioredipruno.com/contatti/ |
+---
 
-## 2. Priorità MEDIA
+## 1. Tier A — Priorità ALTA (Pronte per Batch 1–2)
 
-Lignaggio Chang confermato ma segnali digitali o contatti parziali; oppure scuola tradizionale forte non-Chang con presenza video.
+Lignaggio Chang confermato, fuori da FESK, segnali forti (area riservata, YouTube, più sedi, struttura esami/gradi) ed email ordinaria verificata.
 
-| Scuola / ASD | Regione · Città | Lignaggio/stile | Segnali early-adopter | Contatto | Fonte |
-|---|---|---|---|---|---|
-| A.S.D. Shen Kuan (M° Marco Faedda) | Veneto · Verona | Chang Dsu Yao (cinture bianca/nera/oro/rossa) | IG attivo, sistema cinture esplicito | 335 7833921 · mfaedda68@gmail.com · shenkuan.it | https://www.shenkuan.it/la-scuola-chang/ |
-| Acqua e Fuoco - Sifu Paolo Cangelosi | Lazio · Roma | KF tradizionale + Tai Chi + Combat Free Style | Canale YouTube attivo + FB + IG | info@cangelosi-roma.it · 06 99702768 · IG @kungfuromacangelosi | https://cangelosiroma.wixsite.com/cangelosi-roma |
-| A.S.D. KF Chang Yin-Yang (M° Fornasari) | Lombardia · Lodi | Chang Dsu Yao | Gradi "Chieh" espliciti + sessioni d'esame dichiarate | via sito kungfulodi.it | https://www.kungfulodi.it/la-scuola/ |
-| Scuola KF Chang Pavia | Lombardia · Pavia | Chang Dsu Yao (maestri allievi diretti) | Sito con WhatsApp + social, gradi Chieh/cinture | info@scuolakungfuchang.it · WhatsApp via sito | https://www.scuolakungfuchang.it/ |
-| Accademia ShierLi (M° Giuseppe Ghezzi) | Lombardia · Pavia | Chang Dsu Yao (6° grado; fond. FKTL) | Autore di manuali/enciclopedie (materiali gia prodotti) | via sito shierli.it | https://www.shierli.it/ |
-| A.S.D. Chih Jou (M° Massimo Panero) | Piemonte · Cuneo | Chang Dsu Yao | Sito proprio, corsi bambini+adulti | 328 0149102 · asdchihjou.kungfu@gmail.com | https://www.kungfuchangcuneo.it/ |
-| A.S.D. L'arte dei 5 elementi (Mastroianni) | Piemonte · Torino | Chang Dsu Yao | Sito + FB, corsi articolati | 011 3184330 · lartedei5elementi@libero.it | https://www.kungfuscuolachang.it/informazioni/elenco-palestre/ |
-| A.S.D. Passi di Pace (Andrea Vanara) | Piemonte · Torino | Chang Dsu Yao | Sito proprio | 339 3336696 · info@passidipace.com | https://www.kungfuscuolachang.it/informazioni/elenco-palestre/ |
-| Scuola Arti Orientali Pinerolo (Musso/Balda) | Piemonte · Pinerolo (TO) | Chang Dsu Yao | Sito con pagina didattica sul lignaggio | scuolaartiorientali@libero.it | https://www.scuolaartiorientali.info/ |
-| A.S.D. Shen Kung Fu (M° Esposito) | Lombardia · Cantù/Appiano (CO) | Chang Dsu Yao, FESK | Più sedi, doppio maestro | 349 5440396 / 338 9433474 · shenkungfu.it | http://www.shenkungfu.it/ |
-| A.S.D. Le Sette Stelle (Migli/Tria) | Toscana · Livorno | Scuola Chang | FB + IG attivi | 320 8518470 · kungfulesettestelle@gmail.com | https://www.kungfuscuolachang.it/informazioni/elenco-palestre/ |
-| M° Enrico Lazzerini | Emilia-Romagna · Reggio Emilia | Chang Dsu Yao (allievo diretto dal 1976) | Lignaggio documentato | via scheda shodan.it (recapito da recuperare) | https://www.shodan.it/asp/maestri.asp?IdM=3 |
+| # | Scuola / ASD | Regione · Città | Referente / Lignaggio | Segnali osservati | Email verificata | Sito / Fonte |
+|---|---|---|---|---|---|---|
+| A1 | **Tong Yuan Wushu** | Campania · Napoli | M° Stanislao Falanga · Chang Dsu Yao (1977–86) + Tanglang | Ha già *"Area Riservata - Didattica online"* per allievi + YouTube/FB/IG | `info@tongyuan.it` | https://www.tongyuan.it/falanga-stanislao/ |
+| A2 | **Scuola Arti Marziali Milano** | Lombardia · Milano | M° Alfredo Santini / M° Carlo Annoni · Chang Dsu Yao (dal 1978) | Scuola storica di riferimento; YouTube attivo + FB + IG | `info@artimarzialimilano.com` | https://www.artimarzialimilano.com/chang-dsu-yao |
+| A3 | **Kuoshu.net — Scuola KF Chang Prato** | Toscana · Prato (+5 sedi) | M° Manenti · Chang Dsu Yao (FEIK) | 6 sedi, passaggi di grado espliciti, YouTube + Instagram | `wushu@kuoshu.net` | https://www.kuoshu.net/kung-fu-chang/ |
+| A4 | **Martial Instinct Kungfu (Jam Studio)** | Emilia-Romagna · Bologna | M° Azzalin · allievo diretto Chang Dsu Yao | Esami annuali di livello, YouTube + FB + IG | `segreteriajambologna@gmail.com` | https://www.jamstudiobologna.com/corsi/kungfu-tradizionale/ |
+| A5 | **Scuola Nei Ching** | Piemonte · Torino / Ciriè / Rivoli | M° Sergio Volpiano · Chang Dsu Yao (Shaolin + Tai Chi) | Più sedi (anche estero), stage internazionali, livelli, gruppo FB + IG | `infoneiching@gmail.com` | https://www.kungfuchang.it/ |
+| A6 | **Accademia ShierLi A.S.D.** | Veneto · Verona (3 sedi) | Ref. Enrico Dal Forno / Federico Pighi · lignaggio M° Ghezzi / FKTL | 3 sedi a Verona, programma tradizionale Chang/FKTL | `info@shierli.it` | https://www.shierli.it/ |
+| A7 | **Wu Kuan Kung Fu** | Lombardia · Pavia & Milano | M° Andrea Baldi · Scuola Chang (FEIK) | Attiva su due sedi (Pavia e Milano) nella rete FEIK | `info.pavia@wukuankungfu.it` *(oppure `info.milano@wukuankungfu.it`)* | https://www.feikasd.it/ |
 
-## 3. BASSA / Da qualificare
+---
 
-Lignaggio non-Chang, segnali deboli o contatti da reperire. Utili per copertura geografica (gap Centro-Sud) o come benchmark.
+## 2. Tier B — Priorità MEDIA (Pronte per Batch 3–5)
 
-| Scuola / ASD | Regione · Città | Lignaggio/stile | Nota | Fonte |
+Lignaggio Chang confermato, fuori da FESK, email diretta verificata ma segnali digitali più essenziali o focus prevalente su una sola disciplina.
+
+| # | Scuola / ASD | Regione · Città | Referente / Lignaggio | Note utili | Email verificata | Sito / Fonte |
+|---|---|---|---|---|---|---|
+| B1 | **A.S.D. Shen Kuan** | Veneto · Verona | M° Marco Faedda · Chang Dsu Yao (dal 2002) | Shaolin + Tai Chi, sistema cinture esplicito, IG attivo | `mfaedda68@gmail.com` | https://www.shenkuan.it/la-scuola-chang/ |
+| B2 | **Scuola Kung Fu Chang Pavia** | Lombardia · Pavia | M° Fulvio Boccalari · allievi diretti Chang | Gradi Chieh/cinture, sito + WhatsApp | `info@scuolakungfuchang.it` | https://www.scuolakungfuchang.it/ |
+| B3 | **A.S.D. Chih Jou** | Piemonte · Cuneo | M° Massimo Panero · Chang Dsu Yao | Sito proprio, corsi adulti e bambini | `asdchihjou.kungfu@gmail.com` | https://www.kungfuchangcuneo.it/ |
+| B4 | **A.S.D. L'arte dei 5 elementi** | Piemonte · Torino | Mastroianni · Chang Dsu Yao | Elenco ufficiale Scuola Chang, sito + FB | `lartedei5elementi@libero.it` | https://www.kungfuscuolachang.it/elenco-palestre/ |
+| B5 | **A.S.D. Passi di Pace** | Piemonte · Torino | Andrea Vanara · Chang Dsu Yao | Sito proprio, elenco Scuola Chang | `info@passidipace.com` | https://www.kungfuscuolachang.it/elenco-palestre/ |
+| B6 | **Scuola Arti Orientali Pinerolo** | Piemonte · Pinerolo (TO) | Musso / Balda · Chang Dsu Yao | Sito con pagina didattica sul lignaggio | `scuolaartiorientali@libero.it` | https://www.scuolaartiorientali.info/ |
+| B7 | **A.S.D. Le Sette Stelle** | Toscana · Livorno | Migli / Tria · Scuola Chang | FB + IG attivi, elenco Scuola Chang | `kungfulesettestelle@gmail.com` | https://www.kungfuscuolachang.it/elenco-palestre/ |
+| B8 | **G.S. Alberino 1949 (Corso Kung Fu)** | Toscana · Siena | Istr. Alessandro Sani · Scuola Chang (FEIK) | Sede FEIK in Toscana | `chang_66@yahoo.it` | https://www.feikasd.it/ |
+| B9 | **A.S.D. KF Chang Rivoli** | Piemonte · Rivoli (TO) | Andrione · Chang Dsu Yao | Presenza FB, elenco Scuola Chang | `kungfuchangrivoli@tiscali.it` | https://www.kungfuscuolachang.it/elenco-palestre/ |
+| B10 | **KF Studio Camporosso** | Liguria · Camporosso (IM) | Giulio Marchetti · Chang Dsu Yao | Unica sede Chang mappata in Liguria | `giulio.marchetti@live.com` | https://www.kungfuscuolachang.it/elenco-palestre/ |
+| B11 | **Centro Ricerche Tai Chi (CRT)** | Lombardia · Milano | Fond. M° Franco Mescola · allievo diretto Chang Dsu Yao | Focus T'ai Chi Ch'uan stile Chang (l'app supporta anche solo Tai Chi) | `comunicazionecrt@gmail.com` | https://www.taichi.it/ |
+
+**Contatto federale separato (da valutare solo dopo 3–5 feedback da singole scuole):**
+- **FEIK — Federazione Europea Italiana Kung Fu (Scuola Chang):** `feik@scuolachang.it` (sito attivo `https://www.feikasd.it/`, sedi in Emilia-Romagna, Toscana, Lombardia, Lazio, Sardegna, San Marino).
+
+---
+
+## 3. Da Confermare con Federico Prima dell'Invio (Ex-FESK / Confine FESK)
+
+Scuole tecnicamente fuori da FESK ma con legami storici o territoriali vicini all'ambiente FESK: **non inserire in nessun batch senza ok esplicito**.
+
+| Scuola / ASD | Regione · Città | Motivo del fermo cautelativo | Email trovata | Fonte |
 |---|---|---|---|---|
-| KMantis - Scuola trad. arti marziali cinesi | Lazio · Roma (Torre Angela) | Tanglang, Shaobei, Tai Chi (non-Chang) | Tradizionale strutturata; qualificare | https://www.kmantis.it/ |
-| Ziran Kung Fu | Lazio · Roma | Stili sud Cina, Shaolin sud, Choy Li Fut (non-Chang) | Tradizionale; qualificare | https://www.zirankungfu.it/ |
-| A.S.D. KF Chang Rivoli (Andrione) | Piemonte · Rivoli (TO) | Chang Dsu Yao | FB, nessun sito proprio | 334 9976155 · kungfuchangrivoli@tiscali.it |
-| KF studio Camporosso (Marchetti) | Liguria · Camporosso (IM) | Chang Dsu Yao | Unica sede Chang in Liguria; struttura minima | 342 7350384 · giulio.marchetti@live.com |
-| KF Chang Nogara (FESK) | Veneto · Nogara (VR) | Chang Dsu Yao, FESK | Contatto solo via federazione | info@feskfongttai.it |
-| Scuola KF Shaolin ch'Uan Udine | Friuli-V.G. · Udine | KF cinese trad. (lignaggio Chang NON confermato) | Copre gap FVG; da qualificare | http://www.shaolinquan.it/ |
-| Chang "in aggiornamento" Lecce | Puglia · Lecce | Scuola Chang | Voce senza contatti nell'elenco ufficiale; recuperare via rete Chang | https://www.kungfuscuolachang.it/informazioni/elenco-palestre/ |
+| **A.S.D. Il Fiore di Pruno — Mei Hua** | Lombardia · Bovisio Masciago (MB) | Fondata da maestri storicamente usciti dalla FESK (Pupo / Mallardi) | `info@ilfioredipruno.com` | https://www.ilfioredipruno.com/contatti/ |
+| **A.S.D. Meihua Chuan** | Lombardia · Lecco | Stesso ramo Mei Hua / M° Mallardi (ex-FESK); 7 istruttori, gradi | `corsi@kungfumeihua.com` | https://kungfumeihua.com/ |
+| **Arti Marziali Parabiago A.S.D.** | Lombardia · Parabiago (MI) | Sito dichiara CSEN (nessuna menzione FESK), ma area Legnano/Busto con eventi vicini a FESK — verificare | `artimarzialiparabiago@gmail.com` | https://www.artimarzialiparabiago.it/ |
 
 ---
 
-## 4. Copertura geografica e gap
+## 4. Tier C — Chang Indipendenti Senza Email Ordinaria Idonea
 
-- **Fortissima concentrazione Nord-Ovest**: Lombardia (Milano/Varese/Como/Cremona/Lodi/Pavia/Lecco) e Piemonte (Torino/Cuneo/Rivoli/Pinerolo) - l'asse storico del lignaggio Chang.
-- **Presidi isolati preziosi**: Toscana (Prato, Livorno), Emilia-Romagna (Bologna, Reggio E.), Veneto (Verona), Liguria (Camporosso).
-- **Gap reali**: Trentino-Alto Adige (solo le 2 gia contattate), Valle d'Aosta, gran parte del Centro-Sud e Isole non hanno scuole del lignaggio Chang.
-- **Unico ponte al Sud**: Napoli (Tong Yuan, connessione storica Chang). Il resto del Centro-Sud e' coperto solo da scuole tradizionali non-Chang (Roma).
+Da gestire solo manualmente (form sito, social o telefono) oppure dopo arricchimento del recapito diretto dell'istruttore.
 
-## 5. Miniere da approfondire
+| Scuola / ASD | Regione · Città | Nota canale | Fonte |
+|---|---|---|---|
+| **A.S.D. KF Chang Yin-Yang** | Lombardia · Lodi | Solo form/tel (`333 5970725` / `339 4099283`). **Nota G4:** l'email `gabricleo@gmail.com` sul sito è dedicata alla *Safeguarding Policy* → **NON usare** per outreach. | https://www.kungfulodi.it/ |
+| **A.S.D. Taiyang Zhi Jia** | Lombardia · Milano | Affiliata ramo Mei Hua (ex-FESK); solo PEC (`info@pec.taiyangzhijia.it`, **vietata per outreach**) + social. | https://www.taiyangzhijia.it/ |
+| **M° Enrico Lazzerini** | Emilia-Romagna · Reggio Emilia | Allievo diretto dal 1976; recapito email diretto da recuperare. | https://www.shodan.it/asp/maestri.asp?IdM=3 |
+| **Sedi FEIK Emilia-Romagna / Lazio / Sardegna** | Bologna, Rimini, Roma, Cagliari, San Marino | Elencate su `feikasd.it` (es. *Tao di Cristallo*, *Acquadêla* — email solo polisportiva generica `info@acquadela.it`, da usare solo se si recupera il referente Kung Fu). | https://www.feikasd.it/insegnanti/ |
 
-- **Elenco ufficiale Scuola Kung Fu Chang** (per regione): https://www.kungfuscuolachang.it/informazioni/elenco-palestre/ - voci ancora "in aggiornamento" da ricontrollare: Milano, Bergamo, Brescia, Vittuone, Lecce.
-- **Elenco FESK "Fong Ttai"** (per provincia, senza recapiti diretti): https://www.feskfongttai.it/scuole-della-fesk/palestre-kung-fu-chang - contatti da chiedere a info@feskfongttai.it.
-- **FKTL Libertas** (M° Ghezzi): baricentro Pavia/Voghera/Stradella + Carpaneto Piacentino.
-- Nota: FeIK (feik.it) risulta con dominio dismesso; elenco non recuperabile.
+**Miniere da ricontrollare in ondate future:**
+- `https://www.kungfuscuolachang.it/elenco-palestre/` (voci "in aggiornamento": Milano, Bergamo, Brescia, Vittuone, Lecce).
+- `https://www.fktl.it/` (rete Libertas M° Ghezzi: Pavia/Voghera/Stradella/Piacenza).
 
-## 6. Raccomandazione di partenza
+---
 
-Contattare per primi la **fascia ALTA** (10 scuole). Ordine suggerito:
+## 5. Lista di Esclusione Permanente (Questa Ondata)
 
-1. **Tong Yuan Napoli** - ha gia un'area didattica online riservata: intervista potenzialmente ricchissima sul tema **protezione contenuti (A-NEW1)** e sull'uso reale di una piattaforma didattica.
-2. **Scuola Arti Marziali Milano** - lignaggio Chang diretto + YouTube; scuola-madre storica.
-3. **Kuoshu.net Prato**, **Martial Instinct Bologna**, **Kuan Ching Tao** - gia pubblicano video propri (frizione osservabile confermata).
+### A. Affiliate FESK (Hard Block — Gate G1)
+- **Kuan Ching Tao** (M° Franco Galeazzo — Busto Arsizio/Olgiate/Somma, VA)
+- **Shào Hé A.S.D.** (Castelleone, CR)
+- **A.S.D. Shen Kung Fu** (M° Esposito — Cantù/Appiano, CO)
+- **KF Chang Nogara** (Nogara, VR)
+- **Segreteria FESK** (`info@feskfongttai.it` / `feskfongttai.it`)
 
-Gancio comune per tutte le scuole Chang: "pratico la scuola Chang, stesso lignaggio del Maestro Chang Dsu Yao" (come nella mail a Lao Kuan).
+### B. Già Contattate (Gate G2 — tracciate in `interviste-tracker.md`)
+- **Kung Fu Chang "Lao Kuan"** (Arco, TN)
+- **Kung Fu Chang Kun Lun** (Verona)
+
+### C. Non-Chang (Gate G3 — rimandate a Fase 3 multi-stile)
+- **Acqua e Fuoco — Sifu Paolo Cangelosi** (Roma)
+- **KMantis** (Roma)
+- **Ziran Kung Fu** (Roma)
+- **Scuola KF Shaolin Ch'uan Udine** (Udine — lignaggio Chang non confermato)

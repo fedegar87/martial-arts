@@ -17,7 +17,8 @@ business/
     ├── README.md                       # questo indice
     ├── 2026-06-10-session-2-where-to-play.md     # Sessione 2: segmentazione + matrice
     ├── 2026-06-27-session-3-script-intervista.md # Sessione 3: metodo, script, matrice definitiva
-    ├── candidati-outreach.md           # pool prospect scuole (ricerca web, per priorità)
+    ├── outreach-playbook.md            # procedura screening 5-gate, email semplice + screenshot, regole Gmail
+    ├── candidati-outreach.md           # pool prospect verificato e filtrato (Tier A/B/C + esclusioni FESK)
     ├── interviste-tracker.md           # CRM: contatti, stato, indice interviste, saturazione
     └── interviste/                     # una scheda per intervista
         └── TEMPLATE-intervista.md      # da copiare per ogni intervista
@@ -32,7 +33,8 @@ business/
 | `../validation-lab-workbook.md` | Tracker vivo: ipotesi, evidence log, script, esperimenti e decisioni | Ogni volta che una evidenza cambia ipotesi, early adopter, esperimenti o scorecard |
 | `2026-06-10-session-2-where-to-play.md` | Consolidamento dell'attivita Miro della Sessione 2 | Quando si raffinano matrici, cluster, early adopter o prossime azioni |
 | `2026-06-27-session-3-script-intervista.md` | Script intervista Sessione 3 (indagine): metodo, domande, intervista ricostruita, matrice definitiva | Quando si evolvono le domande, il metodo o la matrice |
-| `candidati-outreach.md` | Pool prospect: scuole candidate da ricerca web, ordinate per priorità | Quando si trovano/qualificano nuove scuole o si promuove un lead nel tracker |
+| `outreach-playbook.md` | Procedura strutturata di screening (5 gate anti-FESK), template email semplice con screenshot e workflow Gmail | Quando cambiano criteri di filtro, testo email, allegati o cadenza di invio |
+| `candidati-outreach.md` | Pool prospect verificato: scuole Chang extra-FESK divise in Tier A/B/C, da confermare ed esclusioni FESK | Quando si esegue una nuova ondata di screening o si promuove un lead nel tracker |
 | `interviste-tracker.md` | Tracker vivo: outreach contatti, stato, indice interviste, saturazione | A ogni contatto, risposta, intervista o cambio stato |
 | `interviste/` | Schede dettaglio, una per intervista (copia da `interviste/TEMPLATE-intervista.md`) | A ogni intervista svolta |
 | `../business-model-canvas-draft.md` | Bozza canvas operativa | Solo quando un risultato del lab cambia segmenti, proposta valore, canali o ricavi |
@@ -50,5 +52,5 @@ Regola pratica: i post-it, brainstorming e matrici vivono nei documenti di attiv
 | 2026-06-10 / 2026-06-11 | `2026-06-10-session-2-where-to-play.md` | Segmentazione, scelta matrice definitiva, early adopter profile e piano Sessione 3 |
 | 2026-06-27 | `2026-06-27-session-3-script-intervista.md` | Script intervista a blocchi, intervista ricostruita, matrice definitiva |
 | 2026-06-27 (living) | `interviste-tracker.md` + `interviste/` | Tracker contatti/outreach e schede interviste |
-| 2026-06-27 | `candidati-outreach.md` | Pool di ~30 scuole candidate (rete Chang/FESK + tradizionali), per priorità |
+| 2026-12-15 (living) | `outreach-playbook.md` + `candidati-outreach.md` | Procedura di screening 5-gate (extra-FESK), pool verificato (7 Tier A, 11 Tier B, 3 da confermare, esclusioni FESK), template email semplice con screenshot e workflow Gmail |
 
