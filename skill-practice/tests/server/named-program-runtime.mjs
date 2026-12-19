@@ -67,6 +67,7 @@ try {
       lte(column, value) { request.filters.push([column, "lte", value]); return chain; },
       or(value) { request.or = value; return chain; },
       order() { return chain; },
+      range(from, to) { request.range = [from, to]; return chain; },
       insert(payload) { request.kind = "insert"; request.payload = payload; return chain; },
       update(payload) { request.kind = "update"; request.payload = payload; return chain; },
       upsert(payload) { request.kind = "upsert"; request.payload = payload; return chain; },
@@ -94,7 +95,8 @@ try {
       const matches = row => request.filters.every(([column, op, value]) => op === "eq" ? row[column] === value : op === "gte" ? row[column] >= value : row[column] <= value)
         && (!request.or || request.or.split(",").some(clause => { const [column, , value] = clause.split("."); return row[column] === value; }));
       const filtered = rows.filter(matches);
-      return { data: request.options?.head ? null : single ? filtered[0] ?? null : filtered, count: filtered.length, error: null };
+      const page = request.range ? filtered.slice(request.range[0], request.range[1]+1) : filtered;
+      return { data: request.options?.head ? null : single ? page[0] ?? null : page, count: filtered.length, error: null };
     }
     return chain;
   }

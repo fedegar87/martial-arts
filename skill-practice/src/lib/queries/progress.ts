@@ -3,9 +3,11 @@ import {
   buildPracticeCalendar,
   countRespectedSessionsUpTo,
   countSessionsUpTo,
+  type PracticeActivityLog,
   type PracticeDay,
 } from "@/lib/progress-logic";
-import { buildSessionPeriodProgress } from "@/lib/session-progress";
+import { buildSessionPeriodProgress, type SessionLog } from "@/lib/session-progress";
+import { readPracticePages } from "@/lib/queries/practice-history";
 import {
   getScheduledPlanItems,
   listSessionsInRange,
@@ -14,7 +16,6 @@ import { createClient } from "@/lib/supabase/server";
 import { getUserPlanItems } from "@/lib/queries/plan";
 import type {
   Discipline,
-  PracticeLog,
   SkillCategory,
   TrainingSchedule,
   UserProfile,
@@ -84,20 +85,19 @@ export async function getPracticeCalendarDays(
   userId: string,
 ): Promise<PracticeDay[]> {
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("practice_logs")
-    .select("*")
-    .eq("user_id", userId)
-    .gte("date", dateKeyDaysAgo(89))
-    .order("date", { ascending: true });
-
-  if (error) {
-    throw new Error(
-      `Errore nel caricamento di practice_logs recenti: ${error.message}`,
-    );
-  }
-
-  return buildPracticeCalendar((data as PracticeLog[] | null) ?? []);
+  const recent = new Map<string, PracticeActivityLog>();
+  const now = new Date();
+  await readPracticePages<PracticeActivityLog>(
+    (offset, end) => supabase.from("practice_logs")
+      .select("date,skill_id,completed,reps_done", { count: offset === 0 ? "exact" : undefined })
+      .eq("user_id", userId)
+      .gte("date", dateKeyDaysAgo(89, now))
+      .lte("date", localDateKey(now))
+      .or("completed.eq.true,reps_done.gt.0")
+      .order("date").order("skill_id").range(offset, end),
+    row => recent.set(row.date, row),
+  );
+  return buildPracticeCalendar([...recent.values()], now);
 }
 
 export async function getActiveCycleProgress(
@@ -105,12 +105,13 @@ export async function getActiveCycleProgress(
   profile: UserProfile,
 ): Promise<ActiveCycleProgress | null> {
   const supabase = await createClient();
-  const { data: scheduleRow } = await supabase
+  const { data: scheduleRow, error: scheduleError } = await supabase
     .from("training_schedule")
     .select("*")
     .eq("user_id", userId)
     .maybeSingle();
 
+  if (scheduleError) throw new Error("Impossibile leggere il ciclo", { cause: scheduleError });
   const schedule = scheduleRow as TrainingSchedule | null;
   const todayKey = localDateKey();
   if (
@@ -121,15 +122,17 @@ export async function getActiveCycleProgress(
     return null;
   }
 
-  const [logsResult, planItems] = await Promise.all([
-    supabase
-      .from("practice_logs")
-      .select("*")
-      .eq("user_id", userId)
-      .gte("date", schedule.start_date)
-      .lte("date", schedule.end_date)
-      .order("date", { ascending: true })
-      .order("created_at", { ascending: true }),
+  const logs: SessionLog[] = [];
+  const [, planItems] = await Promise.all([
+    readPracticePages<SessionLog>(
+      (offset, end) => supabase.from("practice_logs")
+        .select("date,skill_id,completed,reps_done,reps_target", { count: offset === 0 ? "exact" : undefined })
+        .eq("user_id", userId)
+        .gte("date", schedule.start_date)
+        .lte("date", todayKey)
+        .order("date").order("skill_id").range(offset, end),
+      row => logs.push(row),
+    ),
     getUserPlanItems(
       userId,
       undefined,
@@ -138,12 +141,6 @@ export async function getActiveCycleProgress(
     ),
   ]);
 
-  if (logsResult.error) {
-    throw new Error(
-      `Errore nel caricamento di practice_logs ciclo: ${logsResult.error.message}`,
-    );
-  }
-  const logs = (logsResult.data as PracticeLog[] | null) ?? [];
   const scheduledItems = getScheduledPlanItems(
     planItems,
     schedule,

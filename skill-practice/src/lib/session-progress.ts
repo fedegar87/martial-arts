@@ -37,9 +37,11 @@ type CalendarRow = { date: string; session: ScheduledSession };
 type TrainingSession = Extract<ScheduledSession, { kind: "training" }>;
 type TrainingCalendarRow = { date: string; session: TrainingSession };
 
+export type SessionLog = Pick<PracticeLog, "date" | "skill_id" | "completed" | "reps_done" | "reps_target">;
+
 type BuildSessionPeriodProgressInput = {
   rows: CalendarRow[];
-  logs: PracticeLog[];
+  logs: SessionLog[];
   from: string;
   to: string;
   repsPerForm: number;
@@ -156,7 +158,7 @@ function countCompleted(
   };
 }
 
-function groupLogsByDateAndSkill(logs: PracticeLog[]): Map<string, NormalizedLog> {
+function groupLogsByDateAndSkill(logs: SessionLog[]): Map<string, NormalizedLog> {
   const out = new Map<string, NormalizedLog>();
   for (const log of logs) {
     const key = logKey(log.date, log.skill_id);
