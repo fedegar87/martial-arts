@@ -225,7 +225,7 @@ Pagine:
 | `/plan/custom` | protetta | Selezione personale |
 | `/sessions/setup` | protetta | Giorni, durata, ciclo e reps |
 | `/calendar` | protetta | Sessioni, pratica libera, eventi federali e promemoria scelti |
-| `/progress` | protetta | Progresso, streak, calendario, top skill |
+| `/progress` | protetta | Storico per periodo e disciplina, aree, forme, ciclo e continuità |
 | `/news` | protetta | Bacheca: comunicazioni scuola e anteprima prossimi eventi |
 | `/profile` | protetta | Profilo, gradi, account, sicurezza, privacy, reminder |
 | `/onboarding` | protetta | Setup iniziale profilo/piano |
@@ -444,14 +444,31 @@ Calendario:
 
 Progresso:
 
-- `/progress` mostra ciclo attivo, giorni praticati, streak, calendario 90
-  giorni e top skill praticate.
+- `/progress` apre lo storico annuale oppure mensile per chi ha iniziato
+  nel mese corrente. `period=YYYY-MM`, `YYYY` o `all`, `discipline=shaolin`
+  o `taichi` e `skill=<id>` mantengono la selezione nell’URL. Un ID apre
+  il dettaglio solo se compare nel periodo e nella disciplina accessibili.
+- `queries/practice-history.ts` legge con la sessione utente, la prima data
+  utile e pagine ordinate per data ed esercizio. Filtra lato PostgREST per
+  utente, intervallo e pratica effettiva. `practice-history.ts` aggrega sul
+  server. Al browser arrivano i conteggi, i nomi accessibili, gli ID per
+  giorno nella vista mensile e le quantità solo della tecnica aperta.
+  La vista combinata conserva le date dei contenuti non più visibili con
+  avviso di dettaglio parziale. Nessuna nuova migrazione o dipendenza.
+- Forme diverse segue `isFormCategory`. Le cinque aree misurano giorni
+  distinti sul totale attivo, con barre e radar alternabili da tre aree.
+  Gli extra in `preparatori` compaiono separatamente. Le ripetizioni
+  registrate possono derivare da un target o mancare su una spunta libera.
+  La lista completa sostituisce la vecchia classifica di cinque esercizi.
 - P4 (2026-11-07) sostituisce i due contatori del ciclo con un solo riepilogo
   fino a oggi e una barra accessibile; nessuna sessione prevista mostra un
   messaggio anziche' 0/0. Il calendario vuoto mostra un messaggio e un link ad
   Allenamento al posto della griglia. Nessuna sezione "Da rinfrescare", nuova
   metrica o intensita' calendario; query e criteri di completamento invariati.
-- Aggregati globali/streak sono RPC SQL, non download storico completo.
+- Il ciclo attivo e Continuità recente sono indipendenti dai filtri. Giorni
+  globali e serie attuale restano RPC SQL. Il calendario degli ultimi 90
+  giorni e il ciclo usano letture paginate. Verifica con `npm run test:progress`
+  dopo la build, con dati sintetici e rete simulata.
 
 ## 9. Modello dati
 
@@ -624,7 +641,7 @@ Query files:
 | `news.ts` | Bacheca/unread |
 | `plan.ts` | Piano utente |
 | `practice-log.ts` | Log oggi/settimana/note |
-| `progress.ts` | Aggregati progresso, streak, top skill |
+| `progress.ts`, `practice-history.ts` | Ciclo, serie attuale, continuità e storico filtrabile |
 | `push-notifications.ts` | Preferenze/subscription reminder |
 | `skills.ts` | Catalogo e skill detail |
 | `training-schedule.ts` | Schedule |

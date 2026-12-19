@@ -661,7 +661,7 @@ autenticato su telefono fisico. Nessuna nuova dipendenza o migrazione.
 
 ### Progressi e storico della pratica (2026-12-19)
 
-Estendere `/progress` senza nuove rotte o tabelle. Mese, Anno e Dall’inizio
+Implementato in `/progress` senza nuove rotte o tabelle. Mese, Anno e Dall’inizio
 con filtro per disciplina, giorni e forme distinte, barre temporali, elenco
 espandibile con date e ripetizioni registrate, cinque aree a barre o radar.
 Le aree misurano giorni distinti e possono sovrapporsi. Ciclo e continuità

@@ -90,6 +90,15 @@ salva in `test-results/ui-audit.json`, senza versionare snapshot di collaudo.
 La Supabase CLI non e assunta disponibile nel PATH: le migrazioni numerate in
 `supabase/migrations/` si conservano e si applicano con il workflow del progetto.
 
+## Verifica di Progressi
+
+Dopo `npm run build`, `npm run test:progress` esegue il client Supabase con
+trasporto simulato e i componenti in Chromium con gli stili della build.
+Usa esbuild e Playwright di `../tools/video`. Controlla paginazione, filtri,
+conteggi, barre, radar, dettagli e collegamenti in italiano e francese.
+Le immagini restano in `test-results/progress/`. I test unitari dello
+storico sono inclusi in `npm test` e non richiedono il browser.
+
 ## Deploy su Vercel Hobby
 
 Il push su `main` avvia il deploy Vercel. Verificare CI, stato Production e
