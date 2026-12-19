@@ -13,11 +13,11 @@ type Props = {
 export function PracticeCalendar({ days }: Props) {
   const tr = useTranslations("ui");
   const weeks = buildWeeks(days);
-  const monthLabels = buildMonthLabels(weeks);
+  const monthLabels = buildMonthLabels(weeks, tr("locale"));
   const practicedCount = days.filter((day) => day.practiced).length;
 
   return (
-    <section className="space-y-4 rounded-lg border border-border bg-card p-4 shadow-[var(--shadow-sm)]">
+    <section className="space-y-4">
       <SectionHeader
         icon={CalendarDays}
         title={tr("practiceCalendar")}
@@ -123,24 +123,17 @@ function WEEKDAY_LABELS(tr: UiTranslator) {
     tr("sundayShort"),
   ];
 }
-const MONTH_LABELS = [
-  "gen",
-  "feb",
-  "mar",
-  "apr",
-  "mag",
-  "giu",
-  "lug",
-  "ago",
-  "set",
-  "ott",
-  "nov",
-  "dic",
-];
 
 type CalendarCell = PracticeDay | null;
 
-function buildMonthLabels(weeks: CalendarCell[][]): (string | null)[] {
+function buildMonthLabels(
+  weeks: CalendarCell[][],
+  locale: string,
+): (string | null)[] {
+  const formatter = new Intl.DateTimeFormat(locale, {
+    month: "short",
+    timeZone: "UTC",
+  });
   let lastMonth: number | null = null;
   return weeks.map((week) => {
     const firstDay = week.find((cell): cell is PracticeDay => cell !== null);
@@ -148,7 +141,7 @@ function buildMonthLabels(weeks: CalendarCell[][]): (string | null)[] {
     const month = new Date(`${firstDay.date}T00:00:00Z`).getUTCMonth();
     if (month === lastMonth) return null;
     lastMonth = month;
-    return MONTH_LABELS[month];
+    return formatter.format(new Date(`${firstDay.date}T00:00:00Z`)).slice(0, 3);
   });
 }
 
@@ -183,6 +176,7 @@ function cellStyle(practiced: boolean): string {
 
 function formatDate(tr: UiTranslator, date: string): string {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString(tr("locale"), {
+    timeZone: "UTC",
     day: "numeric",
     month: "short",
   });

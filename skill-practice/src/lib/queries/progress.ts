@@ -6,7 +6,10 @@ import {
   type PracticeActivityLog,
   type PracticeDay,
 } from "@/lib/progress-logic";
-import { buildSessionPeriodProgress, type SessionLog } from "@/lib/session-progress";
+import {
+  buildSessionPeriodProgress,
+  type SessionLog,
+} from "@/lib/session-progress";
 import { readPracticePages } from "@/lib/queries/practice-history";
 import {
   getScheduledPlanItems,
@@ -14,17 +17,8 @@ import {
 } from "@/lib/session-scheduler";
 import { createClient } from "@/lib/supabase/server";
 import { getUserPlanItems } from "@/lib/queries/plan";
-import type {
-  Discipline,
-  SkillCategory,
-  TrainingSchedule,
-  UserProfile,
-} from "@/lib/types";
+import type { TrainingSchedule, UserProfile } from "@/lib/types";
 import { getLocale } from "next-intl/server";
-import {
-  localizeSkill,
-  type ContentTranslations,
-} from "@/lib/content-localization";
 import "server-only";
 
 export type { PracticeDay } from "@/lib/progress-logic";
@@ -40,16 +34,6 @@ export type ActiveCycleProgress = {
   dueUntilToday: number;
   respectedTotal: number;
   sessionTotal: number;
-};
-
-export type TopPracticedSkill = {
-  skillId: string;
-  skillName: string;
-  skillNameItalian: string | null;
-  discipline: Discipline;
-  category: SkillCategory;
-  practiceDays: number;
-  lastPracticedDate: string;
 };
 
 export async function getGeneralProgress(
@@ -88,14 +72,20 @@ export async function getPracticeCalendarDays(
   const recent = new Map<string, PracticeActivityLog>();
   const now = new Date();
   await readPracticePages<PracticeActivityLog>(
-    (offset, end) => supabase.from("practice_logs")
-      .select("date,skill_id,completed,reps_done", { count: offset === 0 ? "exact" : undefined })
-      .eq("user_id", userId)
-      .gte("date", dateKeyDaysAgo(89, now))
-      .lte("date", localDateKey(now))
-      .or("completed.eq.true,reps_done.gt.0")
-      .order("date").order("skill_id").range(offset, end),
-    row => recent.set(row.date, row),
+    (offset, end) =>
+      supabase
+        .from("practice_logs")
+        .select("date,skill_id,completed,reps_done", {
+          count: offset === 0 ? "exact" : undefined,
+        })
+        .eq("user_id", userId)
+        .gte("date", dateKeyDaysAgo(89, now))
+        .lte("date", localDateKey(now))
+        .or("completed.eq.true,reps_done.gt.0")
+        .order("date")
+        .order("skill_id")
+        .range(offset, end),
+    (row) => recent.set(row.date, row),
   );
   return buildPracticeCalendar([...recent.values()], now);
 }
@@ -111,7 +101,8 @@ export async function getActiveCycleProgress(
     .eq("user_id", userId)
     .maybeSingle();
 
-  if (scheduleError) throw new Error("Impossibile leggere il ciclo", { cause: scheduleError });
+  if (scheduleError)
+    throw new Error("Impossibile leggere il ciclo", { cause: scheduleError });
   const schedule = scheduleRow as TrainingSchedule | null;
   const todayKey = localDateKey();
   if (
@@ -125,13 +116,19 @@ export async function getActiveCycleProgress(
   const logs: SessionLog[] = [];
   const [, planItems] = await Promise.all([
     readPracticePages<SessionLog>(
-      (offset, end) => supabase.from("practice_logs")
-        .select("date,skill_id,completed,reps_done,reps_target", { count: offset === 0 ? "exact" : undefined })
-        .eq("user_id", userId)
-        .gte("date", schedule.start_date)
-        .lte("date", todayKey)
-        .order("date").order("skill_id").range(offset, end),
-      row => logs.push(row),
+      (offset, end) =>
+        supabase
+          .from("practice_logs")
+          .select("date,skill_id,completed,reps_done,reps_target", {
+            count: offset === 0 ? "exact" : undefined,
+          })
+          .eq("user_id", userId)
+          .gte("date", schedule.start_date)
+          .lte("date", todayKey)
+          .order("date")
+          .order("skill_id")
+          .range(offset, end),
+      (row) => logs.push(row),
     ),
     getUserPlanItems(
       userId,
@@ -169,68 +166,9 @@ export async function getActiveCycleProgress(
   };
 }
 
-type TopPracticedSkillRow = {
-  skill_id: string;
-  skill_name: string;
-  skill_name_italian: string | null;
-  discipline: Discipline;
-  category: SkillCategory;
-  practice_days: number;
-  last_practiced_date: string;
-};
-
-export async function getTopPracticedSkills(
-  userId: string,
-  limit = 5,
-): Promise<TopPracticedSkill[]> {
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc("top_practiced_skills", {
-    p_user_id: userId,
-    p_limit: limit,
-  });
-
-  if (error) {
-    throw new Error(`Errore in top_practiced_skills: ${error.message}`);
-  }
-
-  const locale = await getLocale();
-  const rows = (data ?? []) as TopPracticedSkillRow[];
-  const { data: subtitles, error: subtitleError } =
-    locale !== "it" && rows.length
-      ? await supabase
-          .from("skills")
-          .select("id, name_italian, translations")
-          .in(
-            "id",
-            rows.map((row) => row.skill_id),
-          )
-      : { data: null, error: null };
-  if (subtitleError)
-    throw new Error("Impossibile caricare le traduzioni degli esercizi", {
-      cause: subtitleError,
-    });
-  const translated = new Map(
-    (subtitles ?? []).map(
-      (row: {
-        id: string;
-        name_italian: string | null;
-        translations?: ContentTranslations;
-      }) => [row.id, localizeSkill(row, locale).subtitle],
-    ),
-  );
-  return rows.map((row) => ({
-    skillId: row.skill_id,
-    skillName: row.skill_name,
-    skillNameItalian: translated.get(row.skill_id) ?? row.skill_name_italian,
-    discipline: row.discipline,
-    category: row.category,
-    practiceDays: row.practice_days,
-    lastPracticedDate: row.last_practiced_date,
-  }));
-}
-
 function fmtDate(date: string, locale: string): string {
   return new Date(`${date}T00:00:00Z`).toLocaleDateString(locale, {
+    timeZone: "UTC",
     day: "numeric",
     month: "short",
   });
