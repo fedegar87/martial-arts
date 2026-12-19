@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progressi · Proposta per Skill Practice</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0a0908; --panel: #141312; --raised: #23201d; --label: #eee7dc;
+  --muted: #bcaf9c; --gold: #d7b45f; --rule: #37312a; --track: #322e29;
+  --serif: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+  font: 16px/1.45 "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--label); font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 40% -12%, #30271988, transparent 53%) }
+main { width: min(100% - 32px, 940px); margin: auto; padding: 44px 0 36px }
+h1,h2,h3,p { margin: 0 }
+h1,h2,h3,.period { font-family: var(--serif); font-weight: 500; line-height: 1.16 }
+h1 { font-size: clamp(2.2rem,5vw,3rem); letter-spacing: -.04em }
+h2 { font-size: 1.52rem; letter-spacing: -.025em }
+h3 { font-size: 1.2rem }
+button,select,summary { font: inherit; color: inherit; cursor: pointer; min-height: 48px; touch-action: manipulation }
+button,select { border: 0; background: none; padding: 0; border-radius: 7px }
+button:disabled { opacity: .3; cursor: default }
+button:not(:disabled):hover,summary:hover { color: var(--gold); background-color: #cca74b0c }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+svg { display: block; flex-shrink: 0 }
+small,.muted { color: var(--muted); font-size: .85rem }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.center { display: flex; align-items: center; justify-content: center; gap: 6px }
+.icon { width: 48px; flex: none; display: grid; place-items: center }
+.kicker { font-size: .72rem; color: var(--gold); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 5px }
+.select { position: relative; display: flex; align-items: center }
+.select svg { position: absolute; right: 12px; pointer-events: none; color: var(--gold) }
+select { appearance: none; background: var(--panel); border: 1px solid var(--rule); padding: 0 38px 0 14px; font-size: .94rem }
+.controls { margin: 24px 0 18px; display: grid; gap: 16px; grid-template-columns: 1.22fr 1fr; align-items: center }
+.seg { border: 1px solid var(--rule); border-radius: 10px; padding: 3px; display: flex; background: #090807b8 }
+.seg button { flex: 1; padding: 0 5px; font-size: .94rem; color: var(--muted) }
+.seg [aria-pressed=true] { color: var(--label); background: var(--raised); box-shadow: inset 0 0 0 1px #eee7dc20 }
+.seg .icon { flex: 0 0 48px }
+.seg .icon[aria-pressed=true] { color: var(--gold) }
+.period { text-align: center; font-size: 1.33rem; margin: auto }
+.period small { font-family: "Segoe UI",sans-serif; display: block; margin-top: 3px; font-size: .8rem }
+.grid { display: grid; grid-template-columns: 1.22fr 1fr; gap: 16px }
+.grid.blank { grid-template-columns: 1fr }
+.blank #trend { min-height: 0 }
+.blank .metrics { display: none }
+.card { min-width: 0; border-radius: 16px; border: 1px solid var(--rule); background: var(--panel); padding: 20px 24px; box-shadow: 0 6px 24px #0002 }
+.timeline,.areas { display: flex; flex-direction: column }
+.metrics { display: flex; margin: 0 0 16px; border-bottom: 1px solid var(--rule) }
+.metrics button { border-radius: 0; border-bottom: 2px solid transparent; flex: 1; color: var(--muted); padding: 0 2px 14px; font-size: .93rem }
+.metrics b { display: block; color: var(--label); font: 500 2.85rem/1.2 var(--serif); margin-bottom: 4px }
+.metrics button[aria-pressed=true] { border-color: var(--gold); color: var(--gold) }
+.metrics [aria-pressed=true] b { color: var(--gold) }
+#trend { display: flex; flex: 1; align-items: stretch; min-height: 154px; padding: 14px 0 6px }
+.plot { display: flex; width: 100%; position: relative; gap: 0; padding: 0 0 24px; margin-left: 24px; container-type: inline-size }
+.rule { position: absolute; left: 0; right: 0; border-top: 1px dashed #494039; pointer-events: none }
+.rule span { position: absolute; width: 26px; text-align: right; left: -32px; transform: translateY(-53%); font-size: .75rem; color: var(--muted) }
+.bar { position: relative; flex: 1; display: flex; align-items: end; justify-content: center; border-radius: 4px; min-width: 0 }
+.bar i { display: block; width: 60%; max-width: 48px; background: var(--gold); border-radius: 4px 4px 0 0 }
+.bar span { font-size: .8rem; position: absolute; top: calc(100% + 6px); color: var(--muted) }
+@container (max-width: 324px) { .plot button:is([data-jump*="-"],.before):nth-of-type(even) span { display: none } }
+.bar:is(:hover,:focus-visible) i { background: var(--label) }
+.bar[data-tip]:is(:hover,:focus-visible)::after { content: attr(data-tip); position: absolute; top: -17px; color: var(--bg); background: var(--label); padding: 2px 6px; font-size: .8rem; border-radius: 5px }
+.bar.ongoing i { background: repeating-linear-gradient(130deg,var(--gold) 0 4px,#997735 4px 6px) }
+.bar.before { background: repeating-linear-gradient(130deg,transparent 0 5px,#897953 5px 6px); border-radius: 0 }
+.days { align-self: center; width: 100%; display: flex; gap: 3px; height: 66px; padding-bottom: 20px }
+.days span { background: var(--track); border-radius: 3px; position: relative; flex: 1 }
+.days .active { background: var(--gold) }
+.days .future { background: transparent; border: 1px dashed #4e4943 }
+.days .before { background: repeating-linear-gradient(130deg,transparent 0 4px,#645d50 4px 5px) }
+.days small { position: absolute; top: 110%; left: 50%; transform: translateX(-50%); font-size: .78rem }
+.link { font-size: .9rem; color: var(--gold); padding-inline: 5px }
+#breakdown { margin: 16px 0 -6px; border-top: 1px solid var(--rule); border-radius: 0; width: 100%; padding-top: 7px }
+#distribution { display: grid; align-items: center; flex: 1; margin: 10px 0 0 }
+.area { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .94rem; min-height: 46px }
+.area .name { flex: 0 0 7.5rem; line-height: 1.15 }
+.track { flex: 1; background: var(--track); height: 7px; border-radius: 6px }
+.track i { display: block; height: 100%; border-radius: inherit; background: var(--gold) }
+.value { min-width: 2.1em; text-align: right; font-weight: 500 }
+#distribution svg { width: 100%; margin: auto; max-width: 344px }
+#distribution text { font-size: 15px; fill: var(--label) }
+#distribution tspan { fill: var(--gold); font-weight: 600 }
+#areasNote { font-size: .82rem; padding-top: 6px }
+.exercises { margin-top: 16px; padding-bottom: 10px }
+.exercises h2 { flex: 1 }
+.list-row,summary { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 12px; padding: 11px 2px; min-height: 56px; text-align: left; border-top: 1px solid var(--rule); border-radius: 0 }
+.list-row .title { flex: 1; overflow-wrap: anywhere }
+.title small { display: block; margin-top: 3px }
+.list-row svg,summary svg { color: var(--muted) }
+summary { list-style: none }
+summary::-webkit-details-marker { display:none }
+details[open] summary svg { transform: rotate(180deg) }
+details p { padding-bottom: 14px; font-size: .92rem; color: var(--muted) }
+.more { width: 100%; border-top: 1px solid var(--rule); border-radius: 0 }
+footer { margin-top: 12px; display: flex; justify-content: center }
+.empty { align-self: center; width: 100%; text-align: center; padding: 26px 4px; color: var(--muted) }
+dialog { background: var(--panel); color: inherit; padding: 0 22px 18px; width: min(460px,100% - 24px); max-height: 84dvh; border: 1px solid var(--rule); border-radius: 18px; overscroll-behavior: contain }
+dialog::backdrop { background: #000a; backdrop-filter: blur(5px) }
+dialog header { padding: 12px 0 8px; position: sticky; top: 0; background: var(--panel); z-index: 1 }
+dialog p { color: var(--muted); padding: 0 0 14px; font-size: .94rem }
+dialog h3 { margin-bottom: 6px }
+dialog strong { color: var(--gold); font-weight: 500 }
+body:has(dialog[open]) { overflow: hidden }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+[hidden] { display: none !important }
+@media (max-width: 780px) {
+  main { max-width: 520px; padding: 24px 0 }
+  .grid,.controls { grid-template-columns: 1fr; gap: 12px }
+  .card { padding: 14px 16px }
+  .controls { gap: 6px; margin: 17px 0 8px }
+  #trend { min-height: 133px }
+  #breakdown { margin-top: 12px }
+  .metrics { margin-bottom: 11px }
+  .metrics b { font-size: 2.5rem }
+  .exercises { margin-top: 12px; padding-block: 9px }
+  .areas .row { margin-bottom: 3px }
+  .area { min-height: 40px }
+}
+@media (max-width: 420px) {
+  main { width: calc(100% - 24px) }
+  .card { padding-inline: 13px }
+  h2 { font-size: 1.32rem }
+  .area { gap: 8px; font-size: .88rem }
+  .area .name { flex-basis: 6.9rem }
+  .metrics button,.seg button,.link { font-size: .87rem }
+  .kicker { font-size: .64rem; letter-spacing: .08em }
+  .list-row,summary { font-size: .92rem; gap: 6px }
+  .bar span { font-size: .72rem }
+  select { padding: 0 28px 0 10px; font-size: .85rem }
+  .select svg { right: 7px }
+  .row { gap: 6px }
+  .period { font-size: 1.15rem }
+  dialog { padding-inline: 15px }
+}
+</style>
+</head>
+<body>
+<main>
+<header class="row">
+  <div><p class="kicker">Dati di esempio</p><h1>Progressi</h1></div>
+  <div class="select">
+    <select id="discipline" aria-label="Disciplina"><option value="all">Shaolin + T’ai Chi</option><option value="shaolin">Shaolin</option><option value="taichi">T’ai Chi</option></select>
+    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+</header>
+<div class="controls">
+  <div class="seg" role="group" aria-label="Periodo">
+    <button data-period="month">Mese</button><button data-period="year">Anno</button><button data-period="all">Dall’inizio</button>
+  </div>
+  <div class="row">
+    <button class="icon" id="prev" aria-label="Periodo precedente"></button>
+    <div class="period" id="periodTitle"></div>
+    <button class="icon" id="next" aria-label="Periodo successivo"></button>
+  </div>
+</div>
+<p class="sr" role="status" id="announcement"></p>
+<div class="grid">
+  <section class="card timeline" aria-label="Andamento">
+    <div class="metrics" role="group" aria-label="Dato da visualizzare nel tempo">
+      <button data-metric="days"><b id="days"></b>Giorni di pratica</button>
+      <button data-metric="forms"><b id="forms"></b>Forme diverse</button>
+    </div>
+    <div id="trend"></div>
+    <button id="breakdown" class="row link"></button>
+  </section>
+  <section class="card areas" aria-labelledby="areaTitle">
+    <div class="row">
+      <h2 id="areaTitle">Aree di pratica</h2>
+      <div class="seg" role="group" aria-label="Vista delle aree">
+        <button class="icon" data-chart="bars" aria-label="Barre" title="Barre"></button>
+        <button class="icon" data-chart="radar" aria-label="Radar" title="Radar"></button>
+      </div>
+    </div>
+    <p id="unit" class="muted"></p>
+    <div id="distribution"></div>
+    <p id="areasNote" class="muted"></p>
+  </section>
+</div>
+<section class="card exercises" aria-labelledby="listTitle">
+  <div class="row"><h2 id="listTitle"></h2><button class="link" id="toggleList"></button></div>
+  <div id="list"></div>
+  <button class="link more" id="more"></button>
+</section>
+<footer><button id="guide" class="link center">Come si contano i progressi?</button></footer>
+<noscript>Per esplorare i dati di esempio attiva JavaScript.</noscript>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <header class="row"><h2 id="sheetTitle"></h2><button class="icon" id="close" aria-label="Chiudi" autofocus></button></header>
+  <div id="sheetBody"></div>
+</dialog>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const today = "2026-12-19";
+const months = ["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
+const dateLabel = key => Number(key.slice(8)) + " " + months[Number(key.slice(5,7))-1].slice(0,3).toLowerCase() + " " + key.slice(0,4);
+const monthLabel = key => months[Number(key.slice(5,7))-1] + " " + key.slice(0,4);
+const dayCount = n => n + (n === 1 ? " giorno" : " giorni");
+const formCount = n => n + (n === 1 ? " forma" : " forme");
+const icon = path => `<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="${path}"/></svg>`;
+const arrow = icon("m9 6 6 6-6 6");
+const down = icon("m6 9 6 6 6-6");
+$("prev").innerHTML = icon("m15 6-6 6 6 6");
+$("next").innerHTML = arrow;
+$("close").innerHTML = icon("M6 6l12 12M6 18 18 6");
+document.querySelector('[data-chart="bars"]').innerHTML = icon("M3 4v16M7 6h13M7 12h8M7 18h10");
+document.querySelector('[data-chart="radar"]').innerHTML = icon("M12 2 22 9 18 21H6L2 9Z M12 7l5 4-2 6H9l-2-6Z");
+
+const catalog = [
+  ["shaolin","forme","Shaolin 1 Lu"],
+  ["shaolin","forme","Lien Pu Ch'uan 1 Lu"],
+  ["shaolin","forme","Shaolin 2 Lu"],
+  ["shaolin","forme","Lien Pu Ch'uan 2 Lu"],
+  ["shaolin","tui_fa","Tui Fa 1"],
+  ["shaolin","tui_fa","Tui Fa 2"],
+  ["shaolin","tui_fa","Tui Fa Lu 1"],
+  ["shaolin","armi_forma","Pang Fa 1 Lu"],
+  ["shaolin","armi_combattimento","Pang Fa Po Chi 1 Tao"],
+  ["shaolin","po_chi","Po Chi 1 (Lu-Tao)"],
+  ["shaolin","chin_na","Chinna 1 (Lu-Tao)"],
+  ["taichi","forme","Tai Chi 1 Lu"],
+  ["taichi","forme","Tai Chi 2 Lu"],
+  ["taichi","forme","Tai Chi 3 Lu"],
+  ["taichi","tue_shou","Tue Shou 1 Tao"],
+  ["taichi","ta_lu","Ta Lu 1 Tao"],
+  ["taichi","chi_kung","Chi Kung Chi Pen Kung Chia"],
+  ["taichi","armi_forma","T'ai Chi Tao"],
+  ["taichi","chin_na","Chinna 1 (Lu-Tao)"],
+].map(([discipline,category,name],id) => ({
+  id,discipline,category,name,form: ["forme","armi_forma"].includes(category)
+}));
+
+// Campione riproducibile, interamente locale. Ogni riga rappresenta una tecnica in una data.
+function sampleLogs() {
+  let seed = 41;
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const logs = [];
+  const frequencies = [.58,.44,.36,.25,.58,.46,.32,.38,.16,.42,.26,.7,.5,.28,.45,.26,.5,.31,.16];
+  for (let t = Date.UTC(2024,3,7); t <= Date.parse(today); t += 86400000) {
+    const date = new Date(t).toISOString().slice(0,10);
+    const month = Number(date.slice(5,7));
+    const rate = [.39,.48,.34,.54,.42,.39,.25,.15,.57,.45,.55,.49][month-1];
+    if (date.startsWith("2025-08") || (random() > rate && date !== today && date !== "2024-04-07")) continue;
+    const style = random();
+    const day = new Set();
+    catalog.forEach(skill => {
+      if (skill.discipline === "shaolin" ? style > .71 : style < .44) return;
+      if (date < "2024-10" && [2,3,6,7,8,10,13,15,17,18].includes(skill.id)) return;
+      if (date < "2026-03" && [8,17,18].includes(skill.id)) return;
+      if (random() < frequencies[skill.id]) day.add(skill.id);
+    });
+    if (!day.size) day.add(style < .6 ? 0 : 11);
+    for (const id of day) {
+      const reps = catalog[id].form ? Math.floor(random()*4) : 0;
+      logs.push({date, id, reps, completed: reps !== 1});
+    }
+  }
+  return logs;
+}
+const logs = sampleLogs().filter(row => row.completed || row.reps > 0);
+const state = { period:"year", year:2026, month:12, metric:"days", chart:"bars", discipline:"all", formsOnly:true, expanded:false };
+const chosenLogs = () => logs.filter(row => state.discipline === "all" || catalog[row.id].discipline === state.discipline);
+const periodKey = () => state.period === "all" ? "" : String(state.year) + (state.period === "year" ? "" : "-" + pad(state.month));
+const inPeriod = (rows,key) => rows.filter(row => row.date.startsWith(key));
+const summarize = rows => ({
+  days: new Set(rows.map(row => row.date)).size,
+  forms: new Set(rows.filter(row => catalog[row.id].form).map(row => row.id)).size
+});
+const areaGroups = {
+  all: [["Forme",["forme"]],["Tui Fa",["tui_fa"]],["Armi",["armi_forma","armi_combattimento"]],["Applicazioni",["po_chi","chin_na","tue_shou","ta_lu"]],["Chi Kung",["chi_kung"]]],
+  shaolin: [["Forme",["forme"]],["Tui Fa",["tui_fa"]],["Armi",["armi_forma","armi_combattimento"]],["Po Chi",["po_chi"]],["Chin Na",["chin_na"]]],
+  taichi: [["Forme",["forme"]],["Tue Shou e Ta Lu",["tue_shou","ta_lu"]],["Armi",["armi_forma","armi_combattimento"]],["Chin Na",["chin_na"]],["Chi Kung",["chi_kung"]]]
+};
+const breakdownRows = rows => {
+  const key = periodKey();
+  const start = chosenLogs()[0].date;
+  const firstYear = Number(start.slice(0,4));
+  const size = !key ? 2026-firstYear+1 : key.length === 4 ? 12 : new Date(Date.UTC(state.year,state.month,0)).getUTCDate();
+  return Array.from({length:size}, (_,i) => {
+    const date = key ? key + "-" + pad(i+1) : String(firstYear+i);
+    const subset = inPeriod(rows,date);
+    const label = !key ? date : key.length === 4 ? months[i] : dateLabel(date);
+    return {date,label,before:date < start.slice(0,date.length),rows:subset,...summarize(subset)};
+  });
+};
+
+function drawTrend(rows,parts) {
+  $("breakdown").innerHTML = ({year:"Dettaglio per mese",all:"Dettaglio per anno",month:"Giorno per giorno"})[state.period] + arrow;
+  $("breakdown").hidden = !rows.length;
+  if (!rows.length) return '<p class="empty">Nessuna pratica in questo periodo.</p>';
+  const metric = state.metric;
+  if (state.period === "month" && metric === "days") {
+    return '<div class="days" role="img" aria-label="Giorni di pratica del mese. Le date sono disponibili in Giorno per giorno.">' +
+      parts.map((p,i) => `<span class="${p.before ? "before" : p.days ? "active" : p.date>today ? "future" : ""}">${i%7===0 && (i<26 || parts.length>29) ? "<small>"+(i+1)+"</small>" : ""}</span>`).join("") + '</div>';
+  }
+  const peak = Math.max(...parts.map(p => p[metric]));
+  if (!peak) return '<p class="empty">In questo periodo hai praticato solo altri esercizi.</p>';
+  const step = peak <= 10 ? 2 : peak <= 40 ? 10 : 50;
+  const top = Math.ceil(peak/step)*step;
+  const lines = [0,.5,1].map(level => `<div class="rule" aria-hidden="true" style="bottom:calc(24px + (100% - 24px) * ${level})"><span>${top*level}</span></div>`).join("");
+  const bars = parts.map((p,i) => {
+    const monthly = state.period === "month";
+    const tag = monthly ? "div" : "button";
+    const text = monthly ? (i%7===0 && (i<26 || parts.length>29) ? i+1 : "") : state.period==="year" ? p.label.slice(0,3) : p.date;
+    if (p.before) return `<${tag} class="bar before" ${monthly ? 'aria-hidden="true"' : 'disabled aria-label="'+p.label+', prima della prima registrazione"'}><span>${text}</span></${tag}>`;
+    const note = p.label + ", " + (metric==="days" ? dayCount(p.days) : formCount(p.forms));
+    const attr = monthly ? 'aria-hidden="true"' : `aria-label="${note}, apri il periodo" data-jump="${p.date}" data-tip="${p[metric]}"`;
+    const partial = !monthly && today.startsWith(p.date);
+    return `<${tag} class="bar${partial ? " ongoing" : ""}" ${attr}><i style="height:${100*p[metric]/top}%"></i><span>${text}</span></${tag}>`;
+  }).join("");
+  return `<div class="plot" ${state.period==="month" ? 'role="img" aria-label="Forme diverse per giorno. I valori sono disponibili in Giorno per giorno."' : ""}>${lines}${bars}</div>`;
+}
+
+function drawAreas(rows,total) {
+  const groups = areaGroups[state.discipline].map(([name,categories]) => ({
+    name:name==="Forme" ? "Forme a mano nuda" : name, count:summarize(rows.filter(row => categories.includes(catalog[row.id].category))).days
+  }));
+  const sparse = groups.filter(g => g.count>0).length < 3;
+  const radar = state.chart === "radar" && !sparse;
+  document.querySelectorAll("[data-chart]").forEach(b => {
+    b.setAttribute("aria-pressed",b.dataset.chart === (radar ? "radar" : "bars"));
+    b.disabled = b.dataset.chart === "radar" && sparse;
+  });
+  $("unit").textContent = total ? `Giorni per area · ${total} in totale` : "";
+  $("areasNote").textContent = !total ? "" : sparse ? "Il radar si attiva con almeno tre aree praticate." : "Uno stesso giorno può includere più aree.";
+  if (!total) return '<p class="empty">Nessuna area da mostrare.</p>';
+  if (!radar) return groups.map(g => `<div class="area"><span class="name">${g.name}</span><span class="track" aria-hidden="true"><i style="width:${100*g.count/total}%"></i></span><span class="value">${g.count}</span></div>`).join("");
+  const point = (i,k) => {
+    const a = i * 2 * Math.PI / groups.length;
+    return [174+93*k*Math.sin(a),137-93*k*Math.cos(a)];
+  };
+  const polygon = scale => groups.map((g,i) => point(i,scale ?? g.count/total).join(",")).join(" ");
+  const grid = [.25,.5,.75,1].map(k => `<polygon points="${polygon(k)}" stroke="${k===1 ? "#857763" : "#4c443b"}" fill="none"/>`).join("");
+  const axes = groups.map((g,i) => `<path d="M174,137 L${point(i,1)}" stroke="#4c443b"/>`).join("");
+  const dots = groups.map((g,i) => {
+    const [x,y] = point(i,g.count/total);
+    return `<circle cx="${x}" cy="${y}" r="3.5" fill="var(--gold)"/>`;
+  }).join("");
+  const labels = groups.map((g,i) => {
+    const [x,y] = [[174,15],[303,95],[265,236],[83,236],[45,95]][i];
+    const label = g.name === "Tue Shou e Ta Lu" ? `Tue Shou<tspan x="${x}" dy="17" style="fill:var(--label);font-weight:400">e Ta Lu</tspan>` : g.name;
+    return `<text x="${x}" y="${y}" text-anchor="middle">${label}<tspan x="${x}" dy="18">${g.count}</tspan></text>`;
+  }).join("");
+  const description = groups.map(g => g.name+" "+dayCount(g.count)).join(", ");
+  return `<svg role="img" viewBox="0 0 348 260" aria-label="Radar su ${total} giorni. ${description}">${grid}${axes}<polygon fill="#cca74b26" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round" points="${polygon()}"/>${dots}${labels}</svg>`;
+}
+function skillLabel(skill) {
+  return skill.discipline === "shaolin" ? "Shaolin" : "T’ai Chi";
+}
+function drawList(rows) {
+  const items = catalog.filter(s => !state.formsOnly || s.form).map(skill => {
+    const matches = rows.filter(r => r.id === skill.id);
+    return {skill, days:matches.length, latest:matches.at(-1)?.date};
+  }).filter(item => item.days).sort((a,b) =>
+    b.days-a.days || b.latest.localeCompare(a.latest) || a.skill.name.localeCompare(b.skill.name,"it")
+  );
+  $("listTitle").textContent = state.formsOnly ? "Forme praticate" : "Esercizi praticati";
+  $("toggleList").textContent = state.formsOnly ? "Tutti gli esercizi" : "Solo forme";
+  $("more").hidden = items.length <= 3;
+  $("more").textContent = state.expanded ? "Mostra meno" : `Mostra ${state.formsOnly ? "tutte le forme" : "tutti gli esercizi"} (${items.length})`;
+  $("more").setAttribute("aria-expanded",state.expanded);
+  if (!items.length) return `<p class="empty">${rows.length ? "Nessuna forma. Puoi vedere gli altri esercizi." : "Nessun esercizio registrato."}</p>`;
+  return items.slice(0,state.expanded ? items.length : 3).map(({skill,days}) =>
+    `<button class="list-row" data-skill="${skill.id}"><span class="title">${skill.name}${state.discipline === "all" ? "<small>"+skillLabel(skill)+"</small>" : ""}</span><span>${dayCount(days)}</span>${arrow}</button>`
+  ).join("");
+}
+function render() {
+  const history = chosenLogs();
+  const key = periodKey();
+  const rows = inPeriod(history,key);
+  const totals = summarize(rows);
+  document.querySelector(".grid").classList.toggle("blank",!rows.length);
+  document.querySelector(".areas").hidden = document.querySelector(".exercises").hidden = !rows.length;
+  const start = history[0].date;
+  const title = !key ? dateLabel(start) + " – " + dateLabel(today) : key.length === 4 ? key : monthLabel(key);
+  const boundary = key && today.startsWith(key) ? "fino al 19 dicembre" : key && start.startsWith(key) ? "dal "+dateLabel(start).slice(0,-5) : "";
+  $("periodTitle").innerHTML = title + (boundary ? "<small>"+boundary+"</small>" : "");
+  $("prev").hidden = $("next").hidden = !key;
+  $("prev").disabled = key <= start.slice(0,key.length);
+  $("next").disabled = key >= today.slice(0,key.length);
+  $("announcement").textContent = [$("discipline").selectedOptions[0].textContent,title,dayCount(totals.days),formCount(totals.forms)].join(", ");
+  for (const field of ["period","metric"]) {
+    document.querySelectorAll("[data-"+field+"]").forEach(button => button.setAttribute("aria-pressed",button.dataset[field]===state[field]));
+  }
+  $("days").textContent = totals.days;
+  $("forms").textContent = totals.forms;
+  $("trend").innerHTML = drawTrend(rows,breakdownRows(rows));
+  $("distribution").innerHTML = drawAreas(rows,totals.days);
+  $("list").innerHTML = drawList(rows);
+}
+function showSheet(title,html) {
+  $("sheetTitle").textContent = title;
+  $("sheetBody").innerHTML = html;
+  $("sheet").showModal();
+  $("sheet").scrollTop = 0;
+}
+function showBreakdown() {
+  const rows = inPeriod(chosenLogs(),periodKey());
+  const parts = breakdownRows(rows);
+  if (state.period === "month") {
+    const days = parts.filter(p => p.days).map(p => {
+      const names = p.rows.map(r => catalog[r.id].name + (state.discipline==="all" ? " · "+skillLabel(catalog[r.id]) : ""));
+      return `<details><summary><span class="title">${p.label}</span>${formCount(p.forms)}${down}</summary><p>${names.join("<br>")}</p></details>`;
+    });
+    showSheet(monthLabel(periodKey()),'<p>Apri un giorno per vedere tutti gli esercizi.</p>'+days.join(""));
+  } else {
+    showSheet(periodKey() || "Dall’inizio",parts.map(p => p.before
+      ? `<div class="list-row"><span class="title">${p.label}</span><small>Prima dell’inizio</small></div>`
+      : `<button class="list-row" data-jump="${p.date}"><span class="title">${p.label}</span><small>${dayCount(p.days)} · ${formCount(p.forms)}</small>${arrow}</button>`
+    ).join(""));
+  }
+}
+function showSkill(id) {
+  const skill = catalog[id];
+  const rows = inPeriod(chosenLogs(),periodKey()).filter(row => row.id===id);
+  const last = rows.at(-1);
+  const byMonth = new Map();
+  for (const row of rows.toReversed()) {
+    const key = row.date.slice(0,7);
+    if (!byMonth.has(key)) byMonth.set(key,[]);
+    byMonth.get(key).push(row);
+  }
+  const header = `<p>${skillLabel(skill)} · ${dayCount(rows.length)}<br>Ultima pratica nel periodo il ${dateLabel(last.date)}</p>`;
+  const missing = rows.filter(row => row.reps===0).length;
+  const reps = rows.reduce((sum,row) => sum + row.reps,0);
+  const repInfo = !skill.form ? "" : `<p>${reps ? "<strong>"+reps+(reps===1 ? " ripetizione registrata" : " ripetizioni registrate")+"</strong>. " : ""}${missing ? "Quantità assente per "+dayCount(missing)+". " : ""}Il calendario può assegnare il numero previsto quando spunti una forma.</p>`;
+  const detail = [...byMonth].map(([key,dates]) => {
+    const values = dates.map(r => dateLabel(r.date) + (skill.form ? " · "+(r.reps ? r.reps+(r.reps===1 ? " ripetizione" : " ripetizioni") : "senza quantità") : ""));
+    return `<details ${byMonth.size===1 ? "open" : ""}><summary><span class="title">${monthLabel(key)}</span>${dayCount(dates.length)}${down}</summary><p>${values.join("<br>")}</p></details>`;
+  }).join("");
+  showSheet(skill.name,header+repInfo+detail);
+}
+function showGuide() {
+  const categoryNote = {
+    all:"Applicazioni riunisce Po Chi, Chin Na, Tue Shou e Ta Lu.",
+    shaolin:"Tui Fa raccoglie i calci e le loro sequenze. Po Chi e Chin Na hanno ciascuno un asse.",
+    taichi:"Tue Shou e Ta Lu condividono un asse. Chin Na e Chi Kung hanno ciascuno un asse."
+  }[state.discipline];
+  showSheet("Come si conta",`<p>Prototipo con dati simulati fino al 19 dicembre 2026.</p>
+    <h3>Giorni di pratica</h3><p>Basta una spunta o una ripetizione. Una data vale una volta anche se pratichi entrambe le discipline. La sola nota è esclusa.</p>
+    <h3>Forme diverse</h3><p>Ogni forma a mano nuda o con armi vale una volta nel periodo. La stessa forma praticata in tre mesi vale una sola forma nell’anno. Tocca uno dei due totali per cambiare il grafico.</p>
+    <h3>Andamento</h3><p>La colonna dorata a righe indica il periodo in corso. Il tratteggio grigio precede la prima registrazione. Apri una colonna annuale o mensile per esplorarla. Nel mese i tratti pieni indicano i giorni di pratica.</p>
+    <h3>Aree di pratica</h3><p>Il bordo esterno del radar equivale a tutti i giorni di pratica selezionati. Un giorno con sei calci conta una volta per Tui Fa. La frequenza non misura il livello tecnico.</p>
+    <p>Le forme con armi e i combattimenti armati rientrano in Armi. ${categoryNote}</p>`);
+}
+function updatePeriod(key) {
+  if ($("sheet").open) $("sheet").close();
+  const [year,month] = key.split("-").map(Number);
+  state.year = year;
+  state.month = month || state.month;
+  state.period = month ? "month" : "year";
+  state.expanded = false;
+  render();
+  document.querySelector('[data-period="'+state.period+'"]').focus({preventScroll:true});
+  document.querySelector(".controls").scrollIntoView({block:"nearest"});
+}
+function shift(offset) {
+  if (state.period==="month") {
+    const d = new Date(Date.UTC(state.year,state.month-1+offset,1));
+    state.month = d.getUTCMonth()+1;
+    state.year = d.getUTCFullYear();
+  } else if (state.period==="year") state.year+=offset;
+  state.expanded=false;
+  render();
+}
+document.addEventListener("click",event => {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  const data = button.dataset;
+  if (data.jump) return updatePeriod(data.jump);
+  if (data.skill) return showSkill(Number(data.skill));
+  if (data.chart) state.chart = data.chart;
+  else if (data.metric) state.metric = data.metric;
+  else if (data.period) {
+    if (state.period==="all" && data.period!=="all") {
+      state.year=2026;
+      state.month=12;
+    }
+    state.period=data.period;
+    state.expanded=false;
+    const first = chosenLogs()[0].date.slice(0,7);
+    if (state.period==="month" && periodKey() < first) state.month=Number(first.slice(5));
+  } else return;
+  render();
+});
+$("prev").onclick = () => shift(-1);
+$("next").onclick = () => shift(1);
+$("discipline").onchange = e => {
+  state.discipline = e.target.value;
+  state.expanded=false;
+  render();
+};
+$("more").onclick = () => {
+  state.expanded = !state.expanded;
+  render();
+  if (state.expanded) $("list").children[3]?.focus({preventScroll:true});
+  else $("listTitle").scrollIntoView({block:"nearest"});
+};
+$("toggleList").onclick = () => {
+  state.formsOnly=!state.formsOnly;
+  state.expanded=false;
+  render();
+};
+$("breakdown").onclick = showBreakdown;
+$("guide").onclick = showGuide;
+$("close").onclick = () => $("sheet").close();
+$("sheet").onclick = e => {
+  const box = $("sheet").getBoundingClientRect();
+  if (e.target===$("sheet") && (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom)) $("sheet").close();
+};
+render();
+</script>
+</body>
+</html>

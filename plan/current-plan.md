@@ -659,6 +659,20 @@ privacy pre-play, più player, errori e smontaggio). Verificato anche un video
 dimostrativo YouTube reale con cambio confermato a 0,5×. Non è un collaudo
 autenticato su telefono fisico. Nessuna nuova dipendenza o migrazione.
 
+### Progressi e storico della pratica (2026-12-19)
+
+Estendere `/progress` senza nuove rotte o tabelle. Mese, Anno e Dall’inizio
+con filtro per disciplina, giorni e forme distinte, barre temporali, elenco
+espandibile con date e ripetizioni registrate, cinque aree a barre o radar.
+Le aree misurano giorni distinti e possono sovrapporsi. Ciclo e continuità
+recente restano indipendenti dai filtri. Vedi la [ricerca](reference/design/progressi.md)
+e il [prototipo su dati simulati](reference/design/progressi.html).
+
+Componenti in `components/progress/`, logica pura in `lib/practice-history.ts`,
+letture paginate e aggregate sul server nelle query di progresso, con RLS
+dell'utente e senza note personali. Nessuna nuova libreria grafica. Mantenere
+UI italiana e francese, calendario e accesso alle schede tecniche.
+
 ### P4 — Progressi essenziali (implementato il 2026-11-07)
 
 Il riepilogo del ciclo usa un solo contatore delle sessioni completate rispetto
