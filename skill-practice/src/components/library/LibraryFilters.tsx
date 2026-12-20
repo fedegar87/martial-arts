@@ -119,7 +119,7 @@ export function LibraryFilters({
         <div className="min-w-0">
           <p className="text-sm font-medium">
             {resultCount} {tr("of")} {totalCount}{" "}
-            {totalCount === 1 ? "contenuto" : "contenuti"}
+            {tr("catalogItems", { count: totalCount })}
           </p>
           {hasActiveFilters && (
             <div

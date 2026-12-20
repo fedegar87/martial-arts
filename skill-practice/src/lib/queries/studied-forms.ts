@@ -3,7 +3,14 @@ import { createClient } from "@/lib/supabase/server";
 import type { CurriculumForm } from "@/lib/studied-forms";
 
 // null = migrazione non ancora attiva. Un errore non equivale a zero spunte.
-export async function getFormCurriculum(): Promise<CurriculumForm[] | null> {
+export async function getFormCurriculum() {
+  return readCurriculum().catch((error) => {
+    console.error("Form curriculum unavailable", error);
+    return undefined;
+  });
+}
+
+async function readCurriculum(): Promise<CurriculumForm[] | null> {
   const db = await createClient();
   const { data, count, error } = await db.rpc(
     "list_form_curriculum",

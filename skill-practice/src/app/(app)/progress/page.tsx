@@ -1,5 +1,6 @@
 import { ActiveCycleSection } from "@/components/progress/sections/ActiveCycleSection";
 import { HistorySection } from "@/components/progress/sections/HistorySection";
+import { StudiedFormsSection } from "@/components/progress/sections/StudiedFormsSection";
 import { PracticeCalendarSection } from "@/components/progress/sections/PracticeCalendarSection";
 import { ProgressSectionSkeleton } from "@/components/progress/sections/ProgressSectionSkeleton";
 import type { HistoryParams } from "@/lib/practice-history";
@@ -34,6 +35,9 @@ export default async function ProgressPage({
 
       <Suspense fallback={<ProgressSectionSkeleton heightClass="h-80" />}>
         <HistorySection userId={profile.id} params={searchParams} />
+      </Suspense>
+      <Suspense fallback={<ProgressSectionSkeleton heightClass="h-32" />}>
+        <StudiedFormsSection profile={profile} params={searchParams} />
       </Suspense>
       <Suspense fallback={<ProgressSectionSkeleton heightClass="h-10" />}>
         <ActiveCycleSection profile={profile} />

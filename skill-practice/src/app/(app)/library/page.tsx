@@ -17,6 +17,7 @@ import {
   listVisibleSkillsForDiscipline,
 } from "@/lib/queries/skills";
 import { getCurrentProfile } from "@/lib/queries/user-profile";
+import { getFormCurriculum } from "@/lib/queries/studied-forms";
 import { hasSkillVideo } from "@/lib/skill-video";
 import type {
   Discipline,
@@ -25,7 +26,7 @@ import type {
   SkillCategory,
   SkillOption,
 } from "@/lib/types";
-import { SearchX } from "lucide-react";
+import { CircleCheck, SearchX } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -66,17 +67,23 @@ export default async function ScuolaChangPage({ searchParams }: Props) {
   const planStatusLabelPrefix = tr("inCustomSelection");
   const emptyPlanStatusLabel = tr("outsideCustomSelection");
 
-  const [allSkills, lockedOutline, activePlanItems] = await Promise.all([
+  const [allSkills, lockedOutline, activePlanItems, curriculum] = await Promise.all([
     listVisibleSkillsForDiscipline(discipline, profile),
     listLockedSkillOutlineForDiscipline(discipline, profile),
     showPlanStatus
       ? getUserPlanItems(profile.id, discipline, "manual")
       : Promise.resolve([]),
+    getFormCurriculum(),
   ]);
 
+  const studiedById = new Map(
+    curriculum?.filter((row) => row.discipline === discipline)
+      .map((row) => [row.skill_id, row.studied] as const),
+  );
+  const catalog = [...allSkills, ...lockedOutline];
   const availableCategories = (
     Object.keys(SKILL_CATEGORY_LABELS) as SkillCategory[]
-  ).filter((cat) => allSkills.some((s) => s.category === cat));
+  ).filter((cat) => catalog.some((s) => s.category === cat));
 
   const searchMatchedSkills = query
     ? allSkills.filter((skill) =>
@@ -87,16 +94,16 @@ export default async function ScuolaChangPage({ searchParams }: Props) {
   // Skill bloccate (gradi oltre il livello in preparazione): mostrate come anteprima
   // di sola struttura. Rispettano ricerca e filtro categoria; il filtro "solo con
   // video" le esclude (non espongono lo stato video).
-  const filteredLockedSkills = (
+  const matchedOutline = onlyWithVideo ? [] : (
     query
       ? lockedOutline.filter((skill) =>
           matchesSkillSearch(tr, skill, query, discipline),
         )
       : lockedOutline
-  ).filter((s) =>
+  );
+  const lockedSkills = matchedOutline.filter((s) =>
     selectedCategorySet.size > 0 ? selectedCategorySet.has(s.category) : true,
   );
-  const lockedSkills = onlyWithVideo ? [] : filteredLockedSkills;
   const lockedByGrade = lockedSkills.reduce<Record<number, SkillOption[]>>(
     (acc, skill) => {
       (acc[skill.minimum_grade_value] ??= []).push(skill);
@@ -105,9 +112,9 @@ export default async function ScuolaChangPage({ searchParams }: Props) {
     {},
   );
   const hasLockedSections = lockedSkills.length > 0;
-  const categoryCountBase = searchMatchedSkills.filter((s) =>
-    onlyWithVideo ? hasSkillVideo(s) : true,
-  );
+  const categoryCountBase = onlyWithVideo
+    ? searchMatchedSkills.filter(hasSkillVideo)
+    : [...searchMatchedSkills, ...matchedOutline];
   const categoryOptions = availableCategories.map((value) => ({
     value,
     count: categoryCountBase.filter((s) => s.category === value).length,
@@ -166,8 +173,8 @@ export default async function ScuolaChangPage({ searchParams }: Props) {
         categories={categoryOptions}
         withVideo={onlyWithVideo}
         query={query}
-        resultCount={filteredSkills.length}
-        totalCount={allSkills.length}
+        resultCount={filteredSkills.length + lockedSkills.length}
+        totalCount={catalog.length}
         allVisibleCount={categoryCountBase.length}
         videoCount={videoCount}
       />
@@ -177,6 +184,18 @@ export default async function ScuolaChangPage({ searchParams }: Props) {
           planStatusLabelPrefix={planStatusLabelPrefix}
           emptyLabel={emptyPlanStatusLabel}
         />
+      )}
+
+      {curriculum === undefined && (
+        <p role="status" className="text-sm text-muted-foreground">
+          {tr("studiedUnavailable")}
+        </p>
+      )}
+      {[...filteredSkills, ...lockedSkills].some((s) => studiedById.has(s.id)) && (
+        <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <CircleCheck className="size-4 shrink-0 text-primary" aria-hidden />
+          {tr("studiedHint")}
+        </p>
       )}
 
       {filteredSkills.length === 0 && !hasLockedSections ? (
@@ -199,6 +218,7 @@ export default async function ScuolaChangPage({ searchParams }: Props) {
                 key={grade.value}
                 title={grade.label}
                 skills={byGrade[grade.value] ?? []}
+                studiedById={studiedById}
                 planStatusBySkillId={planStatusBySkillId}
                 planStatusLabelPrefix={planStatusLabelPrefix}
               />
@@ -206,6 +226,7 @@ export default async function ScuolaChangPage({ searchParams }: Props) {
           <GradeSection
             title={tr("other")}
             skills={byGrade[EXTRA_GRADE_VALUE] ?? []}
+            studiedById={studiedById}
             planStatusBySkillId={planStatusBySkillId}
             planStatusLabelPrefix={planStatusLabelPrefix}
           />
@@ -230,6 +251,7 @@ export default async function ScuolaChangPage({ searchParams }: Props) {
                     key={grade.value}
                     title={grade.label}
                     skills={lockedByGrade[grade.value] ?? []}
+                    studiedById={studiedById}
                   />
                 ))}
             </>
@@ -275,5 +297,6 @@ function searchableText(value: string): string {
   return value
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
+    .toLowerCase()
+    .replace(/\bshuang\s+kuai\b/g, "shuang kuei");
 }

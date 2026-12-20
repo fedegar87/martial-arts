@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StudiedFormToggle } from "./StudiedFormToggle";
 import { PlanStatusDot } from "@/components/skill/PlanStatusDot";
 import { VideoAvailabilityBadge } from "@/components/skill/VideoAvailabilityBadge";
 import { skillItalianSubtitle } from "@/lib/skill-presentation";
@@ -6,12 +7,16 @@ import type { PlanStatus, Skill } from "@/lib/types";
 
 type Props = {
   skill: Skill;
+  studied?: boolean;
+  showStudiedColumn: boolean;
   planStatus?: PlanStatus;
   planStatusLabelPrefix: string;
 };
 
 export function ProgramSkillRow({
   skill,
+  studied,
+  showStudiedColumn,
   planStatus,
   planStatusLabelPrefix,
 }: Props) {
@@ -20,8 +25,11 @@ export function ProgramSkillRow({
     skill.subtitle ?? skill.name_italian,
   );
   return (
-    <Link href={`/skill/${skill.id}`}>
-      <div className="tap-feedback hover:bg-muted flex min-h-12 items-center gap-3 rounded-md px-2 py-2 text-sm">
+    <div className="flex flex-wrap items-center">
+      <Link
+        href={`/skill/${skill.id}`}
+        className="tap-feedback hover:bg-muted flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-md px-2 py-2 text-sm"
+      >
         {planStatus ? (
           <PlanStatusDot
             status={planStatus}
@@ -45,7 +53,13 @@ export function ProgramSkillRow({
           secondaryVideoUrl={skill.secondary_video_url}
           compact
         />
-      </div>
-    </Link>
+      </Link>
+      {studied !== undefined && (
+        <StudiedFormToggle skillId={skill.id} name={skill.name} studied={studied} />
+      )}
+      {studied === undefined && showStudiedColumn && (
+        <span aria-hidden className="w-12" />
+      )}
+    </div>
   );
 }
