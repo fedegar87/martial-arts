@@ -673,6 +673,21 @@ letture paginate e aggregate sul server nelle query di progresso, con RLS
 dell'utente e senza note personali. Nessuna nuova libreria grafica. Mantenere
 UI italiana e francese, calendario e accesso alle schede tecniche.
 
+### Forme studiate (2026-12-20)
+
+In Scuola l’allievo può spuntare le singole forme, incluse quelle imparate
+agli stage dei gradi successivi. La spunta è personale, reversibile, indipendente
+da allenamenti, livello e video. Il passaggio di grado non aggiunge spunte.
+In Progressi una barra mostra la quota di forme segnate sull’intero programma
+delle discipline attive, con dettaglio del grado successivo. Il periodo
+selezionato riguarda soltanto la pratica.
+
+Migrazione `0059_studied_forms.sql`, tabella privata per utente e forma,
+lettura limitata a ID, disciplina, grado e spunta. In `components/library/`
+aggiungere il comando separato dalla scheda. In `components/progress/`
+aggiungere il riepilogo, anche per chi non ha ancora registrato allenamenti.
+Includere le spunte nell’esportazione del profilo.
+
 ### P4 — Progressi essenziali (implementato il 2026-11-07)
 
 Il riepilogo del ciclo usa un solo contatore delle sessioni completate rispetto

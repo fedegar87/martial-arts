@@ -16,6 +16,7 @@ export async function GET() {
     profileResult,
     planItemsResult,
     customProgramsResult,
+    studiedFormsResult,
     practiceLogsResult,
     trainingScheduleResult,
     notificationPreferencesResult,
@@ -36,6 +37,11 @@ export async function GET() {
       .eq("user_id", user.id)
       .order("added_at", { ascending: true }),
     supabase.from("custom_programs").select("*").eq("user_id", user.id).order("created_at"),
+    supabase
+      .from("studied_forms")
+      .select("skill_id,marked_at")
+      .eq("user_id", user.id)
+      .order("marked_at"),
     supabase
       .from("practice_logs")
       .select("*")
@@ -83,6 +89,8 @@ export async function GET() {
     profileResult,
     planItemsResult,
     customProgramsResult,
+    // Durante il rilascio, solo l'assenza della tabella prima della 0059 è prevista.
+    ...(studiedFormsResult.error?.code === "PGRST205" ? [] : [studiedFormsResult]),
     practiceLogsResult,
     trainingScheduleResult,
     notificationPreferencesResult,
@@ -111,6 +119,7 @@ export async function GET() {
     profile: profileResult.data ?? null,
     plan_items: planItemsResult.data ?? [],
     custom_programs: customProgramsResult.data ?? [],
+    studied_forms: studiedFormsResult.data ?? undefined,
     practice_logs: practiceLogsResult.data ?? [],
     training_schedule: trainingScheduleResult.data ?? null,
     notification_preferences: notificationPreferencesResult.data ?? null,
