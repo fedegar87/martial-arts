@@ -10,7 +10,14 @@ const requireTools = createRequire(
 );
 const { build } = requireTools("esbuild");
 const { outputFiles } = await build({
-  entryPoints: [path.join(app, "src/lib/queries/practice-history.ts")],
+  stdin: {
+    contents: `
+      export {getPracticeHistory} from "@/lib/queries/practice-history";
+      export {getFormCurriculum} from "@/lib/queries/studied-forms";
+      export {setFormStudied} from "@/lib/actions/studied-forms";
+    `,
+    resolveDir: app,
+  },
   platform: "node",
   format: "esm",
   bundle: true,
@@ -21,18 +28,19 @@ const { outputFiles } = await build({
       name: "history-fixture",
       setup(builder) {
         builder.onResolve(
-          { filter: /^(server-only|@\/lib\/supabase\/server)$/ },
+          { filter: /^(server-only|next\/cache|@\/lib\/supabase\/server)$/ },
           (args) => ({ path: args.path, namespace: "fixture" }),
         );
         builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({
           contents:
-            "export const createClient = async () => globalThis.historyClient;",
+            `export const createClient = async () => globalThis.historyClient;
+             export const revalidatePath = path => globalThis.refreshed.push(path);`,
         }));
       },
     },
   ],
 });
-const { getPracticeHistory } = await import(
+const { getPracticeHistory, getFormCurriculum, setFormStudied } = await import(
   "data:text/javascript;base64," +
     Buffer.from(outputFiles[0].contents).toString("base64")
 );
@@ -110,3 +118,49 @@ await assert.rejects(
 console.log(
   "PASS · Supabase JS con trasporto simulato, pagine ridotte, filtri, contenuti nascosti e errore parziale",
 );
+
+const skillId = "22222222-2222-4222-8222-222222222222";
+const row = { skill_id: skillId, discipline:"shaolin", minimum_grade_value:-4, studied:false };
+const requests = [];
+globalThis.refreshed = [];
+let state = "ready";
+globalThis.historyClient = createClient("https://fixture.invalid", "fixture", {
+  auth: { persistSession: false, autoRefreshToken: false },
+  global: {
+    fetch: async (input, init) => {
+      const url = new URL(input);
+      requests.push({ url, init });
+      if (url.pathname === "/rest/v1/rpc/list_form_curriculum") {
+        if (state === "missing") return Response.json({code:"PGRST202"},{status:404});
+        return Response.json([row], { headers: { "content-range": "0-0/1" } });
+      }
+      if (state === "denied") return Response.json({code:"42501"},{status:403});
+      return new Response(null, {status:204});
+    },
+  },
+});
+assert.deepEqual(await getFormCurriculum(), [row]);
+assert.match(requests.at(-1).init.headers.get("prefer"), /count=exact/);
+state = "missing";
+assert.equal(await getFormCurriculum(), null);
+state = "ready";
+globalThis.historyClient.auth.getUser = async () => ({data:{user:null}});
+assert.equal(await setFormStudied(skillId,true), false);
+globalThis.historyClient.auth.getUser = async () => ({data:{user:{id:"owner"}}});
+assert.equal(await setFormStudied("malformed",true), false);
+assert.equal(await setFormStudied(skillId,"false"), false);
+assert.equal(requests.length, 2);
+assert.equal(await setFormStudied(skillId,true), true);
+const insert = requests.at(-1);
+assert.equal(insert.url.pathname, "/rest/v1/studied_forms");
+assert.equal(insert.init.method,"POST");
+assert.deepEqual(JSON.parse(insert.init.body), {user_id:"owner",skill_id:skillId});
+assert.match(insert.init.headers.get("prefer"), /resolution=ignore-duplicates/);
+assert.equal(await setFormStudied(skillId,false), true);
+assert.equal(requests.at(-1).init.method, "DELETE");
+assert.equal(requests.at(-1).url.searchParams.get("user_id"), "eq.owner");
+assert.equal(requests.at(-1).url.searchParams.get("skill_id"), "eq."+skillId);
+state = "denied";
+assert.equal(await setFormStudied(skillId,true),false);
+assert.deepEqual(globalThis.refreshed, ["/library","/progress","/library","/progress"]);
+console.log("PASS · spunte personali, sessione, conferma, revoca e aggiornamento delle due pagine");

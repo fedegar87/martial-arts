@@ -460,6 +460,23 @@ Progresso:
   Gli extra in `preparatori` compaiono separatamente. Le ripetizioni
   registrate possono derivare da un target o mancare su una spunta libera.
   La lista completa sostituisce la vecchia classifica di cinque esercizi.
+- **Forme studiate** (2026-12-20). La migrazione `0059_studied_forms.sql`
+  aggiunge una spunta per utente e forma. L'istante `marked_at` indica quando
+  è stata apposta. Il valore non si ricava da grado, video o allenamenti.
+  La funzione `list_form_curriculum()` restituisce ID, disciplina, grado e
+  spunta di tutte le forme a mani nude e con armi della scuola nelle discipline
+  abilitate, anche oltre il grado in preparazione. Esclude gli extra. Non
+  espone video, note o schede. La stessa funzione delimita gli inserimenti
+  via RLS. Solo il proprietario può leggere e togliere le proprie spunte.
+- In `/library` la spunta ha un comando separato dal link alla scheda.
+  I risultati includono anche le anteprime bloccate salvo filtro video.
+  `/progress` mostra il rapporto fra somme, filtrato per disciplina e
+  indipendente dal periodo, con il dettaglio del grado successivo. La
+  revoca di una spunta non rimuove allenamenti. `/profile/export` include
+  ID e istanti delle spunte. Prima dell'applicazione della 0059 la funzione
+  assente lascia la UI precedente. Una lettura incompleta non produce
+  percentuali. Il test `npm run test:studied-forms` usa PGlite isolato e
+  `npm run test:progress` verifica anche Scuola, errori e filtri.
 - P4 (2026-11-07) sostituisce i due contatori del ciclo con un solo riepilogo
   fino a oggi e una barra accessibile; nessuna sessione prevista mostra un
   messaggio anziche' 0/0. Il calendario vuoto mostra un messaggio e un link ad
@@ -573,6 +590,8 @@ Sequenza presente nel repo:
 | 0055 | Validazione dei CHECK dopo controllo delle date storiche; esecuzione riuscita confermata dall'utente |
 | 0056 | Ripristino esercizi manuali nascosti esplicitamente riselezionati |
 | 0057 | Programmi personali multipli con nome (`custom_programs`) |
+| 0058 | Video di riferimento per Pang Fa Po Chi 1 Tao |
+| 0059 | Forme studiate, spunte personali e lettura del programma completo |
 
 Stato applicazione DB:
 
@@ -642,6 +661,7 @@ Query files:
 | `plan.ts` | Piano utente |
 | `practice-log.ts` | Log oggi/settimana/note |
 | `progress.ts`, `practice-history.ts` | Ciclo, serie attuale, continuità e storico filtrabile |
+| `studied-forms.ts` | Forme del programma per disciplina, grado e spunta personale |
 | `push-notifications.ts` | Preferenze/subscription reminder |
 | `skills.ts` | Catalogo e skill detail |
 | `training-schedule.ts` | Schedule |
@@ -663,6 +683,7 @@ Action files:
 | `auth.ts` | Login, logout, reset/update/change password |
 | `calendar.ts` | Toggle completamento per data, pratica libera |
 | `custom-programs.ts` | Crea, rinomina, attiva ed elimina programmi personali (`0057`) |
+| `studied-forms.ts` | Segna e deseleziona le forme studiate, aggiorna Scuola e Progressi |
 | `federation-events.ts` | Opt-in/rimozione evento con auth, validazione e rilettura server |
 | `locale.ts` | Salvataggio lingua preferita account/cookie (`it`/`fr`) |
 | `news.ts` | Mark news seen |

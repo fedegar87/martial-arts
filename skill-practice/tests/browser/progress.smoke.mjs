@@ -28,6 +28,7 @@ const fonts = [...css.matchAll(/\.([^{}\s]+)\{--font-[^}]+\}/g)]
   .join(" ");
 const navigation = `
   export const useRouter = () => ({ replace: url=>window.renderHistory(url) });
+  export const redirect = () => { throw Error("Unexpected redirect") };
   export default function Link({href,prefetch,replace,scroll,onClick,...props}) {
     return <a href={href} {...props} onClick={e=>{
       onClick?.(e);
@@ -37,7 +38,10 @@ const navigation = `
 `;
 const fixture = `
   import {createRoot} from "react-dom/client";
-  import {NextIntlClientProvider} from "next-intl";
+  import {createTranslator, NextIntlClientProvider} from "next-intl";
+  import Library from "@/app/(app)/library/page";
+  import {StudiedForms} from "@/components/progress/StudiedForms";
+  import {studiedSummary} from "@/lib/studied-forms";
   import {PracticeHistoryPanel} from "@/components/progress/PracticeHistoryPanel";
   import {historyWindow, historyAccumulator, historyFilter} from "@/lib/practice-history";
   import it from "@/lib/i18n/it.json";
@@ -45,6 +49,34 @@ const fixture = `
   const root = createRoot(document.querySelector("main"));
   const locale = new URLSearchParams(location.search).get("locale") || "it";
   const empty = location.search.includes("empty");
+  const messages = locale==="it"?it:fr;
+  const profile = { assigned_level_shaolin:-1, assigned_level_taichi:1, plan_mode:"exam" };
+  const visible = [
+    { id:"base", name:"Shaolin 1 Lu", category:"forme", minimum_grade_value:6, video_url:"" },
+    { id:"next", name:"Shaolin 6 Lu", category:"forme", minimum_grade_value:-2, video_url:"https://youtu.be/abcd1234ABC" },
+    { id:"kick", name:"Tui Fa", category:"tui_fa", minimum_grade_value:6, video_url:"" },
+  ];
+  const locked = [1,2].map(n=>({id:"locked"+n,name:"Shuang Kuei "+n,category:"armi_forma",
+    name_italian:"Martelli doppi",minimum_grade_value:-4}));
+  const forms = [...visible.slice(0,2), ...locked, { id:"tai",minimum_grade_value:-1 }].map(skill=>({
+    skill_id:skill.id, studied:skill.id==="base"||skill.id==="locked1",
+    minimum_grade_value:skill.minimum_grade_value, discipline:skill.id==="tai"?"taichi":"shaolin"
+  }));
+  async function renderLibrary() {
+    const query = Object.fromEntries(new URLSearchParams(location.search));
+    const page = await Library({searchParams:Promise.resolve(query)});
+    root.render(<NextIntlClientProvider locale={locale} messages={messages} timeZone="Europe/Rome">
+      {page}
+    </NextIntlClientProvider>);
+  }
+  window.school = { visible, locked, forms, profile, tr:createTranslator({locale,messages,namespace:"ui"}),
+    async save(id, checked) {
+      if (location.search.includes("fail")) return false;
+      forms.find(f=>f.skill_id===id).studied=checked;
+      await renderLibrary();
+      return true;
+    }
+  };
   const skills = [
     ["Shaolin 1 Lu","forme"], ["Lien Pu Ch'uan 1 Lu","forme"], ["Tui Fa 1","tui_fa"],
     ["Pang Fa 1 Lu","armi_forma"], ["Po Chi 1 (Lu-Tao)","po_chi"], ["Chinna 1 (Lu-Tao)","chin_na"],
@@ -65,15 +97,16 @@ const fixture = `
         acc.add({date,skill_id:skill.id,skill,completed:true,reps_done:i%4});
       }
     }
-    const messages = locale==="it"?it:fr;
     root.render(<NextIntlClientProvider locale={locale} messages={messages} timeZone="Europe/Rome">
       <div className="space-y-4">
         <h1 className="text-3xl font-semibold">{messages.ui.progressPlural}</h1>
         <PracticeHistoryPanel history={acc.result()}/>
+        <StudiedForms summary={studiedSummary(forms,filter,profile)}/>
       </div>
     </NextIntlClientProvider>);
   };
-  window.renderHistory(location.href);
+  if(location.pathname==="/library")renderLibrary();
+  else window.renderHistory(location.href);
 `;
 const { outputFiles } = await build({
   stdin: { contents: fixture, loader: "tsx", resolveDir: app },
@@ -87,6 +120,19 @@ const { outputFiles } = await build({
     {
       name: "navigation",
       setup(builder) {
+        builder.onResolve({ filter: /^(next-intl\/server|@\/lib\/(actions\/studied-forms|queries\/.*))$/ },
+          args => ({ path: args.path, namespace: "school" }));
+        builder.onLoad({filter:/.*/,namespace:"school"},()=>({
+          contents: `
+            export const getTranslations=async()=>window.school.tr;
+            export const getCurrentProfile=async()=>window.school.profile;
+            export const getUserPlanItems=async()=>[];
+            export const listVisibleSkillsForDiscipline=async()=>window.school.visible;
+            export const listLockedSkillOutlineForDiscipline=async()=>window.school.locked;
+            export const getFormCurriculum=async()=>location.search.includes("beforeMigration")?null:window.school.forms;
+            export const setFormStudied=(id,checked)=>window.school.save(id,checked);
+          `
+        }));
         builder.onResolve({ filter: /^next\/(link|navigation)$/ }, (args) => ({
           path: args.path,
           namespace: "test",
@@ -159,6 +205,9 @@ try {
         `http://fixture.test/progress?period=2026&locale=${locale}`,
       );
       await button("Radar").waitFor();
+      const coverage = page.getByRole("progressbar");
+      assert.equal(await coverage.getAttribute("aria-valuemax"), "5");
+      assert.equal(await coverage.getAttribute("aria-valuenow"), "2");
       await page.evaluate(() => document.fonts.ready);
       await fit();
       if (width === 390) await snap(locale + "-bars");
@@ -169,6 +218,7 @@ try {
         await snap(locale + "-radar-" + width);
       await page.locator("select").selectOption("taichi");
       await page.locator('a[href*="discipline=taichi"]').first().waitFor();
+      assert.equal(await coverage.getAttribute("aria-valuemax"), "1");
       await fit();
       if (width === 320) await snap(locale + "-taichi");
       await page.locator('a[href*="period=2026-09"]').first().click();
@@ -185,6 +235,25 @@ try {
       await page.locator('a[href*="period=2025-08"]').first().click();
       await page.locator("#areas-heading").waitFor({ state: "hidden" });
       await fit();
+      await page.goto(`http://fixture.test/library?locale=${locale}`);
+      const first = button(/Shuang Kuei 1/);
+      const second = button(/Shuang Kuei 2/);
+      await first.waitFor();
+      await fit();
+      assert.equal(await page.locator("a button[aria-pressed], [aria-disabled] button").count(), 0);
+      assert.equal(await page.locator('a[href^="/skill/locked"]').count(), 0);
+      assert.equal(await page.locator("button[aria-pressed]").count(), 4);
+      assert.equal(await first.getAttribute("aria-pressed"), "true");
+      assert.equal(await second.getAttribute("aria-pressed"), "false");
+      if (width === 390) await snap(locale + "-school");
+      await second.click();
+      await page.locator('button[aria-label*="Kuei 2"][aria-busy=false][aria-pressed=true]').waitFor();
+      await first.focus();
+      await page.keyboard.press("Space");
+      await page.locator('button[aria-label*="Kuei 1"][aria-busy=false][aria-pressed=false]').waitFor();
+      await button(/Shaolin 6/).click();
+      await page.locator('button[aria-label*="Shaolin 6"][aria-busy=false][aria-pressed=true]').waitFor();
+      assert.equal(new URL(page.url()).pathname, "/library");
     }
   }
   await page.goto("http://fixture.test/progress?period=2026");
@@ -205,9 +274,22 @@ try {
   await page.goto("http://fixture.test/progress?empty");
   await page.locator('a[href="/today"]').waitFor();
   assert.equal(await page.locator("#areas-heading").count(), 0);
+  assert.equal(await page.getByRole("progressbar").getAttribute("aria-valuenow"), "2");
+  await page.goto("http://fixture.test/library?fail&q=Shuang+Kuai");
+  await button(/Shuang Kuei 2/).click();
+  await page.getByRole("alert").waitFor();
+  await page.locator('button[aria-label*="Kuei 2"][aria-busy=false]').waitFor();
+  assert.equal(await button(/Shuang Kuei 2/).getAttribute("aria-pressed"), "false");
+  await page.getByText("2 di 5 contenuti").waitFor();
+  await page.goto("http://fixture.test/library?withVideo=1");
+  await button(/Shaolin 6/).waitFor();
+  assert.equal(await page.locator("button[aria-pressed]").count(), 1);
+  await page.goto("http://fixture.test/library?beforeMigration");
+  await page.getByText("Shuang Kuei 1").waitFor();
+  assert.equal(await page.locator("button[aria-pressed]").count(), 0);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS · Progressi IT/FR, 5 larghezze, barre, radar, filtri, dettagli, calendario, tastiera e stati vuoti",
+    "PASS · Progressi e Scuola IT/FR, 5 larghezze, barre, radar, filtri, dettagli, stage, rollback e tastiera",
   );
 } finally {
   await browser.close();
