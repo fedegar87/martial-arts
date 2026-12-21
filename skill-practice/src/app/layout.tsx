@@ -2,46 +2,57 @@ import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
 import { brand, localizedBrand } from "@/lib/brand";
 import { APP_TIME_ZONE } from "@/lib/date";
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
-import {
-  Cormorant_Garamond,
-  Noto_Serif_TC,
-  Plus_Jakarta_Sans,
-  Space_Mono,
-  Spectral,
-} from "next/font/google";
 import "./globals.css";
 
-const displayFont = Cormorant_Garamond({
+const displayFont = localFont({
+  src: "./fonts/cormorant-garamond.woff2",
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400 700",
+  adjustFontFallback: "Times New Roman",
 });
 
-const bodyFont = Spectral({
+const bodyFont = localFont({
+  src: [
+    { path: "./fonts/spectral-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/spectral-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/spectral-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/spectral-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/spectral-400-italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/spectral-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/spectral-600-italic.woff2", weight: "600", style: "italic" },
+    { path: "./fonts/spectral-700-italic.woff2", weight: "700", style: "italic" },
+  ],
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  adjustFontFallback: "Times New Roman",
+  // Il preload di next/font si applica a tutti gli otto file della famiglia.
+  preload: false,
 });
 
-const labelFont = Plus_Jakarta_Sans({
+const labelFont = localFont({
+  src: "./fonts/plus-jakarta-sans.woff2",
   variable: "--font-label",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "500 700",
 });
 
-const monoFont = Space_Mono({
+const monoFont = localFont({
+  src: [
+    { path: "./fonts/space-mono-400.woff2", weight: "400" },
+    { path: "./fonts/space-mono-700.woff2", weight: "700" },
+  ],
   variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
+  preload: false,
 });
 
-const serifTcFont = Noto_Serif_TC({
+// Sottoinsieme per 豐泰 (brand), 丙午 e 學而不厭 (landing legacy).
+const serifTcFont = localFont({
+  src: "./fonts/noto-serif-tc-han.woff2",
   variable: "--font-serif-tc",
-  weight: ["500", "700"],
-  display: "swap",
+  weight: "500 700",
+  adjustFontFallback: false,
+  fallback: ["serif"],
   preload: false,
 });
 

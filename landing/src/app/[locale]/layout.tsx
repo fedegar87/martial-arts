@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Cormorant_Garamond,
-  Plus_Jakarta_Sans,
-  Spectral,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/lib/site-config";
 import { allowIndexing } from "@/lib/privacy";
 import { locales } from "@/i18n/locales";
@@ -11,25 +7,24 @@ import { pageLanguage, type LocaleParams } from "@/i18n/page";
 import "../globals.css";
 
 // Precaricati solo i due font del primo schermo; le etichette arrivano dopo.
-const displayFont = Cormorant_Garamond({
+const displayFont = localFont({
+  src: "../fonts/cormorant-garamond-600.woff2",
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["600"],
-  display: "swap",
+  weight: "600",
+  adjustFontFallback: "Times New Roman",
 });
 
-const bodyFont = Spectral({
+const bodyFont = localFont({
+  src: "../fonts/spectral-400.woff2",
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
+  weight: "400",
+  adjustFontFallback: "Times New Roman",
 });
 
-const labelFont = Plus_Jakarta_Sans({
+const labelFont = localFont({
+  src: "../fonts/plus-jakarta-sans.woff2",
   variable: "--font-label",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  display: "swap",
+  weight: "500 600",
   preload: false,
 });
 
