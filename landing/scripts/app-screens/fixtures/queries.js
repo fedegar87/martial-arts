@@ -1,3 +1,5 @@
+import { historyAccumulator, historyWindow } from "@/lib/practice-history";
+import { isFormCategory } from "@/lib/session-progress";
 import {
   getScheduledPlanItems,
   getScheduledSession,
@@ -93,11 +95,35 @@ export const listVisibleSkillOptionsForDiscipline =
   listVisibleSkillsForDiscipline;
 export const listLockedSkillOutlineForDiscipline = async (discipline) =>
   lockedOutline.filter((entry) => entry.discipline === discipline);
+export const getFormCurriculum = async () => {
+  const studied = new Set(planItems().map((item) => item.skill_id));
+  return [...skills, ...lockedOutline]
+    .filter((entry) => isFormCategory(entry.category))
+    .map(({ id, discipline, minimum_grade_value }) => ({
+      skill_id: id,
+      discipline,
+      minimum_grade_value,
+      studied: studied.has(id),
+    }));
+};
 export const listSkillsAtGrade = async () => [];
 export const listSkillsForExam = async () => [];
 export const getExamProgramById = async () => null;
 export const listExamProgramsForSchool = async () => [];
 export const getActiveCycleProgress = async () => cycleProgress();
+export const getPracticeHistory = async () => {
+  const days = calendarDays().filter((day) => day.practiced);
+  const range = historyWindow(undefined, days[0].date, todayKey());
+  const history = historyAccumulator(range, "all");
+  const items = planItems();
+  days.forEach(({ date }, index) => {
+    for (const offset of [0, 2]) {
+      const { skill } = items[(index + offset) % items.length];
+      history.add({ ...log(skill.id, date, 3, true), skill });
+    }
+  });
+  return history.result();
+};
 export const getGeneralProgress = async () => ({
   practicedDaysTotal: 46,
   currentStreak: 3,

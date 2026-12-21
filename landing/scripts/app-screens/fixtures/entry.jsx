@@ -23,7 +23,10 @@ const screens = {
     path: "/library",
     load: () => LibraryPage({ searchParams: Promise.resolve({ d: "taichi" }) }),
   },
-  progress: { path: "/progress", load: () => ProgressPage() },
+  progress: {
+    path: "/progress",
+    load: () => ProgressPage({ searchParams: Promise.resolve({}) }),
+  },
 };
 
 // Il renderer client non esegue i Server Component asincroni annidati

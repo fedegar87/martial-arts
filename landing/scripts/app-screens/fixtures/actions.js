@@ -32,6 +32,7 @@ export {
   noop as saveCustomSelectionFromForm,
   noop as savePracticeNote,
   noop as selectExam,
+  noop as setFormStudied,
   noop as setLocale,
   noop as setPracticeCompletionForDate,
   noop as setupTrainingSchedule,

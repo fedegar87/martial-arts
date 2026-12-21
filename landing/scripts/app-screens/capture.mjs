@@ -37,7 +37,7 @@ for (const name of selected) {
   if (!outputs.includes(name)) throw new Error(`Schermata sconosciuta: ${name}`);
 }
 
-const REQUIRED_FONTS = ["Cormorant Garamond", "Spectral", "Plus Jakarta Sans"];
+const REQUIRED_FONTS = ["--font-display", "--font-body", "--font-label"];
 
 const CONTENT_TYPES = {
   ".css": "text/css; charset=utf-8",
@@ -162,13 +162,17 @@ async function serveFile(response, root, relative) {
 }
 
 async function assertFontsLoaded(page, name) {
-  const loaded = await page.evaluate(async () => {
+  const missing = await page.evaluate(async (variables) => {
     await document.fonts.ready;
-    return [...document.fonts]
+    const styles = getComputedStyle(document.documentElement);
+    const loaded = [...document.fonts]
       .filter((font) => font.status === "loaded")
       .map((font) => font.family.replaceAll('"', ""));
-  });
-  const missing = REQUIRED_FONTS.filter((family) => !loaded.includes(family));
+    return variables.filter((variable) => {
+      const family = styles.getPropertyValue(variable).split(",")[0].trim();
+      return !family || !loaded.includes(family.replaceAll('"', ""));
+    });
+  }, REQUIRED_FONTS);
   if (missing.length > 0) {
     throw new Error(`${name}: font non caricati (${missing.join(", ")})`);
   }
@@ -256,7 +260,7 @@ try {
       await assertFontsLoaded(page, screen);
       if (screen === "library") {
         await page.evaluate(() => {
-          const lock = document.querySelector("section:has([aria-disabled=true]) > div > svg");
+          const lock = document.querySelector("section[aria-label] > div > svg.lucide-lock");
           const nav = document.querySelector(".app-nav");
           if (
             !lock ||
