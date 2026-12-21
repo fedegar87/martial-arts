@@ -165,6 +165,12 @@ Note:
 
 - `next dev` forza Webpack; Turbopack dev aveva dato problemi locali.
 - `next build` usa il comportamento standard di Next 16.
+- L’app e la landing caricano i WOFF2 con `next/font/local`. Ciascun
+  progetto Vercel include in `src/app/fonts/` i file necessari e le relative
+  licenze. Nessuna richiesta a Google Fonts durante la build. La CI esegue
+  entrambe le build. Noto Serif TC contiene soltanto `豐泰丙午學而不厭`.
+  Quando si cambiano gli ideogrammi aggiornare anche il sottoinsieme WOFF2
+  con il [parametro text di Google Fonts](https://developers.google.com/fonts/docs/css2#optimizing_your_font_requests).
 - `next-pwa` non e' installato.
 - `vercel.json` fissa la regione `fra1`; l'integrazione Git Vercel pubblica i
   push su `main`. Il blocco temporaneo usato durante P4/P5 e' stato rimosso.

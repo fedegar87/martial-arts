@@ -208,6 +208,7 @@ scelta iniziale dal browser e selettore persistente. Variabili e procedura in `l
 - shadcn preset usato: **Nova** (Lucide + Geist), base color: **neutral**
 - `npm run dev` forza `next dev --webpack`: Turbopack dev ha dato panic locale su `/login`; `npm run build` resta verde con Turbopack
 - Cache persistente Turbopack delle build disattivata (`turbopackFileSystemCacheForBuild: false`): il 2026-11-07 ha riutilizzato CSS obsoleto sia in locale sia su Vercel. La verifica pubblica del rilascio include i CSS effettivamente collegati dall'HTML.
+- Dal 2026-12-21 l'app e la landing usano `next/font/local` con file WOFF2 e licenze in `src/app/fonts/` in ciascuna radice di deploy. La CI esegue le due build di produzione. Dettagli su ideogrammi e sottoinsiemi in `docs/architecture.md`.
 - `next-pwa` **rimosso il 2026-06-02** (era fermo al Pages Router, incompatibile con App Router/Next 16, mai importato). Offline locale implementato con `public/sw.js` + `ServiceWorkerRegister`
 - Per breaking changes complete vedi `skill-practice/node_modules/next/dist/docs/01-app/`
 
