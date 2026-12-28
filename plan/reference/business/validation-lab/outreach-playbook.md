@@ -1,7 +1,7 @@
 # Outreach Playbook — Screening e Contatto Scuole Kung Fu Chang (Extra-FESK)
 
-**Status:** In pausa (strategia e screening salvati; invio fermo fino al raffinamento della bozza email da parte di Federico)  
-**Ultimo aggiornamento:** 2026-12-16  
+**Status:** Attivo (primo invio Binario 1 eseguito il 2026-12-28; template v2 confermato sul campo)  
+**Ultimo aggiornamento:** 2026-12-28  
 **Account mittente previsto:** `federico.garzia@gmail.com`  
 **Collegamenti:** [strategia-validazione-extra-fesk.md](strategia-validazione-extra-fesk.md) (validazione + micro-questionario 7 domande) · [candidati-outreach.md](candidati-outreach.md) (pool filtrato) · [interviste-tracker.md](interviste-tracker.md) (stato contatti e risposte) · [white-label-strategy.md](../../../white-label-strategy.md)
 
@@ -58,14 +58,14 @@ Gli screenshot italiani personalizzati per l'outreach (senza branding FESK, ~443
 - **Oggetto (sobrio, naturale):**
   `Un parere su una piccola app per allenarsi nella Scuola Chang`
 
-- **Corpo (versione approvata da Federico il 2026-12-28 + 3 schermate inline nel testo):**
+- **Corpo (versione finale v2 inviata da Federico il 2026-12-28 + 3 schermate inline nel testo):**
 
 ```text
 Buongiorno [Maestro Cognome / nome scuola],
 
-mi chiamo Federico e pratico Kung Fu della Scuola Chang. Le scrivo in modo del tutto informale, non per vendere nulla, ma perché [riferimento reale alla scuola, es. conosco il vostro sito e il canale YouTube dedicati agli insegnamenti del Maestro Chang Dsu Yao] e mi farebbe davvero piacere avere il parere di chi insegna la stessa scuola.
+mi chiamo Federico e pratico Kung Fu della Scuola Chang presso la FESK. Le scrivo in modo del tutto informale, non per vendere nulla, ma perché [riferimento reale alla scuola, es. conosco il vostro sito e il canale YouTube dedicati agli insegnamenti del Maestro Chang Dsu Yao] e mi farebbe davvero piacere avere il parere di chi insegna la stessa scuola da tanti anni.
 
-Da allievo ho sempre fatto fatica a tenere in ordine il ripasso tra una lezione e l'altra, oppure dopo uno stage dove si era imparata una forma nuova.
+Da allievo ho sempre voluto uno strumento per il ripasso tra una lezione e l'altra, oppure dopo uno stage dove si era imparata una forma nuova.
 
 Per risolvere questo problema per me ho iniziato a sviluppare una piccola app per il telefono: raccoglie il programma diviso per grado, tiene insieme video di riferimento e note del maestro, e propone cosa ripassare nei giorni in cui ci si allena.
 

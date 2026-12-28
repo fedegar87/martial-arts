@@ -35,6 +35,7 @@ Pool prospect da cui pescare nuovi lead: `candidati-outreach.md` (~30 scuole, pe
 | 1 | Kung Fu Chang "Lao Kuan" (Arco, TN) | istruttori (champion) + scuola (buyer) | email | info@kungfulaokuan.it | 2026-06-27 | contattato | attendere risposta; se nulla ~10gg, sollecito o tel 348 3710985 | - |
 | 2 | Kung Fu Chang Kun Lun (Verona) | scuola / istruttori | email | (da recuperare) | 2026-06-27 | contattato | attendere risposta; completare contatto | - |
 | 3 | Associazione con sito in sviluppo | istruttore (champion) | chat | (privato) | 2026-06-27 | intervista fatta (chat, parziale) | trasformare in intervista a voce; approfondire protezione contenuti (A-NEW1) | session-3 §6 |
+| 4 | Scuola Arti Marziali Milano (M° Santini / M° Annoni) | maestri / scuola (champion + buyer) | email (3 schermate inline, v2) | info@artimarzialimilano.com | 2026-12-28 | contattato | attendere risposta; se nulla entro ~2027-01-08 (8–10gg lav.), 1 solo sollecito cortese nel thread | - |
 
 Nota: lignaggio comune (scuola Chang) usato come gancio con Lao Kuan e Kun Lun.
 
