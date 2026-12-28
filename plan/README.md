@@ -19,6 +19,7 @@
 - [Business e validazione](reference/business/), inclusi la
   [strategia di monetizzazione](reference/business/monetization-strategy.md)
   (da rivalutare dopo l'uso operativo reale), la
+  [mappatura e stima del mercato Kung Fu Chang (IT + EU)](reference/business/mappatura-mercato-kung-fu-chang.md), la
   [strategia di validazione extra-FESK + micro-questionario](reference/business/validation-lab/strategia-validazione-extra-fesk.md)
   e il [playbook di screening e outreach scuole Chang](reference/business/validation-lab/outreach-playbook.md).
 
