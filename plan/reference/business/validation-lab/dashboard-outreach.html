@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kung Fu Chang — Dashboard Mercato &amp; CRM Scuole</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #0d0c0a; --content: #161411; --card: #1a1713; --border: #2e2922;
+      --foreground: #f2ece1; --muted-foreground: #a39784; --primary: #cca74b; --primary-foreground: #12100c;
+      --success: #4ade80; --warning: #f59e0b; --error: #f87171;
+      --chart-1: #cca74b; --chart-2: #60a5fa; --chart-3: #34d399; --chart-4: #c084fc; --chart-5: #fb923c; --chart-6: #f472b6;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8f7f4; --content: #efece6; --card: #ffffff; --border: #e0dbd1;
+        --foreground: #1a1815; --muted-foreground: #665e52; --primary: #9a7420; --primary-foreground: #ffffff;
+        --success: #16a34a; --warning: #d97706; --error: #dc2626;
+        --chart-1: #9a7420; --chart-2: #2563eb; --chart-3: #059669; --chart-4: #7c3aed; --chart-5: #ea580c; --chart-6: #db2777;
+      }
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .scenario-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+    .region-bubble {
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .region-bubble:hover { transform: scale(1.12); }
+    .tabular { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-5">
+
+    <!-- Header & Scenario Controls -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1 min-w-0">
+        <p class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">
+          Skill Practice · Validazione &amp; Dossier Mercato
+        </p>
+        <h1 class="text-xl sm:text-2xl font-semibold tracking-tight">
+          Kung Fu Chang — CRM Scuole &amp; Bacino d'Utenza (IT + EU)
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Gestione contatti extra-FESK (inviate, bozze pronte, da scrivere, note, follow-up) integrata con la mappatura statistica per regione, città ed Europa.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-start md:items-end gap-1.5 shrink-0">
+        <span class="text-xs text-[var(--muted-foreground)]">Scenario stima mercato</span>
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 text-xs" role="group" aria-label="Scenario di stima">
+          <button type="button" data-scenario="prudenziale" aria-pressed="false" class="scenario-btn px-3 py-1.5 rounded-md font-medium transition-colors text-[var(--foreground)]">Prudenziale</button>
+          <button type="button" data-scenario="centrale" aria-pressed="true" class="scenario-btn px-3 py-1.5 rounded-md font-medium transition-colors text-[var(--foreground)]">Centrale</button>
+          <button type="button" data-scenario="esteso" aria-pressed="false" class="scenario-btn px-3 py-1.5 rounded-md font-medium transition-colors text-[var(--foreground)]">Esteso</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist" aria-label="Sezioni dashboard">
+      <button type="button" role="tab" data-tab="crm" aria-selected="true" class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium transition-colors">
+        1. CRM &amp; Contatti Scuole
+      </button>
+      <button type="button" role="tab" data-tab="regioni" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium transition-colors">
+        2. Regioni d'Italia
+      </button>
+      <button type="button" role="tab" data-tab="citta" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium transition-colors">
+        3. Città d'Italia
+      </button>
+      <button type="button" role="tab" data-tab="europa" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium transition-colors">
+        4. Macro-Regioni &amp; Europa
+      </button>
+      <button type="button" role="tab" data-tab="rami" aria-selected="false" class="tab-btn px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium transition-colors">
+        5. Rami &amp; Dossier TAM/SAM/SOM
+      </button>
+    </nav>
+
+    <!-- TAB 1: CRM & CONTATTI SCUOLE -->
+    <section id="panel-crm" class="space-y-4">
+      <!-- Status Quick-Filter KPI Strip -->
+      <div id="crm-kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+
+      <!-- CRM Toolbar -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="crm-search" type="search" placeholder="Cerca scuola, maestro, città, email, note..." class="text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-1.5 w-60 max-w-full" />
+            <select id="crm-status-filter" class="text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5">
+              <option value="all">Tutti gli stati</option>
+              <option value="attive">Solo pipeline attiva (no escluse)</option>
+              <option value="contattato">Contattate</option>
+              <option value="bozza_pronta">Bozze pronte in Gmail</option>
+              <option value="da_contattare">Da contattare</option>
+              <option value="risposta">Risposta / Intervista</option>
+              <option value="da_confermare">Da confermare (ex-FESK)</option>
+              <option value="escluse">Escluse (FESK / Non-Chang)</option>
+            </select>
+            <select id="crm-tier-filter" class="text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5">
+              <option value="all">Tutti i Tier</option>
+              <option value="Tier A">Tier A (priorità alta)</option>
+              <option value="Tier B">Tier B (seconda ondata)</option>
+              <option value="Tier C">Tier C (form/social/da arricchire)</option>
+              <option value="Federazione">Federazione</option>
+              <option value="Da confermare">Da confermare</option>
+              <option value="Esclusa">Esclusa</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <button type="button" id="btn-add-school" class="px-3 py-1.5 rounded-lg font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">+ Aggiungi scuola</button>
+            <button type="button" id="btn-export-json" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium">Esporta JSON</button>
+            <label class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium cursor-pointer">
+              Importa JSON
+              <input id="input-import-json" type="file" accept=".json" class="hidden" />
+            </label>
+            <button type="button" id="btn-reset-crm" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)]" title="Ripristina i dati base salvati nel repository">Ripristina base</button>
+          </div>
+        </div>
+
+        <div id="crm-save-banner" class="hidden text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] flex items-center justify-between gap-2">
+          <span id="crm-save-msg">Modifiche salvate nel browser (localStorage). Usa "Esporta JSON" quando vuoi sincronizzarle nel repository.</span>
+          <button type="button" id="btn-dismiss-banner" class="underline text-[var(--foreground)]">OK</button>
+        </div>
+
+        <!-- Add School Form (collapsible) -->
+        <form id="add-school-form" class="hidden rounded-lg border border-[var(--primary)] bg-[var(--background)] p-3.5 space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">Aggiungi nuova scuola al CRM</h3>
+            <button type="button" id="btn-cancel-add" class="text-[var(--muted-foreground)] underline">Chiudi</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <input name="name" required placeholder="Nome scuola / ASD *" class="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5" />
+            <input name="city" required placeholder="Città e Provincia *" class="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5" />
+            <input name="region" required placeholder="Regione *" class="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5" />
+            <input name="contact" placeholder="Maestro / Referente" class="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5" />
+            <input name="email" placeholder="Email / canale" class="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5" />
+            <input name="branch" placeholder="Ramo (FEIK, FKTL, Storica...)" class="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5" />
+            <select name="tier" class="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5">
+              <option value="Tier A">Tier A</option>
+              <option value="Tier B" selected>Tier B</option>
+              <option value="Tier C">Tier C</option>
+              <option value="Da confermare">Da confermare</option>
+              <option value="Esclusa">Esclusa</option>
+            </select>
+            <select name="status" class="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5">
+              <option value="da_contattare" selected>Da contattare</option>
+              <option value="bozza_pronta">Bozza pronta</option>
+              <option value="contattato">Contattato</option>
+              <option value="da_confermare">Da confermare</option>
+              <option value="esclusa_fesk">Esclusa (FESK)</option>
+              <option value="esclusa_non_chang">Esclusa (Non-Chang)</option>
+            </select>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input name="notes" placeholder="Note utili (es. canali, sito, video, storia, follow-up...)" class="flex-1 rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5" />
+            <button type="submit" class="px-4 py-1.5 rounded-md font-medium bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">Salva nel CRM</button>
+          </div>
+        </form>
+
+        <!-- School List -->
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-1">
+          <span id="crm-count">—</span>
+          <span>Clicca "Note / Modifica" su una scuola per aggiornare data invio, follow-up o dettagli</span>
+        </div>
+        <div id="crm-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- MARKET KPI STRIP (shown on Market tabs 2-5) -->
+    <section id="market-kpis" class="hidden grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Indicatori mercato">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1">
+        <p class="text-xs text-[var(--muted-foreground)]">Praticanti attivi (IT + EU)</p>
+        <p id="kpi-practitioners" class="text-2xl font-semibold tabular">—</p>
+        <p id="kpi-practitioners-sub" class="text-xs text-[var(--muted-foreground)] tabular">—</p>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1">
+        <p class="text-xs text-[var(--muted-foreground)]">Sedi / Corsi stimati</p>
+        <p id="kpi-sites" class="text-2xl font-semibold tabular">—</p>
+        <p class="text-xs text-[var(--muted-foreground)] tabular">92 verificati online (81 IT · 11 EU)</p>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1">
+        <p class="text-xs text-[var(--muted-foreground)]">Copertura geografica</p>
+        <p class="text-2xl font-semibold tabular">13 reg. · 6 paesi</p>
+        <p class="text-xs text-[var(--muted-foreground)]">IT + FR già coperti al 100% dall'app</p>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1">
+        <p class="text-xs text-[var(--muted-foreground)]">SAM Beachhead Chang</p>
+        <p id="kpi-sam" class="text-2xl font-semibold tabular">—</p>
+        <p id="kpi-som" class="text-xs text-[var(--muted-foreground)] tabular">—</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: REGIONI D'ITALIA -->
+    <section id="panel-regioni" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold">Mappa distribuzione regionale</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Clicca un cerchio per il dettaglio di città e rami</p>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">Italia + RSM</span>
+          </div>
+
+          <div class="w-full flex justify-center">
+            <svg id="italy-map" viewBox="0 0 380 430" class="w-full max-w-[350px] h-auto" role="img" aria-label="Mappa proporzionale delle scuole Kung Fu Chang in Italia">
+              <path d="M95,48 L125,38 L168,36 L212,44 L245,58 L242,74 L212,84 L208,105 L222,126 L235,148 L248,168 L266,192 L298,214 L328,236 L340,256 L325,264 L304,248 L292,262 L294,284 L282,306 L268,332 L254,344 L246,326 L254,298 L264,274 L252,256 L232,238 L210,224 L190,204 L168,184 L152,162 L138,136 L124,116 L96,122 L78,108 L72,84 L82,62 Z"
+                fill="var(--content)" stroke="var(--border)" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M188,354 L244,346 L236,386 L204,378 L184,366 Z"
+                fill="var(--content)" stroke="var(--border)" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M96,232 L122,234 L126,282 L114,310 L92,304 L88,266 Z"
+                fill="var(--content)" stroke="var(--border)" stroke-width="1.5" stroke-linejoin="round" />
+              <g id="italy-bubbles"></g>
+            </svg>
+          </div>
+          <div id="region-detail" class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs space-y-1.5"></div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold">Classifica per Regione (Sedi &amp; Praticanti stimati)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Barra piena = sedi verificate · barra chiara = stima totale</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:var(--chart-1)"></span>Verificate</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block opacity-35" style="background:var(--chart-1)"></span>Stima totale</span>
+            </div>
+          </div>
+          <div id="region-bars" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CITTA D'ITALIA -->
+    <section id="panel-citta" class="hidden space-y-4">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-semibold">Statistiche per Città / Polo in Italia</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Filtra per ramo/federazione o cerca una città</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="city-region-filter" class="text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5">
+              <option value="all">Tutte le regioni</option>
+            </select>
+            <input id="city-search" type="search" placeholder="Cerca città o scuola..." class="text-xs rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5 w-44" />
+          </div>
+        </div>
+        <div id="branch-chips" class="flex flex-wrap gap-1.5 text-xs"></div>
+        <div id="city-chart" class="space-y-2 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MACRO-REGIONI & EUROPA -->
+    <section id="panel-europa" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-semibold">Diffusione Europea del Lignaggio Chang</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Evidenziati i paesi già coperti dall'app bilingue IT / FR</p>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg id="europe-map" viewBox="0 0 460 320" class="w-full min-w-[320px] h-auto" role="img" aria-label="Mappa europea delle scuole Kung Fu Chang">
+              <rect x="0" y="0" width="460" height="320" rx="10" fill="var(--background)" />
+              <path d="M36,210 L102,204 L106,262 L44,268 Z" fill="var(--content)" stroke="var(--border)" stroke-width="1.2" />
+              <path d="M98,142 L166,136 L176,198 L104,204 Z" fill="var(--content)" stroke="var(--border)" stroke-width="1.2" />
+              <path d="M150,108 L182,106 L184,136 L148,138 Z" fill="var(--content)" stroke="var(--border)" stroke-width="1.2" />
+              <path d="M170,164 L204,162 L206,184 L172,186 Z" fill="var(--content)" stroke="var(--border)" stroke-width="1.2" />
+              <path d="M180,186 L228,186 L258,246 L240,282 L212,248 L184,210 Z" fill="var(--content)" stroke="var(--border)" stroke-width="1.4" />
+              <path d="M184,104 L256,102 L262,166 L184,164 Z" fill="var(--content)" stroke="var(--border)" stroke-width="1.2" />
+              <path d="M286,24 L334,28 L328,96 L282,92 Z" fill="var(--content)" stroke="var(--border)" stroke-width="1.2" />
+              <path d="M306,174 L382,172 L386,222 L310,224 Z" fill="var(--content)" stroke="var(--border)" stroke-width="1.2" />
+              <g stroke="var(--border)" stroke-dasharray="3 3" stroke-width="1.2" opacity="0.7">
+                <line x1="214" y1="220" x2="136" y2="168" />
+                <line x1="214" y1="220" x2="166" y2="122" />
+                <line x1="214" y1="220" x2="308" y2="60" />
+                <line x1="214" y1="220" x2="346" y2="198" />
+                <line x1="214" y1="220" x2="188" y2="174" />
+                <line x1="214" y1="220" x2="74" y2="236" />
+              </g>
+              <g id="europe-bubbles"></g>
+            </svg>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-xs text-[var(--muted-foreground)] pt-1">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--chart-1)"></span>App già localizzata (IT / FR)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--chart-3)"></span>Rete via federazioni IT</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--chart-5)"></span>Stage / gruppi locali</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-4">
+          <div>
+            <h2 class="text-sm font-semibold">Ripartizione per Macro-Regione (Italia &amp; Europa)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Quota percentuale del bacino complessivo Chang</p>
+          </div>
+          <div id="macro-bars" class="space-y-3"></div>
+          <div class="pt-3 border-t border-[var(--border)] space-y-2">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Dettaglio Paesi Extra-Italia</h3>
+            <div id="europe-table" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: RAMI & DOSSIER TAM/SAM/SOM -->
+    <section id="panel-rami" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-semibold">I 6 Rami Storici della Scuola Chang in Italia</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Confronto per numero di sedi verificate vs stima complessiva</p>
+          </div>
+          <div id="branches-bars" class="space-y-3"></div>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <h2 class="text-sm font-semibold">Ancore Metodologiche (Benchmark Reali)</h2>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-center justify-between py-1.5 border-b border-[var(--border)]">
+                <span class="text-[var(--muted-foreground)]">CONI FIWuK 2024 (103 ASD · 3.076 tess.)</span>
+                <span class="font-semibold tabular">29,9 / ASD</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 border-b border-[var(--border)]">
+                <span class="text-[var(--muted-foreground)]">CONI FIWuK media 2022–2024</span>
+                <span class="font-semibold tabular">24,4 / ASD</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5">
+                <span class="text-[var(--muted-foreground)]">Dato reale FESK (~15 sedi · ~200 prat.)</span>
+                <span class="font-semibold tabular">13–15 / sede</span>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+            <h2 class="text-sm font-semibold">Scala Economica Dossier (TAM → SAM → SOM)</h2>
+            <div id="funnel-box" class="space-y-2.5 text-xs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--border)] flex flex-col sm:flex-row justify-between gap-2">
+      <span>Fonte: CRM &amp; mappatura Validation Lab (aggiornato 28/12/2026) + CONI "I Numeri dello Sport" 2022–2024.</span>
+      <span>File permanente nel repo: plan/reference/business/validation-lab/dashboard-outreach.html</span>
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "skill_practice_chang_crm_v1";
+
+    const STATUS_META = {
+      contattato:         { label: "Contattato",          color: "var(--chart-1)", group: "contattato" },
+      bozza_pronta:       { label: "Bozza in Gmail",      color: "var(--warning)", group: "bozza_pronta" },
+      da_contattare:      { label: "Da contattare",       color: "var(--chart-2)", group: "da_contattare" },
+      risposta:           { label: "Risposta ricevuta",   color: "var(--success)", group: "risposta" },
+      intervista_fissata: { label: "Intervista fissata",  color: "var(--success)", group: "risposta" },
+      intervista_fatta:   { label: "Intervista fatta",    color: "var(--success)", group: "risposta" },
+      da_confermare:      { label: "Da confermare",       color: "var(--chart-5)", group: "da_confermare" },
+      non_interessata:    { label: "Non interessata",     color: "var(--muted-foreground)", group: "escluse" },
+      esclusa_fesk:       { label: "Esclusa (FESK)",      color: "var(--error)", group: "escluse" },
+      esclusa_non_chang:  { label: "Esclusa (Non-Chang)", color: "var(--muted-foreground)", group: "escluse" }
+    };
+
+    const INITIAL_SCHOOLS = [
+      // CONTATTATE & INTERVISTE
+      { id: "sam-milano", name: "Scuola Arti Marziali Milano", city: "Milano", region: "Lombardia", contact: "M° Alfredo Santini / M° Carlo Annoni", branch: "Scuole Storiche", tier: "Tier A", status: "contattato", email: "info@artimarzialimilano.com", site: "https://www.artimarzialimilano.com/chang-dsu-yao", sentDate: "2026-12-28", nextAction: "Attendere risposta; 1 solo sollecito intorno al 2027-01-08", notes: "Inviata mail v2 con 3 schermate inline (Shaolin 1° Chi->Chieh, Shaolin 1 Lu, Home). Scuola storica Chang dal 1978, canale YouTube @artimarzialimilano." },
+      { id: "lao-kuan", name: "Kung Fu Chang 'Lao Kuan'", city: "Arco / Ponte Arche (TN)", region: "Trentino-Alto Adige", contact: "Piero Sala, Claudio Giovanazzi, Giovanni Togni", branch: "Scuole Storiche", tier: "Tier A", status: "contattato", email: "info@kungfulaokuan.it", site: "", sentDate: "2026-06-27", nextAction: "Eventuale sollecito o tel 348 3710985", notes: "Già contattata nella prima ondata Validation Lab." },
+      { id: "kun-lun", name: "Kung Fu Chang Kun Lun", city: "Verona", region: "Veneto", contact: "Istruttori Kun Lun", branch: "Scuole Storiche", tier: "Tier B", status: "contattato", email: "(da completare)", site: "", sentDate: "2026-06-27", nextAction: "Completare recapito diretto / verificare risposta", notes: "Contattata nella prima ondata Validation Lab." },
+      { id: "assoc-i0", name: "Associazione (Intervista I0)", city: "Privato", region: "Italia", contact: "Istruttore (champion)", branch: "Rete Chang", tier: "Tier A", status: "intervista_fatta", email: "(chat privata)", site: "", sentDate: "2026-06-27", nextAction: "Trasformare in call a voce; approfondire anti-leak video", notes: "Evidenza chiave emersa: video dispersi + paura del leak (P0-6 / VP6)." },
+
+      // BOZZE PRONTE IN GMAIL
+      { id: "kuoshu-prato", name: "Kuoshu.net — Scuola KF Chang Prato", city: "Prato (+5 sedi)", region: "Toscana", contact: "M° Claudio Manenti", branch: "FEIK", tier: "Tier A", status: "bozza_pronta", email: "wushu@kuoshu.net", site: "https://www.kuoshu.net/kung-fu-chang/", sentDate: "", nextAction: "Inviare bozza Gmail v2 (3 schermate inline)", notes: "6 sedi in Toscana, passaggi di grado espliciti, YouTube + IG. Bozza pronta in Gmail (r-4921885124006824423)." },
+      { id: "nei-ching", name: "Scuola Nei Ching", city: "Torino / Ciriè / Rivoli (+ Finlandia)", region: "Piemonte", contact: "M° Sergio Volpiano", branch: "Scuole Storiche", tier: "Tier A", status: "bozza_pronta", email: "infoneiching@gmail.com", site: "https://www.kungfuchang.it/", sentDate: "", nextAction: "Inviare bozza Gmail v2 (3 schermate inline)", notes: "Usa gradi Chi e Chieh su Shaolin + Tai Chi, più sedi anche in Finlandia. Bozza pronta in Gmail (r19664247713166259)." },
+      { id: "il-sole-lecce", name: "Scuola Arti Orientali 'IL SOLE' A.S.D.", city: "Lecce (Salento)", region: "Puglia (Salento)", contact: "Linea M° Luciano Corsano / M° Ignazio Cuturello", branch: "Scuole Storiche", tier: "Tier A", status: "bozza_pronta", email: "info@il-sole.it", site: "https://il-sole.it/", sentDate: "", nextAction: "Inviare bozza Gmail v2 al 'voi' (3 schermate inline)", notes: "Storica scuola Chang del Salento attiva dal 1980, programma completo Chang. Bozza pronta in Gmail (r-5922729110778401376)." },
+      { id: "shen-kuan", name: "A.S.D. Shen Kuan", city: "Verona", region: "Veneto", contact: "M° Marco Faedda", branch: "Scuole Storiche", tier: "Tier B", status: "bozza_pronta", email: "mfaedda68@gmail.com", site: "https://www.shenkuan.it/la-scuola-chang/", sentDate: "", nextAction: "Inserire link Tally nella bozza questionario (o passare a mail v2)", notes: "Attiva dal 2002, Shaolin + Tai Chi Chang, cinture esplicite. Bozza micro-questionario pronta (r-4388254802787739415)." },
+
+      // TIER A DA CONTATTARE
+      { id: "shierli-vr", name: "Accademia ShierLi A.S.D.", city: "Verona (3 sedi)", region: "Veneto", contact: "Enrico Dal Forno / Federico Pighi (lignaggio M° Ghezzi)", branch: "FKTL", tier: "Tier A", status: "da_contattare", email: "info@shierli.it", site: "https://www.shierli.it/", sentDate: "", nextAction: "Preparare bozza v2 nel prossimo batch", notes: "3 sedi a Verona (Borgo Roma, Venezia, Trento), programma tradizionale Chang/FKTL. Tel: 347 5620479 / 340 3470996." },
+      { id: "wu-kuan", name: "Wu Kuan Kung Fu", city: "Pavia & Milano", region: "Lombardia", contact: "M° Andrea Baldi", branch: "FEIK", tier: "Tier A", status: "da_contattare", email: "info.pavia@wukuankungfu.it", site: "https://www.feikasd.it/", sentDate: "", nextAction: "Preparare bozza v2 nel prossimo batch", notes: "Attiva su due sedi (anche info.milano@wukuankungfu.it), rete FEIK." },
+
+      // TIER B DA CONTATTARE
+      { id: "kf-chang-pavia", name: "Scuola Kung Fu Chang Pavia", city: "Pavia", region: "Lombardia", contact: "M° Fulvio Boccalari", branch: "Scuole Storiche", tier: "Tier B", status: "da_contattare", email: "info@scuolakungfuchang.it", site: "https://www.scuolakungfuchang.it/", sentDate: "", nextAction: "Batch Tier B (questionario o mail v2)", notes: "Maestri allievi diretti Chang, gradi Chieh/cinture, sito + WhatsApp." },
+      { id: "chih-jou", name: "A.S.D. Chih Jou", city: "Cuneo", region: "Piemonte", contact: "M° Massimo Panero", branch: "Scuole Storiche", tier: "Tier B", status: "da_contattare", email: "asdchihjou.kungfu@gmail.com", site: "https://www.kungfuchangcuneo.it/", sentDate: "", nextAction: "Batch Tier B", notes: "Sito proprio, corsi adulti e bambini. Tel: 328 0149102." },
+      { id: "5-elementi", name: "A.S.D. L'arte dei 5 elementi", city: "Torino", region: "Piemonte", contact: "Mastroianni", branch: "Scuole Storiche", tier: "Tier B", status: "da_contattare", email: "lartedei5elementi@libero.it", site: "https://www.kungfuscuolachang.it/elenco-palestre/", sentDate: "", nextAction: "Batch Tier B", notes: "In elenco ufficiale Scuola Kung Fu Chang. Tel: 011 3184330." },
+      { id: "passi-pace", name: "A.S.D. Passi di Pace", city: "Torino", region: "Piemonte", contact: "Andrea Vanara", branch: "Scuole Storiche", tier: "Tier B", status: "da_contattare", email: "info@passidipace.com", site: "https://www.kungfuscuolachang.it/elenco-palestre/", sentDate: "", nextAction: "Batch Tier B", notes: "Sito proprio, elenco Scuola Chang. Tel: 339 3336696." },
+      { id: "pinerolo", name: "Scuola Arti Orientali Pinerolo", city: "Pinerolo (TO)", region: "Piemonte", contact: "Musso / Balda", branch: "Scuole Storiche", tier: "Tier B", status: "da_contattare", email: "scuolaartiorientali@libero.it", site: "https://www.scuolaartiorientali.info/", sentDate: "", nextAction: "Batch Tier B", notes: "Pagina didattica sul lignaggio Chang." },
+      { id: "sette-stelle", name: "A.S.D. Le Sette Stelle", city: "Livorno", region: "Toscana", contact: "Migli / Tria", branch: "Scuole Storiche", tier: "Tier B", status: "da_contattare", email: "kungfulesettestelle@gmail.com", site: "https://www.kungfuscuolachang.it/elenco-palestre/", sentDate: "", nextAction: "Batch Tier B", notes: "FB + IG attivi. Tel: 320 8518470." },
+      { id: "alberino-siena", name: "G.S. Alberino 1949 (Corso Kung Fu)", city: "Siena", region: "Toscana", contact: "Istr. Alessandro Sani", branch: "FEIK", tier: "Tier B", status: "da_contattare", email: "chang_66@yahoo.it", site: "https://www.feikasd.it/", sentDate: "", nextAction: "Batch Tier B", notes: "Sede FEIK in Toscana." },
+      { id: "rivoli", name: "A.S.D. KF Chang Rivoli", city: "Rivoli (TO)", region: "Piemonte", contact: "Andrione", branch: "Scuole Storiche", tier: "Tier B", status: "da_contattare", email: "kungfuchangrivoli@tiscali.it", site: "https://www.kungfuscuolachang.it/elenco-palestre/", sentDate: "", nextAction: "Batch Tier B", notes: "Presenza FB, elenco Scuola Chang. Tel: 334 9976155." },
+      { id: "camporosso", name: "KF Studio Camporosso", city: "Camporosso (IM)", region: "Liguria", contact: "Giulio Marchetti", branch: "Scuole Storiche", tier: "Tier B", status: "da_contattare", email: "giulio.marchetti@live.com", site: "https://www.kungfuscuolachang.it/elenco-palestre/", sentDate: "", nextAction: "Batch Tier B", notes: "Unica sede Chang mappata in Liguria. Tel: 342 7350384." },
+      { id: "crt-milano", name: "Centro Ricerche Tai Chi (CRT)", city: "Milano / Venezia (+10 sedi)", region: "Lombardia", contact: "Fond. M° Franco Mescola", branch: "CRT Tai Chi", tier: "Tier B", status: "da_contattare", email: "comunicazionecrt@gmail.com", site: "https://www.taichi.it/", sentDate: "", nextAction: "Valutare messaggio focalizzato su T'ai Chi", notes: "Focus T'ai Chi stile Chang + Chi Kung, ~10 sedi tra Veneto, Lombardia, Toscana, Roma." },
+      { id: "tao-shin-lecce", name: "Tao Shin — La Via del Cuore", city: "Lecce (Salento)", region: "Puglia (Salento)", contact: "Istr. Riccardo Zappatore", branch: "Scuole Storiche", tier: "Tier B", status: "da_contattare", email: "taoshin.laviadelcuore@gmail.com", site: "https://www.taoshin.it/", sentDate: "", nextAction: "Batch Tier B (dopo Il Sole)", notes: "Formato con M° Corsano, Fassi e Cuturello. Anche WhatsApp 380 6570998." },
+
+      // FEDERAZIONE
+      { id: "feik-centrale", name: "FEIK — Federazione Europea Italiana Kung Fu", city: "Nazionale (8+ regioni)", region: "Emilia-Romagna (+ RSM)", contact: "Segreteria / Consiglio Direttivo", branch: "FEIK", tier: "Federazione", status: "da_contattare", email: "feik@scuolachang.it", site: "https://www.feikasd.it/", sentDate: "", nextAction: "Contattare solo dopo 3–5 feedback da singole scuole", notes: "Rete nazionale con ~24 sedi verificate (Bologna, Prato, Abruzzo, Umbria, Vicenza, Cagliari, San Marino)." },
+
+      // TIER C (form/social/da arricchire)
+      { id: "yin-yang-lodi", name: "A.S.D. KF Chang Yin-Yang", city: "Lodi", region: "Lombardia", contact: "M° Fornasari", branch: "FKTL", tier: "Tier C", status: "da_contattare", email: "(solo form sito / tel)", site: "https://www.kungfulodi.it/", sentDate: "", nextAction: "Contatto via form sito o tel 333 5970725", notes: "ATTENZIONE: non usare gabricleo@gmail.com (è della Safeguarding Policy)." },
+      { id: "borrescio-lecce", name: "Kung Fu Lecce — M° Alessandro Borrescio", city: "Lecce (Salento)", region: "Puglia (Salento)", contact: "M° Alessandro Borrescio", branch: "Scuole Storiche", tier: "Tier C", status: "da_contattare", email: "(canale YouTube)", site: "", sentDate: "", nextAction: "Recuperare email/contatto dal canale YouTube", notes: "Allievo linea M° Corsano / Chang, canale YouTube attivo con forme." },
+      { id: "segrate-vallecamonica", name: "KF Segrate / Shaolin Vallecamonica / Feng-Huang Lodi", city: "Segrate / Brescia / Lodi", region: "Lombardia", contact: "Da verificare", branch: "FEIK / FKTL", tier: "Tier C", status: "da_contattare", email: "(da recuperare sui siti)", site: "https://www.kungfusegrate.it/", sentDate: "", nextAction: "Estrarre email dirette nella prossima ondata di screening", notes: "Scoperte durante la mappatura mercato: kungfusegrate.it, shaolinvallecamonica.it, fenghuang-lodi.it, taichibrescia.com." },
+      { id: "lazzerini-re", name: "M° Enrico Lazzerini", city: "Reggio Emilia", region: "Emilia-Romagna (+ RSM)", contact: "M° Enrico Lazzerini", branch: "Scuole Storiche", tier: "Tier C", status: "da_contattare", email: "(da recuperare)", site: "", sentDate: "", nextAction: "Recuperare recapito email diretto", notes: "Allievo diretto del M° Chang dal 1976." },
+      { id: "apamc-paris", name: "A.P.A.M.C. / Kung Fu Chang Paris", city: "Parigi (Francia)", region: "Europa (FR)", contact: "Rete Chang Francia", branch: "Estero (FR)", tier: "Tier C", status: "da_contattare", email: "(via kungfuchang.fr)", site: "https://www.kungfuchang.fr/", sentDate: "", nextAction: "Valutare ondata francofona (app FR già pronta)", notes: "Hub principale Scuola Chang in Francia; c'è anche Kung Fu Chang Bruxelles (Belgio)." },
+
+      // DA CONFERMARE (EX-FESK / CONFINE)
+      { id: "fiore-pruno", name: "A.S.D. Il Fiore di Pruno — Mei Hua", city: "Bovisio Masciago (MB)", region: "Lombardia", contact: "Pupo / Mallardi", branch: "Mei Hua", tier: "Da confermare", status: "da_confermare", email: "info@ilfioredipruno.com", site: "https://www.ilfioredipruno.com/contatti/", sentDate: "", nextAction: "Decisione Federico: contattare o lasciare fuori?", notes: "Fondata da maestri usciti storicamente da FESK." },
+      { id: "meihua-lecco", name: "A.S.D. Meihua Chuan", city: "Lecco", region: "Lombardia", contact: "M° Mallardi (7 istruttori)", branch: "Mei Hua", tier: "Da confermare", status: "da_confermare", email: "corsi@kungfumeihua.com", site: "https://kungfumeihua.com/", sentDate: "", nextAction: "Decisione Federico: contattare o lasciare fuori?", notes: "Stesso ramo Mei Hua (ex-FESK). 7 istruttori, curriculum a gradi." },
+      { id: "parabiago", name: "Arti Marziali Parabiago A.S.D.", city: "Parabiago (MI)", region: "Lombardia", contact: "M° Simone Rossi", branch: "Scuole Storiche", tier: "Da confermare", status: "da_confermare", email: "artimarzialiparabiago@gmail.com", site: "https://www.artimarzialiparabiago.it/", sentDate: "", nextAction: "Verificare se ha legami diretti con FESK", notes: "Sito dichiara CSEN (no FESK), ma zona Legnano/Busto vicina ad eventi FESK." },
+
+      // ESCLUSE FESK
+      { id: "fesk-kct", name: "Kuan Ching Tao", city: "Busto Arsizio / Olgiate / Somma (VA)", region: "Lombardia", contact: "M° Franco Galeazzo", branch: "FESK", tier: "Esclusa", status: "esclusa_fesk", email: "franco.galeazzo@kuanchingtao.it", site: "https://www.kuanchingtao.it/", sentDate: "", nextAction: "Bloccata (FESK)", notes: "Esclusione rigida Gate G1: affiliata FESK." },
+      { id: "fesk-shaohe", name: "Shào Hé A.S.D.", city: "Castelleone (CR)", region: "Lombardia", contact: "FESK", branch: "FESK", tier: "Esclusa", status: "esclusa_fesk", email: "(via sito)", site: "https://www.shaohe.it/", sentDate: "", nextAction: "Bloccata (FESK)", notes: "Esclusione rigida Gate G1: affiliata FESK." },
+      { id: "fesk-shen", name: "A.S.D. Shen Kung Fu", city: "Cantù / Appiano (CO)", region: "Lombardia", contact: "M° Esposito", branch: "FESK", tier: "Esclusa", status: "esclusa_fesk", email: "(via sito)", site: "http://www.shenkungfu.it/", sentDate: "", nextAction: "Bloccata (FESK)", notes: "Esclusione rigida Gate G1: affiliata FESK." },
+      { id: "fesk-nogara", name: "KF Chang Nogara", city: "Nogara (VR)", region: "Veneto", contact: "FESK", branch: "FESK", tier: "Esclusa", status: "esclusa_fesk", email: "info@feskfongttai.it", site: "https://www.feskfongttai.it/", sentDate: "", nextAction: "Bloccata (FESK)", notes: "Esclusione rigida Gate G1: affiliata FESK." },
+
+      // ESCLUSE NON-CHANG / PEC
+      { id: "tong-yuan", name: "Tong Yuan Wushu", city: "Napoli", region: "Campania", contact: "M° Stanislao Falanga", branch: "Non-Chang", tier: "Esclusa", status: "esclusa_non_chang", email: "info@tongyuan.it", site: "https://www.tongyuan.it/", sentDate: "", nextAction: "Rimandata a Fase 3 (multi-stile)", notes: "Scuola di Tanglang / Wushu (solo passato storico con Chang 1977–86). Ha già area didattica online." },
+      { id: "jam-bologna", name: "Martial Instinct Kungfu / Jam Studio", city: "Bologna", region: "Emilia-Romagna (+ RSM)", contact: "Michelangelo Fabbri", branch: "Non-Chang", tier: "Esclusa", status: "esclusa_non_chang", email: "segreteriajambologna@gmail.com", site: "https://www.jamstudiobologna.com/", sentDate: "", nextAction: "Rimandata a Fase 3 (multi-stile)", notes: "Scuola eclettica (Yi Quan, Tang Lang, Tongbei, Thai); non Scuola Chang pura." },
+      { id: "taiyang", name: "A.S.D. Taiyang Zhi Jia", city: "Milano", region: "Lombardia", contact: "Ramo Mei Hua", branch: "Mei Hua", tier: "Esclusa", status: "esclusa_non_chang", email: "(solo PEC — non usare)", site: "https://www.taiyangzhijia.it/", sentDate: "", nextAction: "Bloccata (solo PEC + ex-FESK)", notes: "Solo PEC pubblica (vietata per outreach) + affiliata Il Fiore di Pruno." },
+      { id: "altre-non-chang", name: "Acqua e Fuoco / KMantis / Ziran / Udine", city: "Roma & Udine", region: "Lazio / FVG", contact: "Vari", branch: "Non-Chang", tier: "Esclusa", status: "esclusa_non_chang", email: "(non-Chang)", site: "", sentDate: "", nextAction: "Rimandate a Fase 3", notes: "Scuole di stili cinesi tradizionali non-Chang." }
+    ];
+
+    const SCENARIOS = {
+      prudenziale: { label: "Prudenziale", itMultiplier: 18, euMultiplier: 16, siteKey: "verified", euSiteKey: "min", samRange: "€25k – €40k/anno", somRange: "SOM 18–24m: €4k – €9k/anno" },
+      centrale:    { label: "Centrale",    itMultiplier: 24, euMultiplier: 22, siteKey: "central",  euSiteKey: "central", samRange: "€35k – €65k/anno", somRange: "SOM 18–24m: €6k – €15k/anno" },
+      esteso:      { label: "Esteso",      itMultiplier: 31, euMultiplier: 25, siteKey: "extended", euSiteKey: "max", samRange: "€55k – €90k/anno", somRange: "SOM 18–24m: €10k – €20k/anno" }
+    };
+
+    const ITALIAN_REGIONS = [
+      { id: "lombardia", name: "Lombardia", macro: "Nord-Ovest", verified: 26, central: 38, extended: 46, x: 146, y: 78, cities: "Milano, Segrate, Pavia, Lodi, Lecco, Brescia/Valle Camonica, Varese (Busto/Olgiate/Somma), Como (Cantù), Cremona, MB", branches: ["Scuole Storiche", "FESK", "FEIK", "FKTL", "Mei Hua", "CRT Tai Chi"] },
+      { id: "veneto", name: "Veneto", macro: "Nord-Est", verified: 12, central: 16, extended: 20, x: 204, y: 80, cities: "Verona (ShierLi ×3, Shen Kuan, Kun Lun, Nogara), Venezia/Mestre/Lido/Cavallino, Feltre (BL), Vicenza", branches: ["FKTL", "CRT Tai Chi", "Scuole Storiche", "FEIK", "FESK"] },
+      { id: "emilia", name: "Emilia-Romagna (+ RSM)", macro: "Nord-Est", verified: 11, central: 15, extended: 18, x: 180, y: 114, cities: "Bologna (7 sedi FEIK), Rimini, Reggio Emilia, Piacentino, San Marino", branches: ["FEIK", "FKTL", "Scuole Storiche"] },
+      { id: "toscana", name: "Toscana", macro: "Centro", verified: 9, central: 12, extended: 14, x: 168, y: 152, cities: "Prato (+5 sedi Kuoshu.net), Siena, Livorno, Follonica (GR)", branches: ["FEIK", "Scuole Storiche", "CRT Tai Chi"] },
+      { id: "piemonte", name: "Piemonte", macro: "Nord-Ovest", verified: 8, central: 11, extended: 14, x: 96, y: 88, cities: "Torino (4 sedi), Ciriè, Rivoli, Pinerolo, Cuneo", branches: ["Scuole Storiche"] },
+      { id: "abruzzo", name: "Abruzzo", macro: "Centro", verified: 4, central: 6, extended: 7, x: 234, y: 196, cities: "L'Aquila, Cese di Preturo, Avezzano, Popoli (PE)", branches: ["FEIK"] },
+      { id: "puglia", name: "Puglia (Salento)", macro: "Sud & Isole", verified: 3, central: 5, extended: 6, x: 314, y: 244, cities: "Lecce e provincia (Il Sole dal 1980, Tao Shin, M° Borrescio)", branches: ["Scuole Storiche"] },
+      { id: "trentino", name: "Trentino-Alto Adige", macro: "Nord-Est", verified: 2, central: 2, extended: 3, x: 182, y: 52, cities: "Arco (TN), Ponte Arche (Val Giudicarie)", branches: ["Scuole Storiche"] },
+      { id: "lazio", name: "Lazio", macro: "Centro", verified: 2, central: 3, extended: 4, x: 204, y: 214, cities: "Antrodoco (RI), Roma", branches: ["FEIK", "CRT Tai Chi"] },
+      { id: "liguria", name: "Liguria", macro: "Nord-Ovest", verified: 1, central: 2, extended: 3, x: 112, y: 118, cities: "Camporosso (IM) + nuclei FKTL", branches: ["Scuole Storiche", "FKTL"] },
+      { id: "umbria", name: "Umbria", macro: "Centro", verified: 1, central: 1, extended: 2, x: 204, y: 170, cities: "Perugia (CVA La Piroga)", branches: ["FEIK"] },
+      { id: "sardegna", name: "Sardegna", macro: "Sud & Isole", verified: 1, central: 2, extended: 2, x: 108, y: 272, cities: "Cagliari (Gruppo Nei Chin / Forma Kalaris) + nuclei FKTL", branches: ["FEIK", "FKTL"] },
+      { id: "basilicata", name: "Basilicata", macro: "Sud & Isole", verified: 1, central: 2, extended: 2, x: 276, y: 256, cities: "Nuclei locali citati nella rete FKTL", branches: ["FKTL"] }
+    ];
+
+    const CITIES = [
+      { city: "Milano & Hinterland", region: "Lombardia", verified: 9, central: 14, branches: ["Scuole Storiche", "FESK", "FEIK", "CRT Tai Chi", "Mei Hua"], schools: "Scuola Arti Marziali Milano, FESK Milano, Wu Kuan MI, Kung Fu Segrate, TaiChiMilano, CRT Milano/Buccinasco, Parabiago, Taiyang Zhi Jia" },
+      { city: "Bologna & Provincia", region: "Emilia-Romagna (+ RSM)", verified: 7, central: 9, branches: ["FEIK"], schools: "Rete FEIK (Acquadêla, Edoné, Kawaishi, Shinsei Yama, Circolo Italicus, DAiGO, Elisa Munari)" },
+      { city: "Prato (+5 sedi)", region: "Toscana", verified: 6, central: 7, branches: ["FEIK"], schools: "Kuoshu.net — Scuola Kung Fu Chang Prato (M° Manenti, 6 sedi)" },
+      { city: "Verona & Provincia", region: "Veneto", verified: 6, central: 8, branches: ["FKTL", "Scuole Storiche", "FESK"], schools: "Accademia ShierLi (3 sedi), Shen Kuan, Kun Lun, Nogara (FESK)" },
+      { city: "Torino & Cintura", region: "Piemonte", verified: 6, central: 8, branches: ["Scuole Storiche"], schools: "Scuola Nei Ching (TO/Ciriè/Rivoli), L'arte dei 5 elementi, Passi di Pace, KF Chang Rivoli" },
+      { city: "Venezia / Mestre / Feltre", region: "Veneto", verified: 5, central: 6, branches: ["CRT Tai Chi"], schools: "Centro Ricerche Tai Chi (Venezia, Lido, Mestre, Cavallino-Treporti, Feltre)" },
+      { city: "Pavia & Oltrepò / Vigevano", region: "Lombardia", verified: 5, central: 7, branches: ["FKTL", "FEIK", "Scuole Storiche"], schools: "FKTL M° Ghezzi (Pavia/Vigevano/Voghera), Scuola KF Chang Pavia (Boccalari), Wu Kuan Pavia" },
+      { city: "Varese / Como / Brianza", region: "Lombardia", verified: 6, central: 8, branches: ["FESK", "Mei Hua"], schools: "Kuan Ching Tao (3 sedi VA), Shen Kung Fu (2 sedi CO), Il Fiore di Pruno (MB)" },
+      { city: "L'Aquila / Avezzano / Popoli", region: "Abruzzo", verified: 4, central: 6, branches: ["FEIK"], schools: "Tao Art ASD, QuiEs ASD (rete FEIK)" },
+      { city: "Lecce (Salento)", region: "Puglia (Salento)", verified: 3, central: 5, branches: ["Scuole Storiche"], schools: "Scuola Arti Orientali Il Sole (dal 1980), Tao Shin (Zappatore), M° Borrescio" },
+      { city: "Brescia & Valle Camonica", region: "Lombardia", verified: 2, central: 4, branches: ["Scuole Storiche", "CRT Tai Chi"], schools: "ASD Shaolin Vallecamonica, Tai Chi Tao Fa Brescia" },
+      { city: "Lodi & Cremona", region: "Lombardia", verified: 3, central: 4, branches: ["FKTL", "FESK"], schools: "KF Chang Yin-Yang Lodi, Feng-Huang Lodi, Shào Hé Castelleone (CR)" },
+      { city: "Lecco", region: "Lombardia", verified: 1, central: 2, branches: ["Mei Hua"], schools: "A.S.D. Meihua Chuan (7 istruttori)" },
+      { city: "Arco & Ponte Arche", region: "Trentino-Alto Adige", verified: 2, central: 2, branches: ["Scuole Storiche"], schools: "Kung Fu Chang Lao Kuan" },
+      { city: "Rimini & San Marino", region: "Emilia-Romagna (+ RSM)", verified: 2, central: 3, branches: ["FEIK"], schools: "Tao di Cristallo (RN), Palestra Sarmas (RSM)" },
+      { city: "Cuneo & Pinerolo", region: "Piemonte", verified: 2, central: 3, branches: ["Scuole Storiche"], schools: "A.S.D. Chih Jou (CN), Scuola Arti Orientali Pinerolo" },
+      { city: "Siena / Livorno / Follonica", region: "Toscana", verified: 3, central: 5, branches: ["FEIK", "Scuole Storiche", "CRT Tai Chi"], schools: "G.S. Alberino (SI), Le Sette Stelle (LI), CRT Follonica (GR)" },
+      { city: "Roma & Rieti", region: "Lazio", verified: 2, central: 3, branches: ["FEIK", "CRT Tai Chi"], schools: "Corso FEIK Antrodoco (RI), corsi circuito CRT Roma" },
+      { city: "Vicenza", region: "Veneto", verified: 1, central: 2, branches: ["FEIK"], schools: "Ritmo Metropolitano SSD (M° Mezzalira / Papale)" },
+      { city: "Perugia", region: "Umbria", verified: 1, central: 1, branches: ["FEIK"], schools: "CVA La Piroga (Sonia Spaccini, FEIK)" },
+      { city: "Cagliari", region: "Sardegna", verified: 1, central: 2, branches: ["FEIK", "FKTL"], schools: "Gruppo Nei Chin / Forma Kalaris (Andrea Boi)" },
+      { city: "Camporosso (IM)", region: "Liguria", verified: 1, central: 2, branches: ["Scuole Storiche"], schools: "KF Studio Camporosso (Marchetti)" },
+      { city: "Reggio Emilia & Piacentino", region: "Emilia-Romagna (+ RSM)", verified: 2, central: 3, branches: ["Scuole Storiche", "FKTL"], schools: "M° Enrico Lazzerini (RE), nuclei FKTL Carpaneto Piacentino" }
+    ];
+
+    const EUROPE_COUNTRIES = [
+      { id: "it", name: "Italia (+ San Marino)", verified: 81, min: 81, central: 115, max: 140, langReady: "ready", x: 214, y: 222, notes: "Hub storico mondiale del M° Chang Dsu Yao (6 rami, 13 regioni)" },
+      { id: "fr", name: "Francia (Parigi & rete)", verified: 3, min: 4, central: 6, max: 9, langReady: "ready", x: 136, y: 168, notes: "A.P.A.M.C. / Kung Fu Chang Paris (kungfuchang.fr) + gemellaggio FKTL; UI FR già pronta" },
+      { id: "be", name: "Belgio (Arlon & Bruxelles)", verified: 2, min: 3, central: 4, max: 6, langReady: "ready", x: 166, y: 122, notes: "FESK Arlon (già sull'app!) + Kung Fu Chang Bruxelles (M° Cihan dal 1979); UI FR già pronta" },
+      { id: "ro", name: "Romania", verified: 2, min: 2, central: 4, max: 5, langReady: "federation", x: 346, y: 198, notes: "Nuclei e gemellaggi nel network FKTL Libertas (M° Ghezzi)" },
+      { id: "fi", name: "Finlandia", verified: 2, min: 2, central: 3, max: 4, langReady: "federation", x: 308, y: 60, notes: "Sedi estere coordinate dalla Scuola Nei Ching (M° Volpiano)" },
+      { id: "ch", name: "Svizzera", verified: 1, min: 2, central: 3, max: 3, langReady: "fragmented", x: 188, y: 174, notes: "Piccoli gruppi di pratica e stage transfrontalieri (IT/FR)" },
+      { id: "es", name: "Spagna", verified: 1, min: 2, central: 2, max: 3, langReady: "fragmented", x: 74, y: 236, notes: "Nuclei locali e ampia diffusione dell'Enciclopedia Fassi–Chang in spagnolo" }
+    ];
+
+    const BRANCHES = [
+      { name: "FEIK (Scuola Chang)", verified: 24, central: 31, color: "var(--chart-1)", desc: "Rete nazionale più estesa (8+ regioni + RSM): Emilia, Toscana, Abruzzo, Lombardia, Veneto, Umbria, Lazio, Sardegna" },
+      { name: "Scuole Storiche & Allievi Diretti", verified: 24, central: 34, color: "var(--chart-2)", desc: "Linee Fassi, Cuturello, Santini: Milano, Piemonte (Nei Ching), Salento (Il Sole, Tao Shin), Verona, Trentino, Liguria" },
+      { name: "FESK \"Fong Ttai\"", verified: 15, central: 16, color: "var(--chart-3)", desc: "Benchmark noto (~15 sedi / ~200 praticanti attivi): Lombardia, Veneto + Arlon (Belgio)" },
+      { name: "FKTL Libertas (M° Ghezzi)", verified: 10, central: 18, color: "var(--chart-4)", desc: "Asse Pavia–Lodi–Verona (ShierLi ×3) + nuclei in Emilia, Liguria, Sardegna, Basilicata + Parigi/Romania" },
+      { name: "Centro Ricerche Tai Chi (CRT)", verified: 10, central: 15, color: "var(--chart-5)", desc: "Focus T'ai Chi Chang e Chi Kung (M° Mescola): Veneto (VE/BL), Lombardia (MI/BS), Toscana, Roma" },
+      { name: "Ramo Mei Hua / Il Fiore di Pruno", verified: 4, central: 6, color: "var(--chart-6)", desc: "Bovisio Masciago (MB), Lecco (7 istruttori), Milano (Taiyang Zhi Jia)" }
+    ];
+
+    function loadSchools() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch {}
+      return JSON.parse(JSON.stringify(INITIAL_SCHOOLS));
+    }
+
+    function saveSchools(list, showNotice = true) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {}
+      if (showNotice) {
+        document.getElementById("crm-save-banner").classList.remove("hidden");
+      }
+    }
+
+    let schools = loadSchools();
+    let state = {
+      scenario: "centrale",
+      tab: "crm",
+      selectedRegion: "lombardia",
+      branchFilter: "Tutti",
+      regionFilter: "all",
+      cityQuery: "",
+      crmStatus: "attive",
+      crmTier: "all",
+      crmSearch: "",
+      expandedId: null
+    };
+
+    const fmt = (n) => new Intl.NumberFormat("it-IT").format(Math.round(n));
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function statusGroup(st) {
+      return STATUS_META[st]?.group || "da_contattare";
+    }
+
+    function renderCRM() {
+      const counts = { contattato: 0, bozza_pronta: 0, da_contattare: 0, risposta: 0, da_confermare: 0, escluse: 0 };
+      schools.forEach((s) => { counts[statusGroup(s.status)] = (counts[statusGroup(s.status)] || 0) + 1; });
+
+      const kpiCards = [
+        { key: "contattato",    label: "Contattate",       val: counts.contattato,    color: "var(--chart-1)" },
+        { key: "bozza_pronta",  label: "Bozze in Gmail",   val: counts.bozza_pronta,  color: "var(--warning)" },
+        { key: "da_contattare", label: "Da contattare",    val: counts.da_contattare, color: "var(--chart-2)" },
+        { key: "risposta",      label: "Risposte / Call",  val: counts.risposta,      color: "var(--success)" },
+        { key: "da_confermare", label: "Da confermare",    val: counts.da_confermare, color: "var(--chart-5)" },
+        { key: "escluse",       label: "Escluse (FESK/NC)",val: counts.escluse,       color: "var(--error)" }
+      ];
+
+      document.getElementById("crm-kpis").innerHTML = kpiCards.map((k) => {
+        const active = state.crmStatus === k.key ? "ring-2 ring-[var(--primary)]" : "hover:border-[var(--primary)]";
+        return `
+          <button type="button" data-crm-kpi="${k.key}" class="text-left rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 space-y-1 transition-all ${active}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs text-[var(--muted-foreground)] truncate">${k.label}</span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${k.color}"></span>
+            </div>
+            <p class="text-xl font-semibold tabular">${k.val}</p>
+          </button>
+        `;
+      }).join("");
+
+      document.querySelectorAll("button[data-crm-kpi]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.crmKpi;
+          state.crmStatus = state.crmStatus === k ? "attive" : k;
+          document.getElementById("crm-status-filter").value = state.crmStatus;
+          renderCRM();
+        });
+      });
+
+      const filtered = schools.filter((s) => {
+        const grp = statusGroup(s.status);
+        if (state.crmStatus === "attive" && grp === "escluse") return false;
+        if (state.crmStatus !== "all" && state.crmStatus !== "attive" && grp !== state.crmStatus) return false;
+        if (state.crmTier !== "all" && s.tier !== state.crmTier) return false;
+        if (state.crmSearch) {
+          const q = state.crmSearch.toLowerCase();
+          const hay = `${s.name} ${s.city} ${s.region} ${s.contact} ${s.email} ${s.branch} ${s.notes} ${s.nextAction}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("crm-count").textContent = `Mostrate ${filtered.length} scuole su ${schools.length} totali`;
+      const list = document.getElementById("crm-list");
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] py-8 text-center">Nessuna scuola corrisponde ai filtri attuali.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((s) => {
+        const meta = STATUS_META[s.status] || STATUS_META.da_contattare;
+        const isOpen = state.expandedId === s.id;
+        return `
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-2 text-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-0.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${meta.color}"></span>
+                  <span class="font-semibold text-sm text-[var(--foreground)]">${esc(s.name)}</span>
+                  <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">${esc(s.tier)}</span>
+                  <span class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">${esc(s.branch)}</span>
+                </div>
+                <p class="text-[var(--muted-foreground)]">
+                  ${esc(s.city)} (${esc(s.region)}) · <strong>${esc(s.contact || "Referente n.d.")}</strong> · <span class="font-mono">${esc(s.email || "—")}</span>
+                  ${s.sentDate ? ` · Inviata: <strong>${esc(s.sentDate)}</strong>` : ""}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <select data-status-id="${esc(s.id)}" class="rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] px-2 py-1 text-xs font-medium">
+                  ${Object.entries(STATUS_META).map(([k, v]) => `<option value="${k}" ${s.status === k ? "selected" : ""}>${v.label}</option>`).join("")}
+                </select>
+                <button type="button" data-toggle-id="${esc(s.id)}" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+                  ${isOpen ? "Chiudi" : "Note / Modifica"}
+                </button>
+              </div>
+            </div>
+
+            ${s.nextAction ? `<p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Prossima azione:</strong> ${esc(s.nextAction)}</p>` : ""}
+            ${!isOpen && s.notes ? `<p class="text-[var(--muted-foreground)]">${esc(s.notes)}</p>` : ""}
+
+            ${isOpen ? `
+              <div class="pt-2 mt-2 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label class="space-y-1">
+                  <span class="text-[var(--muted-foreground)] block">Email / Contatto diretto</span>
+                  <input data-edit-field="email" data-edit-id="${esc(s.id)}" value="${esc(s.email)}" class="w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5" />
+                </label>
+                <label class="space-y-1">
+                  <span class="text-[var(--muted-foreground)] block">Data invio (YYYY-MM-DD)</span>
+                  <input data-edit-field="sentDate" data-edit-id="${esc(s.id)}" value="${esc(s.sentDate)}" placeholder="2026-12-28" class="w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5" />
+                </label>
+                <label class="space-y-1 sm:col-span-2">
+                  <span class="text-[var(--muted-foreground)] block">Prossima azione / Follow-up</span>
+                  <input data-edit-field="nextAction" data-edit-id="${esc(s.id)}" value="${esc(s.nextAction)}" class="w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5" />
+                </label>
+                <label class="space-y-1 sm:col-span-2">
+                  <span class="text-[var(--muted-foreground)] block">Informazioni aggiuntive e note sulla scuola</span>
+                  <textarea rows="3" data-edit-field="notes" data-edit-id="${esc(s.id)}" class="w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5">${esc(s.notes)}</textarea>
+                </label>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("select[data-status-id]").forEach((sel) => {
+        sel.addEventListener("change", () => {
+          const item = schools.find((x) => x.id === sel.dataset.statusId);
+          if (!item) return;
+          item.status = sel.value;
+          if (sel.value === "contattato" && !item.sentDate) {
+            item.sentDate = new Date().toISOString().slice(0, 10);
+          }
+          saveSchools(schools);
+          renderCRM();
+        });
+      });
+
+      list.querySelectorAll("button[data-toggle-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.expandedId = state.expandedId === btn.dataset.toggleId ? null : btn.dataset.toggleId;
+          renderCRM();
+        });
+      });
+
+      list.querySelectorAll("[data-edit-field]").forEach((el) => {
+        el.addEventListener("change", () => {
+          const item = schools.find((x) => x.id === el.dataset.editId);
+          if (!item) return;
+          item[el.dataset.editField] = el.value.trim();
+          saveSchools(schools);
+        });
+      });
+    }
+
+    function renderKPIs() {
+      const sc = SCENARIOS[state.scenario];
+      const itSites = ITALIAN_REGIONS.reduce((s, r) => s + r[sc.siteKey], 0);
+      const itPract = itSites * sc.itMultiplier;
+      const euOnly = EUROPE_COUNTRIES.filter((c) => c.id !== "it");
+      const euSites = euOnly.reduce((s, c) => s + c[sc.euSiteKey], 0);
+      const euPract = euSites * sc.euMultiplier;
+
+      document.getElementById("kpi-practitioners").textContent = "~" + fmt(itPract + euPract);
+      document.getElementById("kpi-practitioners-sub").textContent = `${fmt(itPract)} Italia · ${fmt(euPract)} Europa extra-IT`;
+      document.getElementById("kpi-sites").textContent = fmt(itSites + euSites);
+      document.getElementById("kpi-sam").textContent = sc.samRange;
+      document.getElementById("kpi-som").textContent = sc.somRange;
+    }
+
+    function renderRegions() {
+      const sc = SCENARIOS[state.scenario];
+      const maxSites = Math.max(...ITALIAN_REGIONS.map((r) => r[sc.siteKey]));
+      const g = document.getElementById("italy-bubbles");
+      g.innerHTML = "";
+      ITALIAN_REGIONS.forEach((r) => {
+        const sites = r[sc.siteKey];
+        const radius = Math.max(7, Math.sqrt(sites / maxSites) * 26);
+        const isSel = r.id === state.selectedRegion;
+        const grp = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        grp.setAttribute("class", "region-bubble");
+        grp.addEventListener("click", () => { state.selectedRegion = r.id; renderRegions(); });
+
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", r.x); circle.setAttribute("cy", r.y); circle.setAttribute("r", radius.toFixed(1));
+        circle.setAttribute("fill", isSel ? "var(--primary)" : "var(--chart-1)");
+        circle.setAttribute("fill-opacity", isSel ? "0.92" : "0.68");
+        circle.setAttribute("stroke", isSel ? "var(--foreground)" : "var(--background)");
+        circle.setAttribute("stroke-width", isSel ? "2.5" : "1.5");
+        grp.appendChild(circle);
+
+        if (radius >= 11) {
+          const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          txt.setAttribute("x", r.x); txt.setAttribute("y", r.y + 4);
+          txt.setAttribute("text-anchor", "middle"); txt.setAttribute("font-size", "12");
+          txt.setAttribute("font-weight", "600"); txt.setAttribute("fill", "var(--primary-foreground)");
+          txt.textContent = sites;
+          grp.appendChild(txt);
+        }
+        g.appendChild(grp);
+      });
+
+      const sel = ITALIAN_REGIONS.find((r) => r.id === state.selectedRegion) || ITALIAN_REGIONS[0];
+      const selSites = sel[sc.siteKey];
+      document.getElementById("region-detail").innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-semibold text-sm">${sel.name}</span>
+          <span class="px-2 py-0.5 rounded-md border border-[var(--border)] text-[var(--muted-foreground)]">${sel.macro}</span>
+        </div>
+        <div class="flex flex-wrap gap-4 tabular">
+          <span><strong>${selSites}</strong> sedi stimate (${sel.verified} verificate)</span>
+          <span><strong>~${fmt(selSites * sc.itMultiplier)}</strong> praticanti stimati</span>
+        </div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed"><strong>Città/Poli:</strong> ${sel.cities}</p>
+        <div class="flex flex-wrap gap-1 pt-0.5">
+          ${sel.branches.map((b) => `<span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${b}</span>`).join("")}
+        </div>
+      `;
+
+      const bars = document.getElementById("region-bars");
+      const sorted = [...ITALIAN_REGIONS].sort((a, b) => b[sc.siteKey] - a[sc.siteKey]);
+      bars.innerHTML = sorted.map((r) => {
+        const sites = r[sc.siteKey];
+        const pract = sites * sc.itMultiplier;
+        const pctTotal = Math.max(4, (sites / maxSites) * 100);
+        const pctVer = Math.max(3, (r.verified / maxSites) * 100);
+        const activeRing = r.id === state.selectedRegion ? "ring-1 ring-[var(--primary)] bg-[var(--background)]" : "hover:bg-[var(--background)]";
+        return `
+          <button type="button" data-region="${r.id}" class="w-full text-left p-2 rounded-lg transition-colors ${activeRing}">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1">
+              <span class="font-medium truncate">${r.name}</span>
+              <span class="tabular text-[var(--muted-foreground)] shrink-0">
+                <strong class="text-[var(--foreground)]">${sites}</strong> sedi (${r.verified} ver.) · ~${fmt(pract)} prat.
+              </span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden relative">
+              <div class="h-full rounded-full opacity-35" style="width:${pctTotal}%; background:var(--chart-1)"></div>
+              <div class="h-full rounded-full absolute top-0 left-0" style="width:${pctVer}%; background:var(--chart-1)"></div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      bars.querySelectorAll("button[data-region]").forEach((btn) => {
+        btn.addEventListener("click", () => { state.selectedRegion = btn.dataset.region; renderRegions(); });
+      });
+    }
+
+    function renderCities() {
+      const sc = SCENARIOS[state.scenario];
+      const ratio = sc.siteKey === "verified" ? 0.85 : sc.siteKey === "extended" ? 1.2 : 1.0;
+      const filtered = CITIES.filter((c) => {
+        if (state.regionFilter !== "all" && c.region !== state.regionFilter) return false;
+        if (state.branchFilter !== "Tutti" && !c.branches.includes(state.branchFilter)) return false;
+        if (state.cityQuery) {
+          const q = state.cityQuery.toLowerCase();
+          if (!c.city.toLowerCase().includes(q) && !c.schools.toLowerCase().includes(q) && !c.region.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      }).map((c) => {
+        const estSites = sc.siteKey === "verified" ? c.verified : Math.max(c.verified, Math.round(c.central * ratio));
+        return { ...c, estSites, pract: estSites * sc.itMultiplier };
+      }).sort((a, b) => b.estSites - a.estSites);
+
+      const maxSites = Math.max(1, ...filtered.map((c) => c.estSites));
+      const box = document.getElementById("city-chart");
+      if (filtered.length === 0) {
+        box.innerHTML = `<p class="text-xs text-[var(--muted-foreground)] py-6 text-center">Nessuna città corrisponde ai filtri.</p>`;
+        return;
+      }
+      box.innerHTML = filtered.map((c) => `
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-semibold">${c.city}</span>
+              <span class="text-[var(--muted-foreground)]">${c.region}</span>
+            </div>
+            <span class="tabular text-[var(--muted-foreground)]">
+              <strong class="text-[var(--foreground)]">${c.estSites}</strong> sedi (${c.verified} ver.) · <strong>~${fmt(c.pract)}</strong> prat.
+            </span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--card)] overflow-hidden">
+            <div class="h-full rounded-full" style="width:${Math.max(5, (c.estSites / maxSites) * 100)}%; background:var(--chart-2)"></div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">${c.schools}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderEurope() {
+      const sc = SCENARIOS[state.scenario];
+      const itSites = ITALIAN_REGIONS.reduce((s, r) => s + r[sc.siteKey], 0);
+      const itPract = itSites * sc.itMultiplier;
+      const countryData = EUROPE_COUNTRIES.map((c) => {
+        const sites = c.id === "it" ? itSites : c[sc.euSiteKey];
+        const pract = c.id === "it" ? itPract : sites * sc.euMultiplier;
+        return { ...c, sites, pract };
+      });
+      const totalPract = countryData.reduce((s, c) => s + c.pract, 0);
+
+      const g = document.getElementById("europe-bubbles");
+      g.innerHTML = "";
+      countryData.forEach((c) => {
+        const radius = c.id === "it" ? 28 : Math.max(10, Math.sqrt(c.pract / itPract) * 44);
+        const fill = c.langReady === "ready" ? "var(--chart-1)" : c.langReady === "federation" ? "var(--chart-3)" : "var(--chart-5)";
+        const grp = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", c.x); circle.setAttribute("cy", c.y); circle.setAttribute("r", radius.toFixed(1));
+        circle.setAttribute("fill", fill); circle.setAttribute("fill-opacity", "0.85");
+        circle.setAttribute("stroke", "var(--background)"); circle.setAttribute("stroke-width", "2");
+        grp.appendChild(circle);
+        const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        lbl.setAttribute("x", c.x); lbl.setAttribute("y", c.y - radius - 5);
+        lbl.setAttribute("text-anchor", "middle"); lbl.setAttribute("font-size", "12");
+        lbl.setAttribute("font-weight", "600"); lbl.setAttribute("fill", "var(--foreground)");
+        lbl.textContent = `${c.id.toUpperCase()} (~${fmt(c.pract)})`;
+        grp.appendChild(lbl);
+        g.appendChild(grp);
+      });
+
+      const macroMap = [
+        { name: "Italia · Nord-Ovest (LO, PI, LI)", pract: ITALIAN_REGIONS.filter(r => r.macro === "Nord-Ovest").reduce((s, r) => s + r[sc.siteKey] * sc.itMultiplier, 0), color: "var(--chart-1)" },
+        { name: "Italia · Nord-Est (VE, ER+RSM, TN)", pract: ITALIAN_REGIONS.filter(r => r.macro === "Nord-Est").reduce((s, r) => s + r[sc.siteKey] * sc.itMultiplier, 0), color: "var(--chart-2)" },
+        { name: "Italia · Centro (TO, AB, LA, UM)", pract: ITALIAN_REGIONS.filter(r => r.macro === "Centro").reduce((s, r) => s + r[sc.siteKey] * sc.itMultiplier, 0), color: "var(--chart-3)" },
+        { name: "Italia · Sud & Isole (PU, SA, BA)", pract: ITALIAN_REGIONS.filter(r => r.macro === "Sud & Isole").reduce((s, r) => s + r[sc.siteKey] * sc.itMultiplier, 0), color: "var(--chart-4)" },
+        { name: "Europa Francofona (FR + BE) · App IT/FR pronta", pract: countryData.filter(c => c.id === "fr" || c.id === "be").reduce((s, c) => s + c.pract, 0), color: "var(--chart-1)" },
+        { name: "Altra Europa (FI, RO, CH, ES)", pract: countryData.filter(c => !["it", "fr", "be"].includes(c.id)).reduce((s, c) => s + c.pract, 0), color: "var(--chart-5)" }
+      ];
+
+      document.getElementById("macro-bars").innerHTML = macroMap.map((m) => {
+        const pct = totalPract ? (m.pract / totalPract) * 100 : 0;
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between gap-2 text-xs">
+              <span class="font-medium">${m.name}</span>
+              <span class="tabular text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">~${fmt(m.pract)}</strong> (${pct.toFixed(1)}%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${Math.max(3, pct)}%; background:${m.color}"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("europe-table").innerHTML = countryData.filter(c => c.id !== "it").map((c) => `
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold">${c.name}</span>
+            <span class="tabular"><strong>${c.sites}</strong> sedi · ~${fmt(c.pract)} prat.</span>
+          </div>
+          <p class="text-[var(--muted-foreground)]">${c.notes}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderBranchesAndFunnel() {
+      const sc = SCENARIOS[state.scenario];
+      const maxBranch = Math.max(...BRANCHES.map((b) => b.central));
+      document.getElementById("branches-bars").innerHTML = BRANCHES.map((b) => {
+        const est = sc.siteKey === "verified" ? b.verified : sc.siteKey === "extended" ? Math.round(b.central * 1.2) : b.central;
+        return `
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-semibold">${b.name}</span>
+              <span class="tabular text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">${est}</strong> sedi (${b.verified} ver.) · ~${fmt(est * sc.itMultiplier)} prat.</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--card)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${Math.max(8, (est / (maxBranch * 1.2)) * 100)}%; background:${b.color}"></div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">${b.desc}</p>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("funnel-box").innerHTML = `
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="flex justify-between font-semibold"><span>TAM · Arti Marziali Tradizionali (IT)</span><span class="tabular">&gt; €2M / anno</span></div>
+          <p class="text-[var(--muted-foreground)] mt-1">&gt;5.000 ASD e &gt;300.000 praticanti (Fase 3 White-Label)</p>
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="flex justify-between font-semibold"><span>SAM · Beachhead Chang (IT + EU)</span><span class="tabular">${sc.samRange}</span></div>
+          <p class="text-[var(--muted-foreground)] mt-1">80–115 ASD, curriculum 137 skill pronto, app IT+FR</p>
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--primary)] bg-[var(--background)]">
+          <div class="flex justify-between font-semibold"><span>SOM · Target 18–24 mesi</span><span class="tabular">${sc.somRange.replace("SOM 18–24m: ", "")}</span></div>
+          <p class="text-[var(--muted-foreground)] mt-1">1–2 federazioni + 8–12 scuole indipendenti (~350–600 prat.)</p>
+        </div>
+      `;
+    }
+
+    function initUI() {
+      // CRM filters
+      document.getElementById("crm-status-filter").value = state.crmStatus;
+      document.getElementById("crm-status-filter").addEventListener("change", (e) => { state.crmStatus = e.target.value; renderCRM(); });
+      document.getElementById("crm-tier-filter").addEventListener("change", (e) => { state.crmTier = e.target.value; renderCRM(); });
+      document.getElementById("crm-search").addEventListener("input", (e) => { state.crmSearch = e.target.value.trim(); renderCRM(); });
+
+      // Add school form
+      const addForm = document.getElementById("add-school-form");
+      document.getElementById("btn-add-school").addEventListener("click", () => addForm.classList.toggle("hidden"));
+      document.getElementById("btn-cancel-add").addEventListener("click", () => addForm.classList.add("hidden"));
+      addForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(addForm);
+        const entry = {
+          id: "custom-" + Date.now(),
+          name: String(fd.get("name") || "").trim(),
+          city: String(fd.get("city") || "").trim(),
+          region: String(fd.get("region") || "").trim(),
+          contact: String(fd.get("contact") || "").trim(),
+          email: String(fd.get("email") || "").trim(),
+          branch: String(fd.get("branch") || "Indipendente").trim(),
+          tier: String(fd.get("tier") || "Tier B"),
+          status: String(fd.get("status") || "da_contattare"),
+          site: "",
+          sentDate: fd.get("status") === "contattato" ? new Date().toISOString().slice(0, 10) : "",
+          nextAction: "",
+          notes: String(fd.get("notes") || "").trim()
+        };
+        schools.unshift(entry);
+        saveSchools(schools);
+        addForm.reset();
+        addForm.classList.add("hidden");
+        renderCRM();
+      });
+
+      // Export / Import / Reset
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(schools, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `scuole-chang-crm-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("input-import-json").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result));
+            if (Array.isArray(data)) {
+              schools = data;
+              saveSchools(schools);
+              renderCRM();
+            }
+          } catch {}
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("btn-reset-crm").addEventListener("click", () => {
+        if (!confirm("Ripristinare l'elenco scuole allo stato salvato nel repository?")) return;
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        schools = JSON.parse(JSON.stringify(INITIAL_SCHOOLS));
+        document.getElementById("crm-save-banner").classList.add("hidden");
+        renderCRM();
+      });
+      document.getElementById("btn-dismiss-banner").addEventListener("click", () => {
+        document.getElementById("crm-save-banner").classList.add("hidden");
+      });
+
+      // City filters
+      const regSelect = document.getElementById("city-region-filter");
+      ITALIAN_REGIONS.forEach((r) => {
+        const opt = document.createElement("option");
+        opt.value = r.name; opt.textContent = r.name;
+        regSelect.appendChild(opt);
+      });
+      regSelect.addEventListener("change", (e) => { state.regionFilter = e.target.value; renderCities(); });
+      document.getElementById("city-search").addEventListener("input", (e) => { state.cityQuery = e.target.value.trim(); renderCities(); });
+
+      const branchNames = ["Tutti", "FEIK", "Scuole Storiche", "FESK", "FKTL", "CRT Tai Chi", "Mei Hua"];
+      const chips = document.getElementById("branch-chips");
+      function drawChips() {
+        chips.innerHTML = branchNames.map((name) => {
+          const active = state.branchFilter === name;
+          const cls = active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]" : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)]";
+          return `<button type="button" data-branch="${name}" class="px-2.5 py-1 rounded-full border font-medium ${cls}">${name}</button>`;
+        }).join("");
+        chips.querySelectorAll("button[data-branch]").forEach((btn) => {
+          btn.addEventListener("click", () => { state.branchFilter = btn.dataset.branch; drawChips(); renderCities(); });
+        });
+      }
+      drawChips();
+
+      // Scenario switcher
+      document.querySelectorAll(".scenario-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.scenario = btn.dataset.scenario;
+          document.querySelectorAll(".scenario-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.scenario === state.scenario)));
+          renderAll();
+        });
+      });
+
+      // Tab switcher
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.tab = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === state.tab)));
+          ["crm", "regioni", "citta", "europa", "rami"].forEach((id) => {
+            document.getElementById(`panel-${id}`).classList.toggle("hidden", id !== state.tab);
+          });
+          const mk = document.getElementById("market-kpis");
+          if (state.tab === "crm") {
+            mk.classList.add("hidden");
+            mk.classList.remove("grid");
+          } else {
+            mk.classList.remove("hidden");
+            mk.classList.add("grid");
+          }
+        });
+      });
+    }
+
+    function renderAll() {
+      renderCRM();
+      renderKPIs();
+      renderRegions();
+      renderCities();
+      renderEurope();
+      renderBranchesAndFunnel();
+    }
+
+    initUI();
+    renderAll();
+  </script>
+</body>
+</html>

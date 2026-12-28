@@ -18,6 +18,7 @@ business/
     ├── 2026-06-10-session-2-where-to-play.md     # Sessione 2: segmentazione + matrice
     ├── 2026-06-27-session-3-script-intervista.md # Sessione 3: metodo, script, matrice definitiva
     ├── strategia-validazione-extra-fesk.md       # strategia validazione 100% fuori FESK + questionario 7 domande + analisi dati
+    ├── dashboard-outreach.html         # dashboard interattiva permanente: CRM contatti scuole + mappe Italia/Europa
     ├── outreach-playbook.md            # procedura screening 5-gate, email semplice + screenshot, regole Gmail
     ├── candidati-outreach.md           # pool prospect verificato e filtrato (Tier A/B/C + esclusioni FESK)
     ├── interviste-tracker.md           # CRM: contatti, stato, indice interviste, saturazione
@@ -34,6 +35,7 @@ business/
 | `../validation-lab-workbook.md` | Tracker vivo: ipotesi, evidence log, script, esperimenti e decisioni | Ogni volta che una evidenza cambia ipotesi, early adopter, esperimenti o scorecard |
 | `2026-06-10-session-2-where-to-play.md` | Consolidamento dell'attivita Miro della Sessione 2 | Quando si raffinano matrici, cluster, early adopter o prossime azioni |
 | `2026-06-27-session-3-script-intervista.md` | Script intervista Sessione 3 (indagine): metodo, domande, intervista ricostruita, matrice definitiva | Quando si evolvono le domande, il metodo o la matrice |
+| `dashboard-outreach.html` | Dashboard HTML interattiva permanente (apribile direttamente nel browser): CRM contatti scuole (stati, note, date, export JSON) + mappe/grafici Italia ed Europa | A ogni invio email, risposta, cambio stato o nuova scuola aggiunta (in sincronia con `interviste-tracker.md` e `candidati-outreach.md`) |
 | `strategia-validazione-extra-fesk.md` | Strategia di validazione 100% extra-FESK (2 binari), Test Card, micro-questionario maestri (7 domande + opt-in), piano di analisi dati e mail *Give-to-Get* | Quando si raffinano domande del questionario, soglie decisionali o esiti della raccolta |
 | `outreach-playbook.md` | Procedura strutturata di screening (5 gate anti-FESK), template email semplice con screenshot e workflow Gmail | Quando cambiano criteri di filtro, testo email, allegati o cadenza di invio |
 | `candidati-outreach.md` | Pool prospect verificato: scuole Chang extra-FESK divise in Tier A/B/C, da confermare ed esclusioni FESK | Quando si esegue una nuova ondata di screening o si promuove un lead nel tracker |
