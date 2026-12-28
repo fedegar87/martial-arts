@@ -11,23 +11,23 @@
 
 | Categoria | Conteggio | Stato operativo |
 |---|---:|---|
-| **Tier A — Pronte (priorità massima)** | 5 | Chang extra-FESK verificate, segnali digitali/strutturali forti, email diretta pronta |
-| **Tier B — Pronte (seconda ondata)** | 11 (+1 federazione FEIK) | Chang extra-FESK verificate, email diretta pronta |
+| **Tier A — Pronte (priorità massima)** | 5 | Chang extra-FESK verificate (100% Scuola Chang), segnali forti, email diretta pronta |
+| **Tier B — Pronte (seconda ondata)** | 12 (+1 federazione FEIK) | Chang extra-FESK verificate, email diretta pronta |
 | **Da confermare (ex-FESK / confine FESK)** | 3 | Parcheggiate finché Federico non conferma se includerle |
 | **Tier C — Senza email diretta idonea** | 4 (+ miniere) | Solo form sito, social, telefono o PEC (mai scrivere su PEC o email DPO/Safeguarding) |
-| **Escluse (FESK / già contattate / non-Chang)** | 13 | Bloccate in lista di esclusione permanente per questa ondata |
+| **Escluse (FESK / già contattate / non-Chang)** | 14 | Bloccate in lista di esclusione permanente per questa ondata |
 
 ---
 
 ## 1. Tier A — Priorità ALTA (Pronte per Batch 1–2)
 
-Lignaggio Chang confermato, fuori da FESK, segnali forti (YouTube, più sedi, struttura esami/gradi) ed email ordinaria verificata.
+Lignaggio Chang Dsu Yao **puro** confermato, fuori da FESK, segnali forti (YouTube, più sedi, struttura esami/gradi) ed email ordinaria verificata.
 
 | # | Scuola / ASD | Regione · Città | Referente / Lignaggio | Segnali osservati | Email verificata | Sito / Fonte |
 |---|---|---|---|---|---|---|
 | A1 | **Kuoshu.net — Scuola KF Chang Prato** | Toscana · Prato (+5 sedi) | M° Claudio Manenti · Chang Dsu Yao (FEIK) | 6 sedi, passaggi di grado espliciti, YouTube + Instagram | `wushu@kuoshu.net` | https://www.kuoshu.net/kung-fu-chang/ |
-| A2 | **Martial Instinct Kungfu (Jam Studio)** | Emilia-Romagna · Bologna | M° Azzalin · allievo diretto Chang Dsu Yao | Esami annuali di livello, YouTube + FB + IG | `segreteriajambologna@gmail.com` | https://www.jamstudiobologna.com/corsi/kungfu-tradizionale/ |
-| A3 | **Scuola Nei Ching** | Piemonte · Torino / Ciriè / Rivoli | M° Sergio Volpiano · Chang Dsu Yao (Shaolin + Tai Chi) | Più sedi (anche estero), stage internazionali, livelli, gruppo FB + IG | `infoneiching@gmail.com` | https://www.kungfuchang.it/ |
+| A2 | **Scuola Nei Ching** | Piemonte · Torino / Ciriè / Rivoli | M° Sergio Volpiano · Chang Dsu Yao (Shaolin + Tai Chi) | Gradi *Chi* e *Chieh*, più sedi (anche Finlandia), stage internazionali, FB + IG | `infoneiching@gmail.com` | https://www.kungfuchang.it/ |
+| A3 | **Scuola Arti Orientali "IL SOLE" A.S.D.** | Puglia · Lecce (Salento) | Storica scuola M° Luciano Corsano · linea M° Ignazio Cuturello (Chang Dsu Yao) | Attiva dal 1980, programma completo Chang (Shaolin, Lien Pu, Mei Hua, Pa Chi, Tai Chi, Hsing I, Pa Kua) | `info@il-sole.it` | https://il-sole.it/ |
 | A4 | **Accademia ShierLi A.S.D.** | Veneto · Verona (3 sedi) | Ref. Enrico Dal Forno / Federico Pighi · lignaggio M° Ghezzi / FKTL | 3 sedi a Verona, programma tradizionale Chang/FKTL | `info@shierli.it` | https://www.shierli.it/ |
 | A5 | **Wu Kuan Kung Fu** | Lombardia · Pavia & Milano | M° Andrea Baldi · Scuola Chang (FEIK) | Attiva su due sedi (Pavia e Milano) nella rete FEIK | `info.pavia@wukuankungfu.it` *(oppure `info.milano@wukuankungfu.it`)* | https://www.feikasd.it/ |
 
@@ -50,6 +50,7 @@ Lignaggio Chang confermato, fuori da FESK, email diretta verificata ma segnali d
 | B9 | **A.S.D. KF Chang Rivoli** | Piemonte · Rivoli (TO) | Andrione · Chang Dsu Yao | Presenza FB, elenco Scuola Chang | `kungfuchangrivoli@tiscali.it` | https://www.kungfuscuolachang.it/elenco-palestre/ |
 | B10 | **KF Studio Camporosso** | Liguria · Camporosso (IM) | Giulio Marchetti · Chang Dsu Yao | Unica sede Chang mappata in Liguria | `giulio.marchetti@live.com` | https://www.kungfuscuolachang.it/elenco-palestre/ |
 | B11 | **Centro Ricerche Tai Chi (CRT)** | Lombardia · Milano | Fond. M° Franco Mescola · allievo diretto Chang Dsu Yao | Focus T'ai Chi Ch'uan stile Chang (l'app supporta anche solo Tai Chi) | `comunicazionecrt@gmail.com` | https://www.taichi.it/ |
+| B12 | **Tao Shin — La Via del Cuore** | Puglia · Lecce (Salento) | Istr. Riccardo Zappatore · lignaggio M° Corsano / Fassi / Cuturello (Chang) | Shaolin + Tai Chi Chang nel Salento; attivo sito + WhatsApp (`380 6570998`) | `taoshin.laviadelcuore@gmail.com` | https://www.taoshin.it/ |
 
 **Contatto federale separato (da valutare solo dopo 3–5 feedback da singole scuole):**
 - **FEIK — Federazione Europea Italiana Kung Fu (Scuola Chang):** `feik@scuolachang.it` (sito attivo `https://www.feikasd.it/`, sedi in Emilia-Romagna, Toscana, Lombardia, Lazio, Sardegna, San Marino).
@@ -80,7 +81,8 @@ Da gestire solo manualmente (form sito, social o telefono) oppure dopo arricchim
 | **Sedi FEIK Emilia-Romagna / Lazio / Sardegna** | Bologna, Rimini, Roma, Cagliari, San Marino | Elencate su `feikasd.it` (es. *Tao di Cristallo*, *Acquadêla* — email solo polisportiva generica `info@acquadela.it`, da usare solo se si recupera il referente Kung Fu). | https://www.feikasd.it/insegnanti/ |
 
 **Miniere da ricontrollare in ondate future:**
-- `https://www.kungfuscuolachang.it/elenco-palestre/` (voci "in aggiornamento": Milano, Bergamo, Brescia, Vittuone, Lecce).
+- `https://www.kungfuscuolachang.it/elenco-palestre/` (voci "in aggiornamento": Milano, Bergamo, Brescia, Vittuone).
+- **M° Alessandro Borrescio (Lecce — Salento):** cresciuto nella scuola Chang del M° Luciano Corsano, canale YouTube attivo (*Kung Fu Lecce - Tai Chi - Alessandro Borrescio*); email diretta da recuperare se serve.
 - `https://www.fktl.it/` (rete Libertas M° Ghezzi: Pavia/Voghera/Stradella/Piacenza).
 
 ---
@@ -101,6 +103,7 @@ Da gestire solo manualmente (form sito, social o telefono) oppure dopo arricchim
 
 ### C. Non-Chang (Gate G3 — rimandate a Fase 3 multi-stile)
 - **Tong Yuan Wushu — M° Stanislao Falanga** (Napoli — scuola di Tanglang / Wushu; solo passato storico con Chang Dsu Yao 1977–86, non Scuola Chang)
+- **Martial Instinct Kungfu / Jam Studio** (Bologna — scuola eclettica Yi Quan / Tang Lang / Tongbei / Thai; l'istruttore Michelangelo Fabbri iniziò con M° Azzalin ma i corsi non sono Scuola Chang pura)
 - **Acqua e Fuoco — Sifu Paolo Cangelosi** (Roma)
 - **KMantis** (Roma)
 - **Ziran Kung Fu** (Roma)
