@@ -39,42 +39,41 @@ Ogni nuova scuola candidata deve passare **tutti e 5 i gate** prima di entrare i
 
 ---
 
-## 3. Asset Visivi per la Prima Email (Screenshot)
+## 3. Asset Visivi per la Prima Email (Screenshot Inline)
 
-Gli screenshot italiani senza branding FESK sono già pronti in `landing/public/screens/it/` (~713 KB totali, sicuri per qualsiasi provider email):
+Gli screenshot italiani personalizzati per l'outreach (senza branding FESK, ~443 KB totali) sono salvati in `plan/reference/business/validation-lab/assets/` e vanno inseriti **inline direttamente nel corpo della mail** (non solo come allegati separati):
 
 | File | Cosa mostra subito al maestro | Peso |
 |---|---|---:|
-| `landing/public/screens/it/today.png` | Schermata di pratica giornaliera (`Siao Hu Yen`, `Lien Pu Ch'uan`, `Nota Maestro`, contatore ripetizioni, tasto video) | ~301 KB |
-| `landing/public/screens/it/skill.png` | Scheda forma/tecnica (`Tan Tao Tui Pang Fa` con doppio ruolo Sciabola/Bastone, video e nota del maestro) | ~237 KB |
-| `landing/public/screens/it/library.png` | Catalogo `Scuola Chang` (`Shaolin` / `T'ai Chi`) diviso per grado (`5° Chi`, `4° Chi`) con lucchetto sui livelli successivi | ~176 KB |
-
-*Opzionale (solo se si vuole aggiungere una 4ª immagine, altrimenti meglio restare a 3 per leggerezza):* `landing/public/screens/it/progress.png` (calendario e costanza di pratica).
+| `assets/01-scuola-chang-shaolin.png` | Schermata `Scuola Chang` su **Shaolin**, scorsa a partire da `1° Chi` (ultimo livello cintura bianca, sbloccato con icone video) seguito da `LIVELLI SUCCESSIVI` con `1° Chieh` e `2° Chieh` con lucchetto | ~111 KB |
+| `assets/02-allenamento-primo-shaolin.png` | Schermata di pratica quotidiana con **`Shaolin 1 Lu`** (*Primo Shaolin*), nota del maestro, contatore ripetizioni e pulsante `Ripassa il video` | ~198 KB |
+| `assets/03-home-menu.png` | Schermata Home dell'app (`Dove vuoi praticare oggi?`) con tutte le 6 voci di menu (`Allenamento`, `Programma`, `Scuola Chang`, `Progressi`, `Bacheca`, `Profilo`) | ~134 KB |
 
 ---
 
-## 4. Template Email Base (Stile Semplice · Zero Link)
+## 4. Template Email Base (Stile Semplice · Zero Link · Immagini Inline)
 
-> **Regola di personalizzazione:** per ogni scuola adattare saluto (nome del Maestro se noto, altrimenti "Buongiorno") e una breve riga iniziale onesta su dove si è vista la scuola (es. sito o canale YouTube), senza adulazioni artificiali.
+> **Regola di personalizzazione:** per ogni scuola adattare saluto (nome del Maestro se noto, altrimenti "Buongiorno") e la breve riga iniziale sul sito/canale della scuola, senza adulazioni artificiali.
 
 - **Oggetto (sobrio, naturale):**
   `Un parere su una piccola app per allenarsi nella Scuola Chang`
-  *(variante ancora più diretta: `App per il ripasso delle forme Chang — le chiederei un parere`)*
 
-- **Corpo (testo puro + 3 screenshot allegati):**
+- **Corpo (versione approvata da Federico il 2026-12-28 + 3 schermate inline nel testo):**
 
 ```text
 Buongiorno [Maestro Cognome / nome scuola],
 
-mi chiamo Federico e pratico Kung Fu della Scuola Chang. Le scrivo in modo del tutto informale, non per vendere nulla, ma perché mi farebbe davvero piacere avere il parere di chi insegna lo stesso stile.
+mi chiamo Federico e pratico Kung Fu della Scuola Chang. Le scrivo in modo del tutto informale, non per vendere nulla, ma perché [riferimento reale alla scuola, es. ho visto sul sito della Tong Yuan che avete già una sezione dedicata alla didattica online per gli allievi] e mi farebbe davvero piacere avere il parere di chi insegna la stessa scuola e si è già posto il tema.
 
-Da allievo ho sempre fatto fatica a tenere in ordine il ripasso tra una lezione e l'altra: i video girati in palestra finivano persi nelle chat, il programma restava su fogli o PDF e a casa non sapevo bene quali forme ripetere e con quale ritmo in vista degli esami.
+Da allievo ho sempre fatto fatica a tenere in ordine il ripasso tra una lezione e l'altra, oppure dopo uno stage dove si era imparata una forma nuova.
 
-Per risolvere questo problema per me ho iniziato a sviluppare una piccola app per il telefono: raccoglie il programma diviso per grado (così ognuno vede solo il proprio livello e quello che sta preparando), tiene insieme video di riferimento e note del maestro, e propone cosa ripassare nei giorni in cui ci si allena.
+Per risolvere questo problema per me ho iniziato a sviluppare una piccola app per il telefono: raccoglie il programma diviso per grado, tiene insieme video di riferimento e note del maestro, e propone cosa ripassare nei giorni in cui ci si allena.
 
 Le allego tre schermate così può farsi un'idea al volo, senza dover cliccare nessun link.
 
-Se ha due minuti, mi interesserebbe moltissimo sapere che impressione le fa e se secondo lei uno strumento del genere potrebbe essere utile anche agli allievi di altre scuole Chang — oppure cosa secondo lei manca o non ha senso. E se dovesse sembrarle utile per la sua scuola, sarei più che felice di fargliela provare gratuitamente.
+[3 SCHERMATE INLINE: 01-scuola-chang-shaolin.png · 02-allenamento-primo-shaolin.png · 03-home-menu.png]
+
+Se ha due minuti, mi interesserebbe moltissimo sapere che impressione le fa, se secondo lei uno strumento del genere può essere utile anche agli allievi di altre scuole Chang, o cosa secondo lei manca o non ha senso. E se dovesse sembrarle utile per la sua scuola, sarei più che felice di fargliela provare, gratuitamente.
 
 Grazie mille per il tempo e buona pratica.
 Se non è di interesse nessun problema, non la disturbo oltre.
