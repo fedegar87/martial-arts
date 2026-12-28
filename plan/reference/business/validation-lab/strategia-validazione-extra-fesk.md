@@ -17,11 +17,11 @@
 
 ## 2. Architettura a 2 Binari sul Pool Extra-FESK
 
-Il pool verificato in [candidati-outreach.md](candidati-outreach.md) conta **18 scuole Chang indipendenti con email diretta** (7 Tier A + 11 Tier B) + **1 contatto federale FEIK** + **4 scuole Tier C** (form/social). Trattare tutte allo stesso modo sarebbe inefficiente:
+Il pool verificato in [candidati-outreach.md](candidati-outreach.md) conta **17 scuole Chang indipendenti con email diretta** (6 Tier A + 11 Tier B) + **1 contatto federale FEIK** + **4 scuole Tier C** (form/social). Trattare tutte allo stesso modo sarebbe inefficiente:
 
 | Binario | Target | Obiettivo primario | Strumento | Perché questa scelta |
 |---|---|---|---|---|
-| **Binario 1 — Qualitativo 1-to-1 (*Mom Test*)** | **7 scuole Tier A** (Tong Yuan, Milano, Prato, Bologna, Nei Ching, ShierLi, Wu Kuan) | Ottenere **3–4 chiacchierate da 15 min** (o risposte scritte ricche) usando lo [script Sessione 3](2026-06-27-session-3-script-intervista.md) | **Mail umana breve senza link** (con eventuale opzione screenshot o breve questionario solo se la preferiscono) | Sono i 7 lead migliori d'Italia: un link anonimo brucerebbe il primo contatto. Una conversazione reale vale 10× un form. |
+| **Binario 1 — Qualitativo 1-to-1 (*Mom Test*)** | **6 scuole Tier A** (Milano, Prato, Bologna, Nei Ching, ShierLi, Wu Kuan) | Ottenere **3–4 chiacchierate da 15 min** (o risposte scritte ricche) usando lo [script Sessione 3](2026-06-27-session-3-script-intervista.md) | **Mail umana breve senza link** (con eventuale opzione screenshot o breve questionario solo se la preferiscono) | Sono i 6 lead migliori d'Italia: un link anonimo brucerebbe il primo contatto. Una conversazione reale vale 10× un form. |
 | **Binario 2 — Micro-Indagine *Give-to-Get*** | **11 scuole Tier B** + eventuale rete FEIK/FKTL + chi dei Tier A preferisce non fare call | Raccogliere **dati strutturati e comparabili** su canali, frequenza del problema e paura del leak + qualificare automaticamente chi vuole vedere l'app | **Micro-questionario da 7 domande + 1 opt-in (≤ 2 minuti)** su Tally.so (zero login, zero priming) + **escape hatch** in email (*"se preferisci non cliccare link, rispondi pure con 2 righe qui"*) | Offre valore in cambio (*sintesi anonima di come si organizzano le scuole Chang in Italia*) invece di chiedere un favore o vendere. |
 | **Binario 3 — Allievi (Fase 2, a cascata)** | Allievi delle **1–2 scuole extra-FESK** che si mostrano curiose dopo Binario 1/2 | Validare `H1` / `H2` / `H4` (pratica a casa e preparazione esami) senza coinvolgere FESK | Micro-questionario allievi (6 domande, 90 sec) condiviso dal maestro stesso | Sblocca il campione allievi (target ≥ 20–30 risposte) in modo 100% trasparente e autorizzato dal maestro ospite. |
 

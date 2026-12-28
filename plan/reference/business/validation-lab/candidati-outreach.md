@@ -11,27 +11,26 @@
 
 | Categoria | Conteggio | Stato operativo |
 |---|---:|---|
-| **Tier A — Pronte (priorità massima)** | 7 | Chang extra-FESK verificate, segnali digitali/strutturali forti, email diretta pronta |
+| **Tier A — Pronte (priorità massima)** | 6 | Chang extra-FESK verificate, segnali digitali/strutturali forti, email diretta pronta |
 | **Tier B — Pronte (seconda ondata)** | 11 (+1 federazione FEIK) | Chang extra-FESK verificate, email diretta pronta |
 | **Da confermare (ex-FESK / confine FESK)** | 3 | Parcheggiate finché Federico non conferma se includerle |
 | **Tier C — Senza email diretta idonea** | 4 (+ miniere) | Solo form sito, social, telefono o PEC (mai scrivere su PEC o email DPO/Safeguarding) |
-| **Escluse (FESK / già contattate / non-Chang)** | 11 | Bloccate in lista di esclusione permanente per questa ondata |
+| **Escluse (FESK / già contattate / non-Chang)** | 12 | Bloccate in lista di esclusione permanente per questa ondata |
 
 ---
 
 ## 1. Tier A — Priorità ALTA (Pronte per Batch 1–2)
 
-Lignaggio Chang confermato, fuori da FESK, segnali forti (area riservata, YouTube, più sedi, struttura esami/gradi) ed email ordinaria verificata.
+Lignaggio Chang confermato, fuori da FESK, segnali forti (YouTube, più sedi, struttura esami/gradi) ed email ordinaria verificata.
 
 | # | Scuola / ASD | Regione · Città | Referente / Lignaggio | Segnali osservati | Email verificata | Sito / Fonte |
 |---|---|---|---|---|---|---|
-| A1 | **Tong Yuan Wushu** | Campania · Napoli | M° Stanislao Falanga · Chang Dsu Yao (1977–86) + Tanglang | Ha già *"Area Riservata - Didattica online"* per allievi + YouTube/FB/IG | `info@tongyuan.it` | https://www.tongyuan.it/falanga-stanislao/ |
-| A2 | **Scuola Arti Marziali Milano** | Lombardia · Milano | M° Alfredo Santini / M° Carlo Annoni · Chang Dsu Yao (dal 1978) | Scuola storica di riferimento; YouTube attivo + FB + IG | `info@artimarzialimilano.com` | https://www.artimarzialimilano.com/chang-dsu-yao |
-| A3 | **Kuoshu.net — Scuola KF Chang Prato** | Toscana · Prato (+5 sedi) | M° Manenti · Chang Dsu Yao (FEIK) | 6 sedi, passaggi di grado espliciti, YouTube + Instagram | `wushu@kuoshu.net` | https://www.kuoshu.net/kung-fu-chang/ |
-| A4 | **Martial Instinct Kungfu (Jam Studio)** | Emilia-Romagna · Bologna | M° Azzalin · allievo diretto Chang Dsu Yao | Esami annuali di livello, YouTube + FB + IG | `segreteriajambologna@gmail.com` | https://www.jamstudiobologna.com/corsi/kungfu-tradizionale/ |
-| A5 | **Scuola Nei Ching** | Piemonte · Torino / Ciriè / Rivoli | M° Sergio Volpiano · Chang Dsu Yao (Shaolin + Tai Chi) | Più sedi (anche estero), stage internazionali, livelli, gruppo FB + IG | `infoneiching@gmail.com` | https://www.kungfuchang.it/ |
-| A6 | **Accademia ShierLi A.S.D.** | Veneto · Verona (3 sedi) | Ref. Enrico Dal Forno / Federico Pighi · lignaggio M° Ghezzi / FKTL | 3 sedi a Verona, programma tradizionale Chang/FKTL | `info@shierli.it` | https://www.shierli.it/ |
-| A7 | **Wu Kuan Kung Fu** | Lombardia · Pavia & Milano | M° Andrea Baldi · Scuola Chang (FEIK) | Attiva su due sedi (Pavia e Milano) nella rete FEIK | `info.pavia@wukuankungfu.it` *(oppure `info.milano@wukuankungfu.it`)* | https://www.feikasd.it/ |
+| A1 | **Scuola Arti Marziali Milano** | Lombardia · Milano | M° Alfredo Santini / M° Carlo Annoni · Chang Dsu Yao (dal 1978) | Scuola storica di riferimento; YouTube attivo (`@artimarzialimilano`) + FB + IG | `info@artimarzialimilano.com` | https://www.artimarzialimilano.com/chang-dsu-yao |
+| A2 | **Kuoshu.net — Scuola KF Chang Prato** | Toscana · Prato (+5 sedi) | M° Claudio Manenti · Chang Dsu Yao (FEIK) | 6 sedi, passaggi di grado espliciti, YouTube + Instagram | `wushu@kuoshu.net` | https://www.kuoshu.net/kung-fu-chang/ |
+| A3 | **Martial Instinct Kungfu (Jam Studio)** | Emilia-Romagna · Bologna | M° Azzalin · allievo diretto Chang Dsu Yao | Esami annuali di livello, YouTube + FB + IG | `segreteriajambologna@gmail.com` | https://www.jamstudiobologna.com/corsi/kungfu-tradizionale/ |
+| A4 | **Scuola Nei Ching** | Piemonte · Torino / Ciriè / Rivoli | M° Sergio Volpiano · Chang Dsu Yao (Shaolin + Tai Chi) | Più sedi (anche estero), stage internazionali, livelli, gruppo FB + IG | `infoneiching@gmail.com` | https://www.kungfuchang.it/ |
+| A5 | **Accademia ShierLi A.S.D.** | Veneto · Verona (3 sedi) | Ref. Enrico Dal Forno / Federico Pighi · lignaggio M° Ghezzi / FKTL | 3 sedi a Verona, programma tradizionale Chang/FKTL | `info@shierli.it` | https://www.shierli.it/ |
+| A6 | **Wu Kuan Kung Fu** | Lombardia · Pavia & Milano | M° Andrea Baldi · Scuola Chang (FEIK) | Attiva su due sedi (Pavia e Milano) nella rete FEIK | `info.pavia@wukuankungfu.it` *(oppure `info.milano@wukuankungfu.it`)* | https://www.feikasd.it/ |
 
 ---
 
@@ -101,6 +100,7 @@ Da gestire solo manualmente (form sito, social o telefono) oppure dopo arricchim
 - **Kung Fu Chang Kun Lun** (Verona)
 
 ### C. Non-Chang (Gate G3 — rimandate a Fase 3 multi-stile)
+- **Tong Yuan Wushu — M° Stanislao Falanga** (Napoli — scuola di Tanglang / Wushu; solo passato storico con Chang Dsu Yao 1977–86, non Scuola Chang)
 - **Acqua e Fuoco — Sifu Paolo Cangelosi** (Roma)
 - **KMantis** (Roma)
 - **Ziran Kung Fu** (Roma)

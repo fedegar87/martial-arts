@@ -54,6 +54,6 @@ Regola pratica: i post-it, brainstorming e matrici vivono nei documenti di attiv
 | 2026-06-10 / 2026-06-11 | `2026-06-10-session-2-where-to-play.md` | Segmentazione, scelta matrice definitiva, early adopter profile e piano Sessione 3 |
 | 2026-06-27 | `2026-06-27-session-3-script-intervista.md` | Script intervista a blocchi, intervista ricostruita, matrice definitiva |
 | 2026-06-27 (living) | `interviste-tracker.md` + `interviste/` | Tracker contatti/outreach e schede interviste |
-| 2026-12-15 (living) | `outreach-playbook.md` + `candidati-outreach.md` | Procedura di screening 5-gate (extra-FESK), pool verificato (7 Tier A, 11 Tier B, 3 da confermare, esclusioni FESK), template email semplice con screenshot e workflow Gmail |
+| 2026-12-15 (living) | `outreach-playbook.md` + `candidati-outreach.md` | Procedura di screening 5-gate (extra-FESK), pool verificato (6 Tier A, 11 Tier B, 3 da confermare, esclusioni FESK), template email semplice con screenshot inline e workflow Gmail |
 | 2026-12-16 (living) | `strategia-validazione-extra-fesk.md` | Strategia di validazione 100% extra-FESK a 2 binari, Test Card con soglie, micro-questionario maestri (7 domande + opt-in), guida Tally.so e piano analisi dati |
 

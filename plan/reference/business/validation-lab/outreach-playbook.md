@@ -63,7 +63,7 @@ Gli screenshot italiani personalizzati per l'outreach (senza branding FESK, ~443
 ```text
 Buongiorno [Maestro Cognome / nome scuola],
 
-mi chiamo Federico e pratico Kung Fu della Scuola Chang. Le scrivo in modo del tutto informale, non per vendere nulla, ma perché [riferimento reale alla scuola, es. ho visto sul sito della Tong Yuan che avete già una sezione dedicata alla didattica online per gli allievi] e mi farebbe davvero piacere avere il parere di chi insegna la stessa scuola e si è già posto il tema.
+mi chiamo Federico e pratico Kung Fu della Scuola Chang. Le scrivo in modo del tutto informale, non per vendere nulla, ma perché [riferimento reale alla scuola, es. conosco il vostro sito e il canale YouTube dedicati agli insegnamenti del Maestro Chang Dsu Yao] e mi farebbe davvero piacere avere il parere di chi insegna la stessa scuola.
 
 Da allievo ho sempre fatto fatica a tenere in ordine il ripasso tra una lezione e l'altra, oppure dopo uno stage dove si era imparata una forma nuova.
 
